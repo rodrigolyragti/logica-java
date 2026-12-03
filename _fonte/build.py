@@ -1,0 +1,305 @@
+# -*- coding: utf-8 -*-
+"""Gera o site do curso Lógica de Programação com Java.
+
+Como usar (precisa do Python 3 instalado):
+    python _fonte/build.py
+O script lê:
+  - _fonte/curso.json        -> dados do curso e das aulas
+  - _fonte/exercicios.json   -> enunciados dos exercícios (EX001...EX236)
+  - _fonte/slides/aula-NN.html -> os slides de cada aula (só as <section>)
+  - _fonte/paginas/*.html    -> conteúdo das páginas Início, Instalação e Recursos
+e grava os arquivos .html na pasta do site.
+"""
+import json, os, html, re
+
+TEMA_HTML = """<div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>"""
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.dirname(AQUI)
+
+def ler(caminho):
+    with open(os.path.join(AQUI, caminho), encoding="utf-8") as f:
+        return f.read()
+
+def gravar(rel, texto):
+    destino = os.path.join(SITE, rel)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto)
+    print("gerado:", rel)
+
+CURSO = json.loads(ler("curso.json"))
+EXS = json.loads(ler("exercicios.json"))
+AULAS = CURSO["aulas"]
+URL = CURSO["url"].rstrip("/")
+
+MENU = [
+    ("Início", "index.html"),
+    ("Instalação", "instalacao.html"),
+    ("Aulas", "logica-java/index.html"),
+    ("Exercícios", "exercicios.html"),
+    ("Recursos", "recursos.html"),
+]
+
+def cabecalho(raiz, titulo, descricao, atual, caminho, corpo_attr=""):
+    itens = "".join(
+        '<a href="{r}{h}"{c}>{t}</a>'.format(r=raiz, h=h, t=t, c=' aria-current="page"' if h == atual else "")
+        for t, h in MENU)
+    return """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content="{desc}">
+<meta name="author" content="{prof}">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="{url}/{caminho}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{titulo}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{url}/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{raiz}assets/img/favicon.png">
+<link rel="stylesheet" href="{raiz}assets/css/site.css">
+<script src="{raiz}assets/js/tema.js"></script>
+</head>
+<body{attr}>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="{raiz}index.html"><img src="{raiz}assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma {turma}</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal">{itens}</nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+""".format(titulo=html.escape(titulo), desc=html.escape(descricao), prof=CURSO["professor"], url=URL,
+           caminho=caminho.replace("index.html", ""), raiz=raiz, attr=corpo_attr, itens=itens, turma=CURSO["turma"])
+
+def rodape(raiz):
+    return """</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="{raiz}assets/img/treina-recife.png" alt="">
+      <div><strong>Lógica de Programação com Java</strong><br>{prof} · Treina Recife · Turma {turma}</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="{raiz}assets/js/realce.js"></script>
+<script src="{raiz}assets/js/site.js"></script>
+</body>
+</html>
+""".format(raiz=raiz, prof=CURSO["professor"], turma=CURSO["turma"])
+
+def obrigatorios(aula):
+    return [e for e in aula["exercicios"] if not e.endswith("*")]
+
+def progresso_modulo():
+    return ",".join("aula-%s:%d" % (a["num"], len(obrigatorios(a))) for a in AULAS)
+
+def lista_aulas(raiz):
+    itens = []
+    for a in AULAS:
+        dados = dict(raiz=raiz, n=a["num"], titulo=html.escape(a["titulo"]), resumo=html.escape(a["resumo"]), tot=len(obrigatorios(a)))
+        if a.get("status", "disponivel") == "disponivel":
+            itens.append("""<li><a class="aula-item" href="{raiz}logica-java/aula-{n}/index.html" data-progresso-aula="aula-{n}" data-total="{tot}">
+  <span class="mini"><b>{n}</b><img src="{raiz}assets/img/aulas/aula-{n}.svg" alt=""></span>
+  <span><h3>{titulo}</h3><p>{resumo}</p></span>
+  <span class="selo">{tot} exercícios</span></a></li>""".format(**dados))
+        else:
+            itens.append("""<li><div class="aula-item bloqueada">
+  <span class="mini"><b>{n}</b><img src="{raiz}assets/img/aulas/aula-{n}.svg" alt=""></span>
+  <span><h3>{titulo}</h3><p>{resumo}</p></span>
+  <span class="selo breve">🔒 em breve</span></div></li>""".format(**dados))
+    itens.append("""<li><div class="aula-item fim"><span class="mini">🏆</span>
+  <span><h3>Módulo concluído</h3><p>Terminou as seis aulas? Você tem a base para SQL, POO e todo o resto da jornada.</p></span></div></li>""")
+    return '<ol class="aulas">' + "\n".join(itens) + "</ol>"
+
+def substituir(texto, raiz):
+    return (texto.replace("{{RAIZ}}", raiz)
+                 .replace("{{LISTA_AULAS}}", lista_aulas(raiz))
+                 .replace("{{PROGRESSO_MODULO}}", progresso_modulo())
+                 .replace("{{TOTAL_AULAS}}", str(len(AULAS)))
+                 .replace("{{TURMA}}", CURSO["turma"])
+                 .replace("{{CARGA}}", CURSO["carga_horaria"]))
+
+# ---------- páginas simples ----------
+PAGINAS = [
+    ("index.html", "inicio.html", CURSO["titulo"] + " · " + CURSO["professor"], CURSO["descricao"]),
+    ("instalacao.html", "instalacao.html", "Instalação: prepare seu computador · Lógica com Java", "Passo a passo para instalar o JDK 21 e o VS Code e rodar seu primeiro programa Java."),
+    ("recursos.html", "recursos.html", "Recursos e glossário · Lógica com Java", "Listas de exercícios em PDF, sites recomendados, glossário e material de apoio do curso."),
+    ("logica-java/index.html", "modulo.html", "Aulas do módulo · Lógica com Java", "As seis aulas do módulo de Lógica de Programação com Java, com slides, código e exercícios."),
+]
+for destino, fonte, titulo, desc in PAGINAS:
+    raiz = "../" * destino.count("/")
+    gravar(destino, cabecalho(raiz, titulo, desc, destino, destino) + substituir(ler("paginas/" + fonte), raiz) + rodape(raiz))
+
+# ---------- página com todos os exercícios ----------
+def pagina_exercicios():
+    raiz = ""
+    partes = ["""<section class="cab-aula"><div class="container">
+<span class="etiqueta" style="background:rgba(255,255,255,.12);color:#ffd2b5">cadernos de exercícios</span>
+<h1>Exercícios do curso</h1>
+<p>São 236 exercícios em seis cadernos, um por tema. Em cada aula há uma seleção mínima para marcar como resolvida; aqui estão os cadernos completos para baixar e treinar mais.</p>
+</div></section>
+<div class="container" style="padding:34px 22px 60px">
+<div class="grade g3">"""]
+    for a in AULAS:
+        lista = a["lista"]
+        partes.append("""<div class="cartao"><div class="num">{n}</div><h3>{tema}</h3>
+<p>{q} exercícios · {ini} a {fim}</p>
+<p class="botoes" style="margin-top:12px"><a class="botao primario pequeno" href="downloads/{pdf}" download>Baixar PDF</a>
+<a class="botao secundario pequeno" href="logica-java/aula-{n}/index.html#exercicios">Seleção da aula {n}</a></p></div>""".format(
+            n=a["num"], tema=html.escape(lista["tema"]), q=lista["qtd"], ini=lista["de"], fim=lista["ate"], pdf=lista["pdf"]))
+    partes.append("""</div>
+<div class="nota" style="margin-top:24px"><strong>Como usar os cadernos:</strong> cada exercício traz uma tabela de teste (entrada e saída esperada). Rode seu programa com aqueles valores e compare. Se a saída bater, o exercício está resolvido.</div>
+</div>""")
+    return cabecalho(raiz, "Exercícios · Lógica com Java", "Cadernos de exercícios do curso Lógica de Programação com Java em PDF.", "exercicios.html", "exercicios.html") + "\n".join(partes) + rodape(raiz)
+gravar("exercicios.html", pagina_exercicios())
+
+# ---------- aulas ----------
+def bloco_exercicio(eid):
+    opcional = eid.endswith("*")
+    cod = eid.rstrip("*")
+    ex = EXS[cod]
+    return """<li class="ex" data-ex="{id}"{opc}>
+  <div><span class="cod">{cod}</span><strong>{t}</strong>{estrela}<p>{corpo}</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>""".format(id=eid, opc=" data-opcional" if opcional else "", cod=cod, t=html.escape(ex["t"]),
+                 estrela='<span class="opc">★ opcional</span>' if opcional else "", corpo=html.escape(ex["body"]))
+
+for i, a in enumerate(AULAS):
+    n = a["num"]
+    raiz = "../../"
+    caminho = "logica-java/aula-%s/index.html" % n
+    ant = AULAS[i - 1] if i > 0 else None
+    prox = AULAS[i + 1] if i + 1 < len(AULAS) else None
+    obr = obrigatorios(a)
+    opc = len(a["exercicios"]) - len(obr)
+    vimos = "".join("<li>%s</li>" % t for t in a["vimos"])
+    codigos = "".join('<h3>%s</h3>\n<pre><code>%s</code></pre>\n' % (html.escape(c["titulo"]), html.escape(c["codigo"])) for c in a["codigos"])
+    exs = "\n".join(bloco_exercicio(e) for e in a["exercicios"])
+    nav_ant = '<a class="botao secundario" href="../aula-%s/index.html">← Aula %s</a>' % (ant["num"], ant["num"]) if ant else '<a class="botao secundario" href="../index.html">← Todas as aulas</a>'
+    nav_prox = '<a class="botao primario" href="../aula-%s/index.html">Aula %s →</a>' % (prox["num"], prox["num"]) if prox else '<a class="botao primario" href="../../recursos.html">Recursos do curso →</a>'
+    corpo = """
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula {n} de {tot}</div>
+  <h1>{titulo}</h1>
+  <p>{desc}</p>
+  <div class="meta"><span>{nobr} exercícios{nopc}</span><span>slides em HTML</span><span>{lista_tema}</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/{pdf}" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-{n}.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>{frase}</p></div></div>
+    <ul class="vimos">{vimos}</ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    {codigos}</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os {nobr} obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/{pdf}" download>caderno em PDF</a>.</p>
+    <ul class="ex-lista">{exs}</ul>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula {n}</a></p>
+  </section>
+  <div class="nav-aulas">{nav_ant}{nav_prox}</div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / {nobr}</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+""".format(n=n, tot=len(AULAS), titulo=html.escape(a["titulo"]), desc=html.escape(a["descricao"]), nobr=len(obr),
+           nopc=(" + %d opcionais" % opc) if opc else "", lista_tema=html.escape(a["lista"]["tema"]), pdf=a["lista"]["pdf"],
+           vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs, nav_ant=nav_ant, nav_prox=nav_prox)
+    gravar(caminho, cabecalho(raiz, "Aula %s · %s · Lógica com Java" % (n, a["titulo"]), a["descricao"], "logica-java/index.html", caminho,
+                              ' data-aula="aula-%s"' % n) + corpo + rodape(raiz))
+
+    # slides
+    corpo_slides = ler("slides/aula-%s.html" % n).replace("{{RAIZ}}", raiz)
+    capa = """<section class="slide capa">
+  <div class="capa-topo"><img src="{raiz}assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
+  <div class="capa-faixa"><h1><small>Aula {n} · {tema}</small>Lógica de Programação<br>com Java</h1>
+    <img class="java" src="{raiz}assets/img/java.png" alt="">
+    <span class="prof">Prof. Rodrigo Lyra</span></div>
+  <div class="capa-base">
+    <div class="tema-aula"><span>hoje</span>{titulo}</div>
+    <img src="{raiz}assets/img/mascote.png" alt="">
+    <div class="data-aula">Do Zero ao Full Stack<br>Turma {turma}</div>
+  </div>
+  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
+</section>
+""".format(raiz=raiz, n=n, tema=html.escape(a["lista"]["tema"]), titulo=html.escape(a["titulo"]), turma=CURSO["turma"])
+    decor = ('<img class="s-logo" src="%sassets/img/treina-recife.png" alt="">' % raiz +
+             '<footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>')
+    corpo_slides = re.sub(r'(<section class="slide(?! capa)[^"]*"[^>]*>)', lambda m: m.group(1) + decor, corpo_slides)
+    gravar("logica-java/aula-%s/slides.html" % n, """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula {n} · {titulo}</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco">
+{capa}{slides}
+</main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  {tema_html}
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>
+""".format(n=n, titulo=html.escape(a["titulo"]), capa=capa, slides=corpo_slides, tema_html=TEMA_HTML))
+print("pronto.")

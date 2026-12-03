@@ -1,0 +1,30 @@
+# Lógica de Programação com Java
+
+Portal do curso **Lógica de Programação com Java** (Treina Recife · Do Zero ao Full Stack · Turma 2027), do Prof. Rodrigo Lyra.
+
+🌐 **Site:** https://rodrigolyragti.github.io/logica-java/
+
+## O que tem no site
+
+- Página de cada aula com resumo, código e exercícios (com marcação de progresso)
+- Slides em HTML: ← → para navegar, F tela cheia, Ctrl+P para salvar em PDF
+- Instalação do ambiente (JDK 21 + VS Code)
+- Cadernos de exercícios em PDF, glossário e resumo da sintaxe
+- Tema claro, escuro ou igual ao do sistema
+
+## Para o professor: como editar
+
+O conteúdo fica na pasta `_fonte`:
+
+| Arquivo | O que tem |
+|---|---|
+| `curso.json` | dados do curso, das aulas e dos exercícios escolhidos |
+| `slides/aula-NN.html` | os slides de cada aula |
+| `paginas/*.html` | Início, Instalação, Recursos e Módulo |
+| `exercicios.json` | enunciados dos exercícios |
+
+Depois de editar, gere as páginas de novo (precisa do Python 3):
+
+```
+python _fonte/build.py
+```

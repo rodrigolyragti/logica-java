@@ -1,0 +1,190 @@
+<section class="slide">
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Entender a String como sequência numerada de caracteres</li>
+    <li>Usar os métodos mais comuns: <code>length</code>, <code>charAt</code>, <code>indexOf</code>…</li>
+    <li>Recortar textos com <code>substring</code></li>
+    <li>Percorrer um texto letra por letra</li>
+    <li>Converter texto em número</li>
+  </ul>
+  <div class="analogia"><span class="ic">📿</span><div><b>pense num colar de contas</b>Cada letra é uma conta numerada a partir de 0. Dá para contar, escolher uma conta ou recortar um pedaço.</div></div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">conceito</div>
+  <h2>String é uma sequência de caracteres</h2>
+  <div class="memoria indices">
+    <div><b>J</b><span>0</span></div><div><b>a</b><span>1</span></div><div><b>v</b><span>2</span></div><div><b>a</b><span>3</span></div>
+  </div>
+  <ul style="margin-top:.6em">
+    <li>Cada caractere tem uma posição (<strong>índice</strong>) que começa em <strong>0</strong></li>
+    <li>O último índice é sempre <code>length() - 1</code></li>
+    <li>Texto vai entre <strong>aspas duplas</strong>: <code>"Java"</code>; um <code>char</code> vai entre aspas simples: <code>'J'</code></li>
+  </ul>
+  <div class="analogia"><span class="ic">📿</span><div><b>em uma frase</b>Uma String é um colar de contas numeradas a partir de 0: dá para contar as contas, pegar uma ou recortar um pedaço.</div></div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">no dia a dia</div>
+  <h2>Onde os textos aparecem?</h2>
+  <div class="cols c4">
+    <div class="card"><span class="ic">📧</span><h3>E-mail</h3><p>tem “@”? termina com “.com”?</p></div>
+    <div class="card"><span class="ic">🪪</span><h3>CPF</h3><p>tirar pontos e traço, contar 11 dígitos</p></div>
+    <div class="card"><span class="ic">🔑</span><h3>Senha</h3><p>tem 8 caracteres? tem número?</p></div>
+    <div class="card"><span class="ic">🧾</span><h3>Nome</h3><p>“joão da silva” → “João da Silva”</p></div>
+  </div>
+  <p class="grande centro" style="margin-top:.8em">Hoje você aprende as <mark>ferramentas</mark> para tudo isso.</p>
+</section>
+
+<section class="slide">
+  <div class="rotulo">métodos · 1</div>
+  <h2>Medir, pegar e comparar</h2>
+  <table>
+    <tr><th>Método</th><th>Faz</th><th>Exemplo</th></tr>
+    <tr><td><code>length()</code></td><td>quantidade de caracteres</td><td><code>"programação".length()</code> → 11</td></tr>
+    <tr><td><code>charAt(i)</code></td><td>caractere na posição i</td><td><code>"Java".charAt(2)</code> → 'v'</td></tr>
+    <tr><td><code>equals(s)</code></td><td>conteúdo igual?</td><td><code>"Brasil".equals("brasil")</code> → false</td></tr>
+    <tr><td><code>equalsIgnoreCase(s)</code></td><td>igual, ignorando maiúsculas</td><td><code>"Brasil".equalsIgnoreCase("brasil")</code> → true</td></tr>
+  </table>
+  <div class="atencao">Nunca compare textos com <code>==</code>. Às vezes até “funciona”, mas compara outra coisa (o endereço na memória). Use <code>equals</code>.</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">métodos · 2</div>
+  <h2>Procurar e recortar</h2>
+  <table>
+    <tr><th>Método</th><th>Faz</th><th>Exemplo</th></tr>
+    <tr><td><code>indexOf(s)</code></td><td>posição da 1ª ocorrência (ou -1)</td><td><code>"Olá, mundo".indexOf("mundo")</code> → 5</td></tr>
+    <tr><td><code>contains(s)</code></td><td>contém o trecho?</td><td><code>"Olá, mundo".contains("mundo")</code> → true</td></tr>
+    <tr><td><code>substring(i)</code></td><td>do índice i até o fim</td><td><code>"Abacate".substring(3)</code> → "cate"</td></tr>
+    <tr><td><code>substring(i, f)</code></td><td>de i até f (<strong>f não entra</strong>)</td><td><code>"Banana".substring(1, 4)</code> → "ana"</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="rotulo">fatiamento</div>
+  <h2><code>substring(inicio, fim)</code> passo a passo</h2>
+  <div class="memoria indices">
+    <div><b>B</b><span>0</span></div><div style="border-color:var(--laranja)"><b style="background:var(--laranja)">a</b><span>1</span></div><div style="border-color:var(--laranja)"><b style="background:var(--laranja)">n</b><span>2</span></div><div style="border-color:var(--laranja)"><b style="background:var(--laranja)">a</b><span>3</span></div><div><b>n</b><span>4</span></div><div><b>a</b><span>5</span></div>
+  </div>
+  <p style="margin-top:.6em"><code>"Banana".substring(1, 4)</code> pega os índices 1, 2 e 3 → <strong>"ana"</strong></p>
+<pre><code>String frase = "Curso da Treina Recife";
+frase.substring(0, 5);                  // "Curso"   (5 primeiros)
+frase.substring(frase.length() - 5);    // "ecife"   (5 últimos)</code></pre>
+  <div class="dica">Tamanho do pedaço = <code>fim - inicio</code>.</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">métodos · 3</div>
+  <h2>Transformar</h2>
+  <table>
+    <tr><th>Método</th><th>Exemplo</th><th>Resultado</th></tr>
+    <tr><td><code>toUpperCase()</code></td><td><code>"java".toUpperCase()</code></td><td>"JAVA"</td></tr>
+    <tr><td><code>toLowerCase()</code></td><td><code>"JAVA".toLowerCase()</code></td><td>"java"</td></tr>
+    <tr><td><code>trim()</code></td><td><code>"  texto  ".trim()</code></td><td>"texto"</td></tr>
+    <tr><td><code>replace(a, b)</code></td><td><code>"cachorro".replace("o", "u")</code></td><td>"cachurru"</td></tr>
+    <tr><td><code>split(s)</code></td><td><code>"22/05/2020".split("/")</code></td><td>{"22", "05", "2020"}</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="rotulo">importante</div>
+  <h2>String é imutável</h2>
+  <div class="cols">
+<pre><code>String nome = "ana";
+nome.toUpperCase();
+System.out.println(nome);   // ana  😮
+
+nome = nome.toUpperCase();  // guarda o resultado
+System.out.println(nome);   // ANA</code></pre>
+    <div class="caixa laranja"><p>Os métodos <strong>não alteram</strong> a String original: devolvem uma <strong>nova</strong>.</p><p class="pequeno">Se quiser o resultado, guarde-o numa variável.</p></div>
+  </div>
+</section>
+
+<section class="slide quiz">
+  <div class="rotulo">quiz</div>
+  <h2>O que mostra <code>"Treina Recife".substring(7, 10)</code>?</h2>
+  <div class="ops">
+    <button class="op" type="button">"Recife"</button>
+    <button class="op" type="button" data-certa>"Rec"</button>
+    <button class="op" type="button">"Reci"</button>
+    <button class="op" type="button">" Rec"</button>
+  </div>
+  <p class="explica" hidden>“Treina” ocupa 0–5, o espaço é o 6, o R é o 7. Do 7 ao 9 (o 10 não entra): <strong>"Rec"</strong>.</p>
+</section>
+
+<section class="slide">
+  <div class="rotulo">percorrendo</div>
+  <h2>Caractere por caractere</h2>
+  <div class="cols">
+<pre><code>String palavra = "Java";
+for (int i = 0; i < palavra.length(); i++) {
+    System.out.println(palavra.charAt(i));
+}</code></pre>
+<pre><code>// de trás para frente
+String invertida = "";
+for (int i = palavra.length() - 1; i >= 0; i--) {
+    invertida += palavra.charAt(i);
+}
+System.out.println(invertida); // avaJ</code></pre>
+  </div>
+  <div class="dica">Esse “for de trás para frente” resolve o EX180 e é a base do palíndromo (EX189).</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">conversões</div>
+  <h2>Texto ↔ número</h2>
+<pre><code>int ano = Integer.parseInt("2020");        // texto → int
+double preco = Double.parseDouble("19.90");  // texto → double
+String s = String.valueOf(42);             // número → texto
+String t = "" + 42;                        // também funciona</code></pre>
+</section>
+
+<section class="slide">
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: somando uma data</h2>
+  <p>Receba uma data no formato <code>"DD/MM/AAAA"</code> e mostre a soma DD + MM + AAAA.</p>
+<pre><code>String data = sc.nextLine();                       // "22/05/2020"
+int dia = Integer.parseInt(data.substring(0, 2));
+int mes = Integer.parseInt(data.substring(3, 5));
+int ano = Integer.parseInt(data.substring(6));
+System.out.println("Soma: " + (dia + mes + ano)); // 2047</code></pre>
+  <table class="pequeno"><tr><th>Entrada</th><th>Saída</th></tr>
+    <tr><td>22/05/2020</td><td>2047</td></tr><tr><td>30/06/2020</td><td>2056</td></tr><tr><td>02/12/1964</td><td>1978</td></tr></table>
+</section>
+
+<section class="slide">
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: operações com frase</h2>
+  <p>Receba uma frase e mostre os 5 primeiros caracteres, os 5 últimos e o tamanho.</p>
+  <table><tr><th>Entrada</th><th>A</th><th>B</th><th>C</th></tr>
+    <tr><td>Curso da Treina Recife</td><td>Curso</td><td>ecife</td><td>22</td></tr>
+    <tr><td>Aprendendo Java</td><td>Apren</td><td>"&nbsp;Java"</td><td>15</td></tr></table>
+  <div class="dica fragmento">Pegadinha: os 5 últimos de “Aprendendo Java” são <strong>"&nbsp;Java"</strong>, com o espaço na frente. O espaço também é caractere e conta no <code>length()</code>.</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: a maior frase</h2>
+  <p>Leia 5 frases e, ao final, mostre a maior delas.</p>
+<pre><code>String maior = "";
+for (int i = 1; i <= 5; i++) {
+    System.out.print("Frase " + i + ": ");
+    String frase = sc.nextLine();
+    if (frase.length() > maior.length()) {
+        maior = frase;
+    }
+}
+System.out.println("Maior frase: " + maior);</code></pre>
+</section>
+
+<section class="slide">
+  <div class="rotulo">para casa</div>
+  <h2>Missão da semana 🎯</h2>
+  <ul class="objetivos">
+    <li>Obrigatórios: EX179, EX180, EX182, EX184, EX186 e EX189</li>
+    <li>Desafios ★: EX192 (abreviação de nome) e EX200 (jogo da forca)</li>
+  </ul>
+  <div class="caixa azul" style="margin-top:.8em"><h3>Próxima aula</h3><p>Arrays: guardar vários valores em uma só variável.</p></div>
+</section>

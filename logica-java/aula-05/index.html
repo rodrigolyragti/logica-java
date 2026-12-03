@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 05 · Arrays (vetores) · Lógica com Java</title>
+<meta name="description" content="Guardar vários valores do mesmo tipo em uma só variável: criar o array, acessar pelo índice, percorrer com for e for-each e usar os métodos prontos da classe Arrays.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/logica-java/logica-java/aula-05/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 05 · Arrays (vetores) · Lógica com Java">
+<meta property="og:description" content="Guardar vários valores do mesmo tipo em uma só variável: criar o array, acessar pelo índice, percorrer com for e for-each e usar os métodos prontos da classe Arrays.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/logica-java/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-05">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma 2027</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../instalacao.html">Instalação</a><a href="../../logica-java/index.html" aria-current="page">Aulas</a><a href="../../exercicios.html">Exercícios</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula 05 de 6</div>
+  <h1>Arrays (vetores)</h1>
+  <p>Guardar vários valores do mesmo tipo em uma só variável: criar o array, acessar pelo índice, percorrer com for e for-each e usar os métodos prontos da classe Arrays.</p>
+  <div class="meta"><span>6 exercícios + 2 opcionais</span><span>slides em HTML</span><span>Arrays</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/05_Arrays.pdf" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-05.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Um array é uma cartela de ovos: tem um número fixo de espaços, todos do mesmo tipo, cada um com sua posição.</p></div></div>
+    <ul class="vimos"><li>Array: coleção de tamanho fixo, de um único tipo, com índices a partir de 0</li><li>Criação: <code>int[] notas = new int[5];</code> ou <code>int[] notas = {55, 95, 80};</code></li><li>Tamanho com <code>notas.length</code> (sem parênteses)</li><li>Percorrer com <code>for</code> (quando precisamos do índice) e com <code>for-each</code></li><li>Somar, calcular média, achar maior/menor e buscar um valor</li><li><code>Arrays.toString()</code>, <code>Arrays.sort()</code> e <code>Arrays.equals()</code></li><li>Erro clássico: <code>ArrayIndexOutOfBoundsException</code> (índice fora do array)</li></ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    <h3>Criar, preencher e mostrar</h3>
+<pre><code>import java.util.Arrays;
+import java.util.Scanner;
+
+public class Notas {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] notas = new double[5];
+
+        for (int i = 0; i &lt; notas.length; i++) {
+            System.out.print(&quot;Nota &quot; + (i + 1) + &quot;: &quot;);
+            notas[i] = sc.nextDouble();
+        }
+        System.out.println(Arrays.toString(notas));
+        sc.close();
+    }
+}</code></pre>
+<h3>for-each: soma e média</h3>
+<pre><code>double soma = 0;
+for (double nota : notas) {
+    soma += nota;
+}
+double media = soma / notas.length;
+System.out.printf(&quot;Média: %.2f%n&quot;, media);</code></pre>
+<h3>Maior valor e sua posição</h3>
+<pre><code>int[] vendas = {300, 950, 120, 780};
+int maior = vendas[0];
+int posicao = 0;
+for (int i = 1; i &lt; vendas.length; i++) {
+    if (vendas[i] &gt; maior) {
+        maior = vendas[i];
+        posicao = i;
+    }
+}
+System.out.println(&quot;Maior: &quot; + maior + &quot; na posição &quot; + posicao);</code></pre>
+</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os 6 obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/05_Arrays.pdf" download>caderno em PDF</a>.</p>
+    <ul class="ex-lista"><li class="ex" data-ex="EX202">
+  <div><span class="cod">EX202</span><strong>Vetor de Notas</strong><p>Faça um programa que leia 5 notas de um aluno e guarde-as em um array de 5 posições. Ao final, mostre a média e as notas que ficaram acima da média.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX203">
+  <div><span class="cod">EX203</span><strong>Soma e Média do Vetor</strong><p>Faça um programa que leia 5 números inteiros, guarde-os em um array e mostre a soma e a média dos valores.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX204">
+  <div><span class="cod">EX204</span><strong>Inversão do Vetor</strong><p>Faça um programa que leia 10 números inteiros, guarde-os em um array e mostre-os na ordem inversa à que foram digitados. Não use funções prontas de inversão.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX205">
+  <div><span class="cod">EX205</span><strong>Maior, Menor e Posição</strong><p>Elabore um programa que leia 8 valores inteiros e guarde-os em um array. Mostre o maior e o menor valor e as respectivas posições (a primeira posição é 0). Considere que não há valores iguais.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX207">
+  <div><span class="cod">EX207</span><strong>Busca em Vetor</strong><p>Elabore um programa que leia 10 números inteiros e guarde-os em um array. Em seguida, leia um valor a ser pesquisado e informe a posição da primeira ocorrência (a primeira posição é 0). Se o valor não existir, mostre &quot;Valor não encontrado&quot;.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX215">
+  <div><span class="cod">EX215</span><strong>Ordenação do Vetor</strong><p>Faça um programa que leia 10 números inteiros em um array e ordene-os em ordem crescente sem usar Arrays.sort(). Mostre o vetor ordenado. Dica: No método da bolha (Bubble Sort), percorra o vetor várias vezes comparando cada elemento com o seguinte e trocando-os de lugar quando estiverem fora de ordem.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX214*" data-opcional>
+  <div><span class="cod">EX214</span><strong>Frequência dos Valores</strong><span class="opc">★ opcional</span><p>Faça um programa que leia 20 números inteiros em um array e mostre quantas vezes cada número aparece (cada número deve ser mostrado uma única vez).</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX222*" data-opcional>
+  <div><span class="cod">EX222</span><strong>Gabarito da Prova</strong><span class="opc">★ opcional</span><p>Uma prova tem 10 questões. Guarde o gabarito em um array de char (A, B, C, D, E, E, D, C, B, A). Para cada aluno, leia as 10 respostas, calcule os acertos e a nota (1 ponto por acerto). Após cada aluno, pergunte se outro aluno vai usar o sistema. Ao final, mostre o maior e o menor número de acertos, o total de alunos e a média da turma. Como melhoria, permita que o professor digite o gabarito antes dos alunos.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li></ul>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 05</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-04/index.html">← Aula 04</a><a class="botao primario" href="../aula-06/index.html">Aula 06 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="">
+      <div><strong>Lógica de Programação com Java</strong><br>Prof. Rodrigo Lyra · Treina Recife · Turma 2027</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 02 · Estruturas de decisão · Lógica com Java</title>
+<meta name="description" content="Ensinar o programa a escolher: comparar valores, combinar condições com E, OU e NÃO e executar caminhos diferentes com if, else if e switch.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/logica-java/logica-java/aula-02/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 02 · Estruturas de decisão · Lógica com Java">
+<meta property="og:description" content="Ensinar o programa a escolher: comparar valores, combinar condições com E, OU e NÃO e executar caminhos diferentes com if, else if e switch.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/logica-java/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-02">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma 2027</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../instalacao.html">Instalação</a><a href="../../logica-java/index.html" aria-current="page">Aulas</a><a href="../../exercicios.html">Exercícios</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula 02 de 6</div>
+  <h1>Estruturas de decisão</h1>
+  <p>Ensinar o programa a escolher: comparar valores, combinar condições com E, OU e NÃO e executar caminhos diferentes com if, else if e switch.</p>
+  <div class="meta"><span>6 exercícios + 2 opcionais</span><span>slides em HTML</span><span>Estruturas de decisão</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/02_Estruturas_de_Decisao.pdf" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-02.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>O if é uma bifurcação na estrada: o programa olha a placa (a condição) e segue por um único caminho.</p></div></div>
+    <ul class="vimos"><li>Operadores relacionais: <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code></li><li>Operadores lógicos: <code>&amp;&amp;</code> (E), <code>||</code> (OU), <code>!</code> (NÃO) e a tabela verdade</li><li>Prioridade: parênteses, depois <code>!</code>, depois <code>&amp;&amp;</code>, depois <code>||</code></li><li><code>if</code> simples, <code>if/else</code> (composto) e <code>if</code> encadeado</li><li><code>else if</code> para várias faixas de valores</li><li><code>switch</code> para comparar uma variável com valores fixos (não esqueça o <code>break</code>)</li><li>Operador ternário: <code>condicao ? valorSeVerdadeiro : valorSeFalso</code></li><li>Strings se comparam com <code>.equals()</code>, não com <code>==</code></li></ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    <h3>if / else: aprovado ou reprovado</h3>
+<pre><code>import java.util.Scanner;
+
+public class Aprovacao {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Média: &quot;);
+        double media = sc.nextDouble();
+
+        if (media &gt;= 7) {
+            System.out.println(&quot;Aprovado&quot;);
+        } else {
+            System.out.println(&quot;Reprovado&quot;);
+        }
+        sc.close();
+    }
+}</code></pre>
+<h3>else if: conceito pela nota</h3>
+<pre><code>if (nota &gt;= 9.0) {
+    System.out.println(&quot;Conceito: A&quot;);
+} else if (nota &gt;= 8.0) {
+    System.out.println(&quot;Conceito: B&quot;);
+} else if (nota &gt;= 7.0) {
+    System.out.println(&quot;Conceito: C&quot;);
+} else {
+    System.out.println(&quot;Conceito: D&quot;);
+}</code></pre>
+<h3>switch: mês por extenso</h3>
+<pre><code>switch (mes) {
+    case 1:
+        System.out.println(&quot;Janeiro&quot;);
+        break;
+    case 2:
+        System.out.println(&quot;Fevereiro&quot;);
+        break;
+    // ... até o case 12
+    default:
+        System.out.println(&quot;Mês inválido&quot;);
+}</code></pre>
+</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os 6 obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/02_Estruturas_de_Decisao.pdf" download>caderno em PDF</a>.</p>
+    <ul class="ex-lista"><li class="ex" data-ex="EX045">
+  <div><span class="cod">EX045</span><strong>Maior de Dois Números</strong><p>Faça um programa que peça dois números e mostre o maior deles. Se forem iguais, informe isso.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX047">
+  <div><span class="cod">EX047</span><strong>Par ou Ímpar</strong><p>Faça um programa que peça um número inteiro e informe se ele é par ou ímpar. Dica: Um número é par quando o resto da divisão por 2 é zero: n % 2 == 0.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX053">
+  <div><span class="cod">EX053</span><strong>Situação Acadêmica</strong><p>Faça um programa que leia as duas notas parciais de um aluno, calcule a média e apresente: - &quot;Aprovado com Distinção&quot;, se a média for igual a 10; - &quot;Aprovado&quot;, se a média for maior ou igual a 7; - &quot;Reprovado&quot;, se a média for menor que 7. Exiba também a média alcançada.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX054">
+  <div><span class="cod">EX054</span><strong>Conceito do Aluno</strong><p>Faça um programa que leia as duas notas de um aluno, calcule a média e atribua o conceito conforme a tabela. Mostre as notas, a média, o conceito e a mensagem &quot;APROVADO&quot; (conceitos A, B ou C) ou &quot;REPROVADO&quot; (conceitos D ou E). ------------------------------------------------------------------- Média Conceito --------------------------------- --------------------------------- 9.0 até 10.0 A 7.5 até menos de 9.0 B 6.0 até menos de 7.5 C 4.0 até menos de 6.0 D Menos de 4.0 E -------------------------------------------------------------------</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX055">
+  <div><span class="cod">EX055</span><strong>Maior e Menor de Três</strong><p>Faça um programa que leia três valores inteiros e mostre o maior e o menor entre eles.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX059">
+  <div><span class="cod">EX059</span><strong>Dia da Semana</strong><p>Faça um programa que leia um número de 1 a 7 e mostre o dia da semana correspondente (1 – Domingo, 2 – Segunda-feira, ... 7 – Sábado). Para qualquer outro valor mostre &quot;Valor inválido&quot;. Use switch.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX066*" data-opcional>
+  <div><span class="cod">EX066</span><strong>Reajuste por Idade e Sexo</strong><span class="opc">★ opcional</span><p>Faça um programa que receba a idade, o sexo (&#x27;M&#x27; ou &#x27;F&#x27;) e o salário de um funcionário. Calcule e exiba o novo salário e o percentual utilizado, conforme as regras: - Mais de 30 anos: homens com salário menor ou igual a R$ 3000.00 – 30%; mulheres com qualquer salário – 50%; - 30 anos ou menos: mulheres – 40%; homens – 20%; - Os demais funcionários não recebem aumento.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX081*" data-opcional>
+  <div><span class="cod">EX081</span><strong>Ano Bissexto</strong><span class="opc">★ opcional</span><p>Faça um programa que peça um ano e informe se ele é bissexto. Um ano é bissexto quando é divisível por 4 e não é divisível por 100, ou quando é divisível por 400.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li></ul>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 02</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-01/index.html">← Aula 01</a><a class="botao primario" href="../aula-03/index.html">Aula 03 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="">
+      <div><strong>Lógica de Programação com Java</strong><br>Prof. Rodrigo Lyra · Treina Recife · Turma 2027</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

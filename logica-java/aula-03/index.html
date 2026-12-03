@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 03 · Estruturas de repetição · Lógica com Java</title>
+<meta name="description" content="Fazer o computador repetir sem copiar e colar: laços while, do-while e for, contadores, acumuladores e como sair de um laço na hora certa.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/logica-java/logica-java/aula-03/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 03 · Estruturas de repetição · Lógica com Java">
+<meta property="og:description" content="Fazer o computador repetir sem copiar e colar: laços while, do-while e for, contadores, acumuladores e como sair de um laço na hora certa.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/logica-java/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-03">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma 2027</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../instalacao.html">Instalação</a><a href="../../logica-java/index.html" aria-current="page">Aulas</a><a href="../../exercicios.html">Exercícios</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula 03 de 6</div>
+  <h1>Estruturas de repetição</h1>
+  <p>Fazer o computador repetir sem copiar e colar: laços while, do-while e for, contadores, acumuladores e como sair de um laço na hora certa.</p>
+  <div class="meta"><span>6 exercícios + 2 opcionais</span><span>slides em HTML</span><span>Estruturas de repetição</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/03_Estruturas_de_Repeticao.pdf" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-03.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Um laço é como dar voltas na pista: você repete o percurso até a bandeira (a condição) mandar parar.</p></div></div>
+    <ul class="vimos"><li><code>while</code>: repete enquanto a condição for verdadeira (testa antes)</li><li><code>do-while</code>: executa pelo menos uma vez (testa depois), ótimo para validar entradas</li><li><code>for</code>: quando sabemos quantas vezes repetir — início; condição; incremento</li><li>Contador (<code>cont++</code>) e acumulador (<code>soma += valor</code>)</li><li>Maior e menor valor dentro de um laço</li><li><code>break</code> interrompe o laço; <code>continue</code> pula para a próxima volta</li><li>Cuidado com o laço infinito: algo dentro do laço precisa mudar a condição</li></ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    <h3>while x for: números de 1 a 5</h3>
+<pre><code>// com while
+int i = 1;
+while (i &lt;= 5) {
+    System.out.println(i);
+    i++;
+}
+
+// com for
+for (int j = 1; j &lt;= 5; j++) {
+    System.out.println(j);
+}</code></pre>
+<h3>do-while: validar uma nota</h3>
+<pre><code>double nota;
+do {
+    System.out.print(&quot;Nota (0 a 10): &quot;);
+    nota = sc.nextDouble();
+    if (nota &lt; 0 || nota &gt; 10) {
+        System.out.println(&quot;Valor inválido, tente de novo.&quot;);
+    }
+} while (nota &lt; 0 || nota &gt; 10);</code></pre>
+<h3>Acumulador e break: ler nomes até “fim”</h3>
+<pre><code>int quantidade = 0;
+while (true) {
+    System.out.print(&quot;Nome do aluno (ou fim): &quot;);
+    String nome = sc.nextLine();
+    if (nome.equalsIgnoreCase(&quot;fim&quot;)) {
+        break;
+    }
+    quantidade++;
+}
+System.out.println(&quot;Alunos cadastrados: &quot; + quantidade);</code></pre>
+</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os 6 obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/03_Estruturas_de_Repeticao.pdf" download>caderno em PDF</a>.</p>
+    <ul class="ex-lista"><li class="ex" data-ex="EX092">
+  <div><span class="cod">EX092</span><strong>Sequência de 1 a 20</strong><p>Faça um programa que mostre os números de 1 a 20, um abaixo do outro. Depois, modifique o programa para mostrar os números um ao lado do outro, separados por espaço.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX097">
+  <div><span class="cod">EX097</span><strong>Somatório de 1 a N</strong><p>Faça um programa que leia um número inteiro positivo N e mostre a soma de todos os números de 1 a N.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX104">
+  <div><span class="cod">EX104</span><strong>Tabuada</strong><p>Desenvolva um gerador de tabuada para qualquer número inteiro de 1 a 10. O usuário informa o número e a operação desejada (+, −, * ou /), e o programa mostra as 10 linhas da tabuada.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX107">
+  <div><span class="cod">EX107</span><strong>Validação de Nota</strong><p>Faça um programa que peça uma nota entre 0 e 10. Mostre uma mensagem caso o valor seja inválido e continue pedindo até que o usuário informe um valor válido.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX112">
+  <div><span class="cod">EX112</span><strong>Média de N Notas</strong><p>Faça um programa que pergunte quantas notas serão informadas, leia cada uma delas e mostre a média com duas casas decimais.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX114">
+  <div><span class="cod">EX114</span><strong>Maior, Menor e Soma</strong><p>Faça um programa que pergunte quantos números serão digitados (N), leia os N números e mostre o menor, o maior e a soma. Aceite apenas números entre 0 e 1000: se o valor estiver fora da faixa, peça novamente.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX121*" data-opcional>
+  <div><span class="cod">EX121</span><strong>Fatorial</strong><span class="opc">★ opcional</span><p>Faça um programa que calcule o fatorial de um número inteiro N (N! = N × (N−1) × ... × 1, com 0! = 1). Mostre a conta no formato do exemplo. Permita que o usuário calcule várias vezes e aceite apenas números de 0 a 15. Dica: O fatorial cresce muito rápido. Use long, que comporta até 20!.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX124*" data-opcional>
+  <div><span class="cod">EX124</span><strong>Número Primo</strong><span class="opc">★ opcional</span><p>Um número primo é divisível somente por 1 e por ele mesmo. Faça um programa que leia um número inteiro maior que 1 e informe se ele é primo. Caso não seja, mostre por quais números (além de 1 e dele mesmo) ele é divisível.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li></ul>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 03</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-02/index.html">← Aula 02</a><a class="botao primario" href="../aula-04/index.html">Aula 04 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="">
+      <div><strong>Lógica de Programação com Java</strong><br>Prof. Rodrigo Lyra · Treina Recife · Turma 2027</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 01 · Fundamentos: lógica, variáveis e entrada e saída</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco">
+<section class="slide capa">
+  <div class="capa-topo"><img src="../../assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
+  <div class="capa-faixa"><h1><small>Aula 01 · Estruturas imperativas</small>Lógica de Programação<br>com Java</h1>
+    <img class="java" src="../../assets/img/java.png" alt="">
+    <span class="prof">Prof. Rodrigo Lyra</span></div>
+  <div class="capa-base">
+    <div class="tema-aula"><span>hoje</span>Fundamentos: lógica, variáveis e entrada e saída</div>
+    <img src="../../assets/img/mascote.png" alt="">
+    <div class="data-aula">Do Zero ao Full Stack<br>Turma 2027</div>
+  </div>
+  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
+</section>
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quem sou eu</div>
+  <h2>Prof. Rodrigo Lyra</h2>
+  <div class="cols" style="grid-template-columns:1fr 2.6fr;gap:4%">
+    <div class="centro">
+      <img class="foto-prof" src="../../assets/img/rodrigo.png" alt="Foto do Prof. Rodrigo Lyra">
+      <p class="pequeno"><strong>Rodrigo M. M. Lyra</strong><br><span class="suave">Educação Tech · Gestor de TI · Dev</span></p>
+      <p class="pequeno suave">rodrigolyragti@gmail.com<br>in/rodrigolyragti · @rodrigo_lyra<br>github.com/rodrigolyragti</p>
+    </div>
+    <div>
+      <div class="cols c3" style="gap:3%">
+        <div class="card destaque"><span class="ic">🧑‍🏫</span><h3>Hoje</h3><p>CEO da Rodrigo Lyra Consultoria Digital. Professor e consultor de projetos na Treina Recife.</p></div>
+        <div class="card"><span class="ic">🛠️</span><h3>Na prática</h3><p>Automação com Excel/VBA, Python e IA. Requisitos e bancos SQL.</p></div>
+        <div class="card"><span class="ic">🎓</span><h3>Formação</h3><p>Gestão da TI · CESAR School<br>Comunicação · UNICAP<br>Esp. em Gestão de Pessoas<br>MBA (em andamento) · FNAT</p></div>
+      </div>
+      <div class="analogia" style="margin-top:.8em"><span class="ic">📚</span><div><b>autor</b>Dois e-books didáticos: <strong>Lógica de Programação</strong> e <strong>Programação Orientada a Objetos com Java</strong>.</div></div>
+    </div>
+  </div>
+  <div class="notas">Apresentação em 1 minuto. Depois, perguntar o nome de cada aluno, de onde vem e o que espera do curso.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">minha jornada</div>
+  <h2>Eu também não comecei na programação</h2>
+  <div class="cols c4" style="gap:2%">
+    <div class="card"><span class="chip azul">2005–2010</span><h3 style="margin-top:.4em">Comunicação</h3><p>Graduação em Comunicação Social na UNICAP.</p></div>
+    <div class="card"><span class="chip azul">2013–2023</span><h3 style="margin-top:.4em">Gestão de equipes</h3><p>Coordenação de equipes e projetos. A partir de 2018: processos, contratos e bancos de dados.</p></div>
+    <div class="card"><span class="chip azul">2023</span><h3 style="margin-top:.4em">Virada para a TI</h3><p>Gestão da TI na CESAR School, consultoria em automação e início na Treina Recife.</p></div>
+    <div class="card destaque"><span class="chip">hoje</span><h3 style="margin-top:.4em">Tecnologia + ensino</h3><p>Automação com IA, projetos de software e aulas de lógica, Java e SQL.</p></div>
+  </div>
+  <div class="analogia" style="margin-top:.8em"><span class="ic">🚀</span><div><b>o recado</b>Dá para chegar à tecnologia vindo de outra área. A lógica que você aprende aqui é o primeiro passo dessa jornada.</div></div>
+  <div class="notas">Contar a própria transição de carreira: muitos alunos adultos estão no mesmo momento.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">combinados</div>
+  <h2>Como o curso funciona</h2>
+  <div class="cols c4">
+    <div class="card"><span class="ic">🏫</span><h3>Na sala</h3><p>Slides + código ao vivo no VS Code. Você digita junto.</p></div>
+    <div class="card"><span class="ic">🌐</span><h3>No site</h3><p>Slides, código de cada aula, exercícios e instalação. Tudo em um lugar.</p></div>
+    <div class="card"><span class="ic">🏠</span><h3>Em casa</h3><p>Exercícios obrigatórios de cada aula. Marque no site o que resolveu.</p></div>
+    <div class="card"><span class="ic">💬</span><h3>Travou?</h3><p>Grupo da turma: mande o print do erro <strong>e</strong> do código.</p></div>
+  </div>
+  <div class="dica">Ninguém aprende a nadar vendo vídeo de natação. Programação é igual: a prática é que ensina.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">a jornada</div>
+  <h2>Do Zero ao Full Stack</h2>
+  <div class="cols c4 pequeno" style="gap:2%">
+    <div class="card destaque"><span class="chip">você está aqui</span><h3 style="margin-top:.4em">Lógica com Java</h3><p>36h</p></div>
+    <div class="card"><h3>SQL</h3><p>DDL, DCL e DML · 18h</p></div>
+    <div class="card"><h3>Git e GitHub</h3><p>6h</p></div>
+    <div class="card"><h3>POO com Java</h3><p>18h</p></div>
+    <div class="card"><h3>Spring Boot</h3><p>24h</p></div>
+    <div class="card"><h3>HTML, CSS e JS</h3><p>Bootstrap · 30h</p></div>
+    <div class="card"><h3>React JS</h3><p>24h</p></div>
+    <div class="card"><h3>Carreira</h3><p>SCRUM + orientação profissional</p></div>
+  </div>
+  <p class="pequeno suave" style="margin-top:.6em">Fecha com um <strong>projeto real</strong>. Tudo o que vem depois usa a lógica que começa hoje.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ementa</div>
+  <h2>Nossas 6 aulas</h2>
+  <div class="cols c3" style="gap:2.4%">
+    <div class="card"><span class="chip azul">01</span> <strong>Fundamentos</strong><p>variáveis, tipos, operadores, entrada e saída</p></div>
+    <div class="card"><span class="chip azul">02</span> <strong>Decisão</strong><p>if, else if, switch, E/OU/NÃO</p></div>
+    <div class="card"><span class="chip azul">03</span> <strong>Repetição</strong><p>while, do-while, for</p></div>
+    <div class="card"><span class="chip azul">04</span> <strong>Strings</strong><p>medir, recortar e percorrer textos</p></div>
+    <div class="card"><span class="chip azul">05</span> <strong>Arrays</strong><p>vários valores em uma variável</p></div>
+    <div class="card"><span class="chip azul">06</span> <strong>ArrayList</strong><p>listas que crescem sozinhas</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Explicar o que é um <strong>algoritmo</strong> com um exemplo do dia a dia</li>
+    <li>Rodar seu primeiro programa Java no <strong>VS Code</strong></li>
+    <li>Guardar dados em <strong>variáveis</strong> do tipo certo</li>
+    <li>Fazer contas — e entender por que <code>7 / 2</code> dá <code>3</code></li>
+    <li>Ler dados do teclado e mostrar o resultado na tela</li>
+  </ul>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">como estudar</div>
+  <h2>Seu kit de estudo</h2>
+  <div class="cols c3">
+    <div class="card"><span class="ic">📘</span><h3>Documentação</h3><p>docs.oracle.com · a fonte oficial. Use para consultar.</p></div>
+    <div class="card"><span class="ic">🧪</span><h3>W3Schools</h3><p>w3schools.com/java · exemplos curtos que rodam no navegador.</p></div>
+    <div class="card"><span class="ic">🏋️</span><h3>Beecrowd</h3><p>beecrowd.com.br · desafios corrigidos automaticamente.</p></div>
+  </div>
+  <div class="analogia"><span class="ic">🤖</span><div><b>e o ChatGPT, Gemini…?</b>Use a IA como <strong>professor particular</strong>, não como <strong>cola</strong>: peça para explicar o erro, não para resolver o exercício.</div></div>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">1</div><div class="rotulo">parte 1</div><h1>Pensar antes de programar</h1><p>lógica, algoritmo e programa</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">conceito</div>
+  <h2>O que é lógica de programação?</h2>
+  <p class="grande">Organizar o raciocínio em <mark>passos claros</mark> que um computador consiga seguir.</p>
+  <div class="cols" style="margin-top:.8em">
+    <div class="analogia"><span class="ic">🗺️</span><div><b>pense no GPS</b>Ele não “sabe” o caminho: segue regras. “Em 200 m vire à direita. <em>Se</em> houver trânsito, recalcule.”</div></div>
+    <div class="caixa"><p><strong>Lógica</strong> = o raciocínio organizado.</p><p><strong>Programar</strong> = escrever esse raciocínio numa língua que o computador entende.</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">conceito</div>
+  <h2>Algoritmo: uma receita</h2>
+  <p>Uma sequência <strong>finita</strong> de passos <strong>bem definidos</strong> que transforma uma entrada em uma saída.</p>
+  <div class="cols">
+    <ol class="passos-n pequeno">
+      <li>Pegue uma fatia de pão e coloque no prato</li>
+      <li>Coloque uma fatia de queijo sobre o pão</li>
+      <li>Coloque uma fatia de presunto</li>
+      <li>Coloque <em>um pouco</em> de alface</li>
+      <li>Feche com outra fatia de pão</li>
+    </ol>
+    <div>
+      <div class="caixa laranja fragmento"><h3>🤔 Um robô conseguiria seguir?</h3><p class="pequeno">“Um pouco” é quanto? Que prato? E se acabar o queijo? O computador <strong>não adivinha</strong>: cada passo precisa ser exato.</p></div>
+      <p class="pequeno suave fragmento">Curiosidade: Ada Lovelace escreveu, por volta de 1840, o que é considerado o primeiro algoritmo para uma máquina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">entendendo o problema</div>
+  <h2>Leia com atenção 🥚</h2>
+  <div class="cols">
+    <div class="card"><p>“João, vá ao mercado e traga 6 ovos. <strong>Se tiver suco</strong>, traga dois.”</p><p class="fragmento"><span class="chip">resposta</span> João voltou com <strong>2 ovos</strong>. Pela frase, ele não está errado! O enunciado é ambíguo.</p></div>
+    <div class="card"><p>“Maria comprou 7 ovos, quebrou 2, fritou 2 e comeu 2.”</p><p class="fragmento"><span class="chip">resposta</span> Sobraram <strong>5</strong>: ela fritou e comeu os <em>mesmos</em> ovos.</p></div>
+  </div>
+  <div class="dica fragmento">Metade dos erros de programação nasce de um enunciado mal lido. Entenda antes de digitar.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">formas de expressar</div>
+  <h2>Narrativa ou fluxograma?</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><span class="ic">📝</span><h3>Descrição narrativa</h3><p>Em português: “Leia dois números, some e mostre o resultado.”<br>Simples, mas pode ser ambígua.</p></div>
+      <div class="card" style="margin-top:.6em"><span class="ic">🔷</span><h3>Fluxograma</h3><p>Símbolos padronizados mostram o caminho. Visual e sem ambiguidade.</p></div>
+    </div>
+    <div class="fluxo pequeno" style="flex-direction:column">
+      <div style="border-radius:99px;text-align:center">▶ Início</div>
+      <div>📥 Ler num1, num2</div>
+      <div>⚙️ soma ← num1 + num2</div>
+      <div>📤 Mostrar soma</div>
+      <div style="border-radius:99px;text-align:center;border-color:var(--azul);background:var(--caixa)">⏹ Fim</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">conceito</div>
+  <h2>Programa e linguagem de programação</h2>
+  <div class="cols">
+    <div class="caixa"><h3>Programa</h3><p class="pequeno">Instruções em sequência lógica para fazer uma tarefa: somar números, calcular o IMC, gerar a folha de pagamento.</p></div>
+    <div class="caixa"><h3>Linguagem</h3><p class="pequeno">Notação com regras de escrita (<strong>sintaxe</strong>) e de significado (<strong>semântica</strong>). Java é uma delas.</p></div>
+  </div>
+  <p style="margin-top:.6em">Todo programa combina só três tipos de estrutura:</p>
+  <div class="cols c3">
+    <div class="card centro"><span class="ic">➡️</span><h3>Sequência</h3><p>uma instrução após a outra · aula 01</p></div>
+    <div class="card centro"><span class="ic">🔀</span><h3>Decisão</h3><p>escolher um caminho · aula 02</p></div>
+    <div class="card centro"><span class="ic">🔁</span><h3>Repetição</h3><p>repetir um bloco · aula 03</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ambiente</div>
+  <h2>Nossas ferramentas</h2>
+  <div class="cols">
+    <div class="card"><span class="ic">☕</span><h3>JDK 21</h3><p>O motor do Java: o <code>javac</code> traduz seu código e a JVM executa. Já vem com tudo para rodar programas.</p></div>
+    <div class="card"><span class="ic">🧑‍💻</span><h3>VS Code + Extension Pack for Java</h3><p>Onde escrevemos o código: cores, autocompletar, botão <strong>Run</strong> e depurador.</p></div>
+  </div>
+  <div class="analogia"><span class="ic">🍳</span><div><b>pense numa cozinha</b>O VS Code é a <strong>bancada</strong> onde você prepara a receita. O JDK é o <strong>fogão</strong> que faz ela virar comida.</div></div>
+  <div class="dica">Passo a passo da instalação: site do curso → <strong>Instalação</strong>.</div>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">2</div><div class="rotulo">parte 2</div><h1>Fundamentos de Java</h1><p>estrutura, variáveis, tipos e operadores</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">estrutura</div>
+  <h2>Anatomia de um programa Java</h2>
+  <div class="cols c64">
+<pre><code>public class Main {
+    public static void main(String[] args) {
+        // suas instruções aqui
+        System.out.println("Olá, Mundo!");
+    }
+}</code></pre>
+    <ul class="pequeno">
+      <li>Todo código mora dentro de uma <code>class</code></li>
+      <li>Arquivo = nome da classe: <code>Main.java</code></li>
+      <li>A execução começa no <code>main</code></li>
+      <li>Toda instrução termina com <code>;</code></li>
+      <li>Blocos ficam entre <code>{ }</code></li>
+      <li><code>System</code> ≠ <code>system</code>: maiúsculas importam</li>
+    </ul>
+  </div>
+  <div class="analogia"><span class="ic">🏠</span><div><b>em uma frase</b>A <code>class</code> é a casa; o <code>main</code> é a porta de entrada, por onde o Java sempre começa.</div></div>
+  <div class="notas">public: acessível de qualquer lugar · static: a JVM chama sem criar objeto · void: não devolve valor · String[] args: argumentos da linha de comando. Detalhes em POO.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">mão na massa</div>
+  <h2>Lab: seu primeiro programa</h2>
+  <div class="cols">
+    <ol class="passos-n">
+      <li>Crie a pasta <code>logica-java</code> e abra no VS Code</li>
+      <li>Novo arquivo: <code>Main.java</code></li>
+      <li>Digite o código do slide anterior</li>
+      <li>Clique em <strong>▶ Run</strong></li>
+      <li>Troque a mensagem pelo seu nome</li>
+    </ol>
+    <div>
+<pre class="saida"><code>Olá, Mundo!</code></pre>
+      <div class="atencao"><code>';' expected</code>? Faltou ponto e vírgula. Sempre leia a <strong>primeira linha</strong> do erro: ela diz o arquivo e a linha.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">variáveis</div>
+  <h2>Variável: uma caixa com etiqueta</h2>
+  <div class="cols">
+    <div>
+      <p>Um espaço na memória com <strong>nome</strong>, <strong>tipo</strong> e <strong>valor</strong>.</p>
+<pre><code>String nome = "José da Silva";
+int idade = 29;
+double salario = 1500.00;</code></pre>
+      <p class="pequeno">Java é <strong>fortemente tipada</strong>: o tipo é declarado na criação e conferido antes de rodar.</p>
+    </div>
+    <div>
+      <div class="memoria">
+        <div><b>nome</b><span>"José da Silva"</span></div>
+        <div class="lar"><b>idade</b><span>29</span></div>
+        <div><b>salario</b><span>1500.0</span></div>
+      </div>
+      <div class="analogia"><span class="ic">📦</span><div><b>em uma frase</b>O nome fica na etiqueta, o valor dentro da caixa. O tipo diz o que cabe nela.</div></div>
+      <p class="pequeno">Constante: <code>final double TAXA = 0.15;</code> — a caixa é lacrada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">tipos de dados</div>
+  <h2>Os tipos que mais vamos usar</h2>
+  <table>
+    <tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr>
+    <tr><td><code>int</code></td><td>🔢 números inteiros</td><td><code>int idade = 30;</code></td></tr>
+    <tr><td><code>double</code></td><td>📏 números com casas decimais</td><td><code>double altura = 1.75;</code></td></tr>
+    <tr><td><code>char</code></td><td>🔤 um caractere (aspas simples)</td><td><code>char sexo = 'F';</code></td></tr>
+    <tr><td><code>boolean</code></td><td>✅ verdadeiro ou falso</td><td><code>boolean aprovado = true;</code></td></tr>
+    <tr><td><code>long</code></td><td>🌍 inteiros enormes</td><td><code>long pop = 8000000000L;</code></td></tr>
+    <tr><td><code>String</code></td><td>💬 texto (aspas duplas) — é uma classe</td><td><code>String nome = "Ana";</code></td></tr>
+  </table>
+  <div class="notas">Também existem byte, short e float. Em casa: int, double, char, boolean e String resolvem quase tudo.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">nomes</div>
+  <h2>Dando bons nomes</h2>
+  <div class="cols">
+    <div class="caixa"><h3>❌ Regras (senão não compila)</h3><ul class="pequeno">
+      <li>Começa com letra, <code>_</code> ou <code>$</code> — nunca com número</li>
+      <li>Sem espaço e sem hífen</li>
+      <li>Não pode ser palavra reservada: <code>int</code>, <code>class</code>, <code>if</code>…</li>
+      <li><code>nome</code>, <code>Nome</code> e <code>NOME</code> são diferentes</li></ul></div>
+    <div class="caixa laranja"><h3>✨ Boas práticas</h3><ul class="pequeno">
+      <li><strong>camelCase</strong>: <code>nomeCompleto</code>, <code>valorTotal</code></li>
+      <li>Nome que explica: <code>qtdAlunos</code>, não <code>q</code></li>
+      <li>Sem acento e sem ç: <code>salario</code>, <code>mes</code></li>
+      <li>Classes começam com maiúscula: <code>ContaCorrente</code></li></ul></div>
+  </div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>Qual nome de variável <em>não</em> compila?</h2>
+  <div class="ops">
+    <button class="op" type="button">valorTotal</button>
+    <button class="op" type="button">_contador</button>
+    <button class="op" type="button" data-certa>1nome</button>
+    <button class="op" type="button">nota2</button>
+  </div>
+  <p class="explica" hidden>✅ Nomes não podem <strong>começar</strong> com número. <code>nota2</code> pode: o número só não pode vir no começo.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">conversão de tipos</div>
+  <h2>Quem cabe em quem?</h2>
+  <p class="centro" style="font-size:1.1em"><code>byte</code> → <code>short</code> → <code>int</code> → <code>long</code> → <code>float</code> → <code>double</code></p>
+  <div class="cols">
+    <div class="card"><span class="ic">🥛➡️🪣</span><h3>Implícita (automática)</h3><p>Copo no balde: do menor para o maior, sempre cabe.</p>
+<pre><code>int x = 10;
+double y = x;   // 10.0</code></pre></div>
+    <div class="card destaque"><span class="ic">🪣➡️🥛</span><h3>Explícita (casting)</h3><p>Balde no copo: você força com <code>(tipo)</code> e pode derramar.</p>
+<pre><code>double preco = 19.90;
+int p = (int) preco; // 19</code></pre></div>
+  </div>
+  <div class="atencao fragmento"><code>int p = preco;</code> sem o <code>(int)</code> não compila. E <code>boolean</code> não vira número.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">operadores</div>
+  <h2>Fazendo contas</h2>
+  <div class="cols">
+    <table>
+      <tr><th>Op.</th><th>Faz</th><th>Exemplo</th><th>=</th></tr>
+      <tr><td><code>+</code></td><td>soma</td><td><code>2 + 3</code></td><td>5</td></tr>
+      <tr><td><code>-</code></td><td>subtração</td><td><code>5 - 4</code></td><td>1</td></tr>
+      <tr><td><code>*</code></td><td>multiplicação</td><td><code>3 * 4</code></td><td>12</td></tr>
+      <tr><td><code>/</code></td><td>divisão</td><td><code>11 / 2</code></td><td><strong>5</strong></td></tr>
+      <tr><td><code>/</code></td><td>divisão real</td><td><code>11 / 2.0</code></td><td>5.5</td></tr>
+      <tr><td><code>%</code></td><td>resto</td><td><code>11 % 2</code></td><td>1</td></tr>
+    </table>
+    <div>
+      <div class="atencao">Entre dois <code>int</code>, a divisão <strong>joga fora</strong> as casas decimais. Para ter 5.5, um dos lados precisa ser <code>double</code>.</div>
+      <p class="pequeno">Ordem: <code>( )</code> → <code>* / %</code> → <code>+ -</code>, da esquerda para a direita.</p>
+      <p class="pequeno">Atalhos: <code>x += 5;</code> · <code>x++;</code> · <code>x--;</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>Com <code>y = 10</code> e <code>z = 20</code> (int), quanto vale <code>10 + (y + z) / 2</code>?</h2>
+  <div class="ops">
+    <button class="op" type="button">20</button>
+    <button class="op" type="button" data-certa>25</button>
+    <button class="op" type="button">30</button>
+    <button class="op" type="button">15</button>
+  </div>
+  <p class="explica" hidden>✅ Parêntese primeiro: 10 + 20 = 30. Depois a divisão: 30 / 2 = 15. Por fim: 10 + 15 = 25. Sem os parênteses daria 30.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">o operador %</div>
+  <h2>Caixa eletrônico: quantas notas? 💸</h2>
+  <p>Notas de R$ 100, 50, 20 e 10. Sacar <strong>R$ 380</strong> com o menor número de notas:</p>
+  <div class="cols">
+<pre><code>int valor = 380;
+int n100 = valor / 100;  // 3
+valor = valor % 100;     // sobra 80
+int n50 = valor / 50;    // 1
+valor = valor % 50;      // sobra 30
+int n20 = valor / 20;    // 1
+valor = valor % 20;      // sobra 10
+int n10 = valor / 10;    // 1</code></pre>
+    <div>
+      <div class="card"><span class="ic">➗</span><p><code>/</code> responde <strong>quantas</strong> notas cabem.</p></div>
+      <div class="card destaque" style="margin-top:.5em"><span class="ic">🧮</span><p><code>%</code> responde <strong>quanto sobra</strong> para as próximas.</p></div>
+      <p class="pequeno suave">É o desafio EX041 da lista.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">3</div><div class="rotulo">parte 3</div><h1>Entrada e saída</h1><p>conversando com o usuário</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">fluxo de um programa</div>
+  <h2>Entrada → processamento → saída</h2>
+  <div class="fluxo">
+    <div><h3>📥 1. Entrada</h3><p class="pequeno">Receber os dados. Em Java: <code>Scanner</code>.</p></div><span>→</span>
+    <div><h3>⚙️ 2. Processamento</h3><p class="pequeno">Cálculos e decisões sobre os dados.</p></div><span>→</span>
+    <div><h3>📤 3. Saída</h3><p class="pequeno">Mostrar o resultado: <code>println</code>.</p></div>
+  </div>
+  <div class="analogia"><span class="ic">🧃</span><div><b>pense num liquidificador</b>Entram as frutas (entrada), ele bate (processamento), sai o suco (saída). Quase todo exercício da lista 1 é assim.</div></div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">saída</div>
+  <h2>Mostrando na tela</h2>
+  <div class="cols c64">
+<pre><code>System.out.println("Olá!");     // escreve e pula linha
+System.out.print("Nome: ");     // escreve e NÃO pula
+System.out.println("Idade: " + idade); // + junta
+
+double media = 7.756;
+System.out.printf("Média: %.2f%n", media);</code></pre>
+    <table class="pequeno"><tr><th>printf</th><th>significa</th></tr>
+      <tr><td><code>%d</code></td><td>inteiro</td></tr><tr><td><code>%.2f</code></td><td>real, 2 casas</td></tr>
+      <tr><td><code>%s</code></td><td>texto</td></tr><tr><td><code>%n</code></td><td>nova linha</td></tr></table>
+  </div>
+<pre class="saida"><code>Média: 7.76</code></pre>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">entrada</div>
+  <h2>Lendo do teclado com Scanner</h2>
+  <div class="cols" style="grid-template-columns:2fr 1fr">
+<pre><code>import java.util.Scanner;
+
+public class Ola {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Seu nome: ");
+        String nome = sc.nextLine();
+        System.out.print("Sua idade: ");
+        int idade = sc.nextInt();
+        System.out.println(nome + " tem " + idade + " anos");
+        sc.close();
+    }
+}</code></pre>
+    <table class="pequeno"><tr><th>Método</th><th>Lê</th></tr>
+      <tr><td><code>nextInt()</code></td><td>int</td></tr><tr><td><code>nextDouble()</code></td><td>double</td></tr>
+      <tr><td><code>next()</code></td><td>uma palavra</td></tr><tr><td><code>nextLine()</code></td><td>a linha toda</td></tr>
+      <tr><td><code>next().charAt(0)</code></td><td>um char</td></tr></table>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">pegadinhas</div>
+  <h2>Dois cuidados com o Scanner</h2>
+  <div class="cols">
+    <div class="card"><span class="ic">↩️</span><h3>1. O Enter que sobra</h3><p>Depois de <code>nextInt()</code> ou <code>nextDouble()</code> o Enter fica “esperando”. Se o próximo for <code>nextLine()</code>, chame um <code>sc.nextLine();</code> antes para descartá-lo.</p></div>
+    <div class="card destaque"><span class="ic">🔣</span><h3>2. Vírgula ou ponto?</h3><p>No Windows em português o Scanner espera <code>7,5</code>. Para aceitar <code>7.5</code>:</p>
+<pre><code>Scanner sc = new Scanner(System.in)
+        .useLocale(java.util.Locale.US);</code></pre></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">mão na massa</div>
+  <h2>Lab: média de duas notas</h2>
+  <div class="cols">
+    <ol class="passos-n">
+      <li><strong>Entrada:</strong> <code>nota1</code> e <code>nota2</code> (<code>double</code>)</li>
+      <li><strong>Processamento:</strong> <code>media = (nota1 + nota2) / 2</code></li>
+      <li><strong>Saída:</strong> <code>printf("Média: %.2f%n", media)</code></li>
+      <li><strong>Teste:</strong> 7.0 e 8.5 → 7.75</li>
+    </ol>
+    <div>
+<pre class="saida"><code>Primeira nota: 7,0
+Segunda nota: 8,5
+Média: 7,75</code></pre>
+      <div class="atencao">Sem parênteses, <code>nota1 + nota2 / 2</code> divide só a segunda nota. O resultado fica errado — e o Java não avisa!</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">revisão</div>
+  <h2>Vire as cartas 🃏</h2>
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">int</div><div class="verso">números inteiros: 10, -5, 0</div></div></div>
+    <div class="virar"><div><div class="frente">double</div><div class="verso">números com casas decimais: 3.14</div></div></div>
+    <div class="virar"><div><div class="frente">%</div><div class="verso">resto da divisão: 11 % 2 = 1</div></div></div>
+    <div class="virar"><div><div class="frente">(int)</div><div class="verso">casting: força a conversão e corta os decimais</div></div></div>
+    <div class="virar"><div><div class="frente">Scanner</div><div class="verso">lê do teclado (import java.util.Scanner)</div></div></div>
+    <div class="virar"><div><div class="frente">printf</div><div class="verso">saída formatada: %.2f, %d, %s</div></div></div>
+    <div class="virar"><div><div class="frente">final</div><div class="verso">constante: o valor não muda</div></div></div>
+    <div class="virar"><div><div class="frente">11 / 2</div><div class="verso">5 — divisão entre inteiros</div></div></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">para casa</div>
+  <h2>Missão da semana 🎯</h2>
+  <div class="cols">
+    <div>
+      <ul class="objetivos">
+        <li>Obrigatórios: EX001, EX003, EX005, EX009, EX014, EX020</li>
+        <li>Desafios ★: EX041 (cédulas) e EX043 (soma dos algarismos)</li>
+        <li>Marque cada um como resolvido no site</li>
+      </ul>
+    </div>
+    <div class="caixa azul"><h3>Próxima aula</h3><p>Estruturas de decisão: ensinar o programa a <strong>escolher</strong> com <code style="background:rgba(255,255,255,.15);color:#fff;border:0">if</code>, <code style="background:rgba(255,255,255,.15);color:#fff;border:0">else</code> e <code style="background:rgba(255,255,255,.15);color:#fff;border:0">switch</code>.</p></div>
+  </div>
+</section>
+
+</main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

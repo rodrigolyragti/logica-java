@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 06 · ArrayList · Lógica com Java</title>
+<meta name="description" content="Quando não sabemos quantos itens virão: a lista que cresce e diminui sozinha. Adicionar, ler, alterar, remover, pesquisar e percorrer um ArrayList.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/logica-java/logica-java/aula-06/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 06 · ArrayList · Lógica com Java">
+<meta property="og:description" content="Quando não sabemos quantos itens virão: a lista que cresce e diminui sozinha. Adicionar, ler, alterar, remover, pesquisar e percorrer um ArrayList.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/logica-java/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-06">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma 2027</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../instalacao.html">Instalação</a><a href="../../logica-java/index.html" aria-current="page">Aulas</a><a href="../../exercicios.html">Exercícios</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula 06 de 6</div>
+  <h1>ArrayList</h1>
+  <p>Quando não sabemos quantos itens virão: a lista que cresce e diminui sozinha. Adicionar, ler, alterar, remover, pesquisar e percorrer um ArrayList.</p>
+  <div class="meta"><span>6 exercícios + 2 opcionais</span><span>slides em HTML</span><span>ArrayList</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/06_ArrayList.pdf" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-06.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>O ArrayList é uma fila de pessoas: entra gente no fim, sai gente do meio, e a fila se reorganiza sozinha.</p></div></div>
+    <ul class="vimos"><li>Array tem tamanho fixo; <code>ArrayList</code> cresce e diminui conforme a necessidade</li><li>Criação: <code>ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();</code> (importar <code>java.util.ArrayList</code>)</li><li>Tipos primitivos viram classes: <code>ArrayList&lt;Integer&gt;</code>, <code>ArrayList&lt;Double&gt;</code></li><li><code>add()</code>, <code>get(i)</code>, <code>set(i, valor)</code>, <code>remove()</code>, <code>size()</code></li><li><code>contains()</code> e <code>indexOf()</code> para pesquisar</li><li>Percorrer com <code>for</code> + <code>get(i)</code> ou com <code>for-each</code></li><li>Listas paralelas: a posição <em>i</em> de uma corresponde à posição <em>i</em> da outra</li></ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    <h3>Operações básicas</h3>
+<pre><code>import java.util.ArrayList;
+
+public class Listas {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();
+        nomes.add(&quot;Ana&quot;);
+        nomes.add(&quot;Bruno&quot;);
+        nomes.add(&quot;Carlos&quot;);
+
+        System.out.println(nomes);          // [Ana, Bruno, Carlos]
+        System.out.println(nomes.get(1));   // Bruno
+        nomes.set(2, &quot;Duda&quot;);               // troca Carlos por Duda
+        nomes.remove(0);                    // remove Ana
+        System.out.println(nomes.size());   // 2
+        System.out.println(nomes.contains(&quot;Duda&quot;)); // true
+    }
+}</code></pre>
+<h3>Lista de compras até digitar FIM</h3>
+<pre><code>ArrayList&lt;String&gt; compras = new ArrayList&lt;&gt;();
+while (true) {
+    System.out.print(&quot;Produto (ou FIM): &quot;);
+    String produto = sc.nextLine();
+    if (produto.equalsIgnoreCase(&quot;FIM&quot;)) {
+        break;
+    }
+    compras.add(produto);
+}
+for (String item : compras) {
+    System.out.println(&quot;- &quot; + item);
+}
+System.out.println(compras.size() + &quot; itens&quot;);</code></pre>
+</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os 6 obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/06_ArrayList.pdf" download>caderno em PDF</a>.</p>
+    <ul class="ex-lista"><li class="ex" data-ex="EX223">
+  <div><span class="cod">EX223</span><strong>Lista de Compras</strong><p>Faça um programa que receba nomes de produtos e adicione-os a um ArrayList até que seja digitada a palavra &quot;FIM&quot; (que não entra na lista). Ao final, mostre a quantidade de produtos e a lista em ordem alfabética.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX224">
+  <div><span class="cod">EX224</span><strong>Conversão de Array para ArrayList</strong><p>Faça um programa que leia 5 números inteiros, guarde-os em um array e depois copie-os para um ArrayList. Mostre o ArrayList e adicione mais um número digitado pelo usuário, mostrando a lista novamente (isso não seria possível com o array de tamanho fixo).</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX225">
+  <div><span class="cod">EX225</span><strong>Remoção de Negativos</strong><p>Elabore um programa que receba números inteiros e adicione-os a um ArrayList até que seja digitado 0 (que não entra na lista). Remova da lista todos os valores negativos e mostre a lista final e a quantidade de valores removidos.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX226">
+  <div><span class="cod">EX226</span><strong>Aprovados da Turma</strong><p>Faça um programa que receba o nome e a nota de alunos, guardando os nomes em um ArrayList e as notas em outro. A leitura termina quando o nome for &quot;FIM&quot;. Mostre a média da turma e o nome dos alunos aprovados (nota maior ou igual a 7.0).</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX230">
+  <div><span class="cod">EX230</span><strong>Gerenciador de Nomes</strong><p>Crie um programa com um menu que permita: 1 – adicionar um nome; 2 – remover um nome; 3 – pesquisar um nome (informar se está ou não na lista); 4 – exibir todos os nomes; 0 – sair. Use um ArrayList de Strings e mostre mensagens adequadas, por exemplo, ao tentar remover um nome que não existe.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX231">
+  <div><span class="cod">EX231</span><strong>Fila de Atendimento</strong><p>Uma clínica controla a fila de atendimento com um ArrayList. O programa recebe comandos: &quot;C nome&quot; indica a chegada de um paciente (entra no final da fila); &quot;A&quot; indica um atendimento (o primeiro da fila sai); &quot;FIM&quot; encerra. Trate o caso de atendimento com a fila vazia. Ao final, mostre os pacientes atendidos e os que continuam na fila.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX233*" data-opcional>
+  <div><span class="cod">EX233</span><strong>Agenda de Contatos</strong><span class="opc">★ opcional</span><p>Faça uma agenda com dois ArrayLists paralelos: um para nomes e outro para telefones (a posição i de um corresponde à posição i do outro). Ofereça um menu para: cadastrar contato, buscar o telefone pelo nome, excluir um contato (removendo das duas listas) e listar todos.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX236*" data-opcional>
+  <div><span class="cod">EX236</span><strong>Ranking de Pontuação</strong><span class="opc">★ opcional</span><p>Leia o nome e a pontuação de jogadores até que o nome seja &quot;FIM&quot;, guardando-os em dois ArrayLists paralelos. Ao final, mostre o ranking completo em ordem decrescente de pontuação (ao trocar duas pontuações de lugar, troque também os nomes) e destaque os 3 primeiros colocados.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li></ul>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 06</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-05/index.html">← Aula 05</a><a class="botao primario" href="../../recursos.html">Recursos do curso →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="">
+      <div><strong>Lógica de Programação com Java</strong><br>Prof. Rodrigo Lyra · Treina Recife · Turma 2027</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

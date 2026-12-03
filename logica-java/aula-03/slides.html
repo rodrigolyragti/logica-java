@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 03 · Estruturas de repetição</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco">
+<section class="slide capa">
+  <div class="capa-topo"><img src="../../assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
+  <div class="capa-faixa"><h1><small>Aula 03 · Estruturas de repetição</small>Lógica de Programação<br>com Java</h1>
+    <img class="java" src="../../assets/img/java.png" alt="">
+    <span class="prof">Prof. Rodrigo Lyra</span></div>
+  <div class="capa-base">
+    <div class="tema-aula"><span>hoje</span>Estruturas de repetição</div>
+    <img src="../../assets/img/mascote.png" alt="">
+    <div class="data-aula">Do Zero ao Full Stack<br>Turma 2027</div>
+  </div>
+  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
+</section>
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Repetir instruções sem copiar e colar</li>
+    <li>Escolher entre <code>while</code>, <code>do-while</code> e <code>for</code></li>
+    <li>Usar contadores e acumuladores</li>
+    <li>Achar o maior e o menor valor</li>
+    <li>Sair de um laço com <code>break</code></li>
+  </ul>
+  <div class="analogia"><span class="ic">🏃</span><div><b>pense em voltas na pista</b>Você repete o percurso até a bandeira (a condição) mandar parar. Esquecer a bandeira = correr para sempre.</div></div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">o problema</div>
+  <h2>Mostrar os números de 1 a 1000</h2>
+  <div class="cols">
+<pre><code>System.out.println(1);
+System.out.println(2);
+System.out.println(3);
+// ... mais 997 linhas?</code></pre>
+    <div class="caixa laranja"><p>Um <strong>laço</strong> (loop) repete um bloco de instruções enquanto for necessário.</p>
+<pre><code>for (int i = 1; i <= 1000; i++) {
+    System.out.println(i);
+}</code></pre></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">roteiro</div>
+  <h2>Três formas de repetir</h2>
+  <div class="cols c3">
+    <div class="caixa"><h3>while</h3><p class="pequeno">Repete <strong>enquanto</strong> a condição for verdadeira. Testa antes.</p></div>
+    <div class="caixa"><h3>do-while</h3><p class="pequeno">Executa <strong>pelo menos uma vez</strong> e testa depois.</p></div>
+    <div class="caixa"><h3>for</h3><p class="pequeno">Quando sabemos <strong>quantas vezes</strong> repetir.</p></div>
+  </div>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">1</div><div class="rotulo">parte 1</div><h1>Os três laços</h1><p>while, do-while e for</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">while</div>
+  <h2>Enquanto a condição for verdadeira...</h2>
+  <div class="cols">
+<pre><code>while (condicao) {
+    // repete enquanto for true
+}</code></pre>
+<pre><code>int i = 1;            // 1. início
+while (i <= 5) {      // 2. condição
+    System.out.println(i);
+    i++;              // 3. passo
+}</code></pre>
+  </div>
+  <div class="atencao">Esqueceu o <code>i++</code>? A condição nunca fica falsa: <strong>laço infinito</strong>. Para parar o programa no terminal: <kbd>Ctrl</kbd> + <kbd>C</kbd>.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">teste de mesa</div>
+  <h2>Seguindo o laço com o dedo</h2>
+  <table>
+    <tr><th>Volta</th><th><code>i</code> antes</th><th><code>i &lt;= 5</code>?</th><th>Mostra</th><th><code>i</code> depois</th></tr>
+    <tr class="fragmento"><td>1</td><td>1</td><td class="v">true</td><td>1</td><td>2</td></tr>
+    <tr class="fragmento"><td>2</td><td>2</td><td class="v">true</td><td>2</td><td>3</td></tr>
+    <tr class="fragmento"><td>3</td><td>3</td><td class="v">true</td><td>3</td><td>4</td></tr>
+    <tr class="fragmento"><td>4</td><td>4</td><td class="v">true</td><td>4</td><td>5</td></tr>
+    <tr class="fragmento"><td>5</td><td>5</td><td class="v">true</td><td>5</td><td>6</td></tr>
+    <tr class="fragmento"><td>—</td><td>6</td><td class="f">false</td><td colspan="2">sai do laço</td></tr>
+  </table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">do-while</div>
+  <h2>Primeiro faz, depois pergunta</h2>
+  <div class="cols c64">
+<pre><code>double nota;
+do {
+    System.out.print("Nota (0 a 10): ");
+    nota = sc.nextDouble();
+    if (nota < 0 || nota > 10) {
+        System.out.println("Inválida!");
+    }
+} while (nota < 0 || nota > 10);</code></pre>
+    <div class="caixa laranja"><p>Perfeito para <strong>validar entradas</strong>: precisamos ler pelo menos uma vez antes de saber se está certo.</p><p class="pequeno">Repare no <code>;</code> depois do <code>while</code>.</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">for</div>
+  <h2>Início; condição; passo — tudo numa linha</h2>
+<pre><code>for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}</code></pre>
+  <div class="cols">
+    <div class="caixa"><h3>WHILE</h3>
+<pre><code>int i = 1;
+while (i <= 5) {
+    System.out.println(i);
+    i++;
+}</code></pre></div>
+    <div class="caixa"><h3>FOR (mesmo resultado)</h3>
+<pre><code>for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}</code></pre></div>
+  </div>
+  <p class="pequeno">Os três pedaços do <code>for</code> são separados por <strong>ponto e vírgula</strong>, não por vírgula.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">variações</div>
+  <h2>Contando de outros jeitos</h2>
+<pre><code>for (int i = 10; i <= 20; i++)  { ... }   // de 10 a 20
+for (int i = 150; i >= 99; i--) { ... }   // de 150 até 99 (decrescente)
+for (int i = 10; i <= 50; i += 2) { ... } // pares entre 10 e 50</code></pre>
+  <div class="dica">Pares de outro jeito: percorra de 1 em 1 e use <code>if (i % 2 == 0)</code>. Os dois funcionam; o <code>i += 2</code> faz menos voltas.</div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>Quantas vezes “Oi” aparece?</h2>
+<pre><code>for (int i = 0; i < 10; i += 3) {
+    System.out.println("Oi");
+}</code></pre>
+  <div class="ops">
+    <button class="op" type="button">3</button>
+    <button class="op" type="button" data-certa>4</button>
+    <button class="op" type="button">10</button>
+    <button class="op" type="button">infinitas</button>
+  </div>
+  <p class="explica" hidden><code>i</code> vale 0, 3, 6 e 9 (4 voltas). Quando vira 12, <code>12 &lt; 10</code> é falso e o laço termina.</p>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">2</div><div class="rotulo">padrões</div><h1>Contar, somar, comparar</h1><p>o que fazemos dentro dos laços</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">contador e acumulador</div>
+  <h2>Soma e média de 5 notas</h2>
+  <div class="cols c64">
+<pre><code>double soma = 0;           // acumulador começa em 0
+for (int i = 1; i <= 5; i++) {
+    System.out.print("Nota " + i + ": ");
+    double nota = sc.nextDouble();
+    soma += nota;          // soma = soma + nota
+}
+double media = soma / 5;
+System.out.printf("Soma: %.1f%n", soma);
+System.out.printf("Média: %.2f%n", media);</code></pre>
+    <div><div class="caixa"><h3>Contador</h3><p class="pequeno">soma 1 a cada vez: <code>cont++</code></p></div>
+      <div class="caixa laranja" style="margin-top:.5em"><h3>Acumulador</h3><p class="pequeno">soma um valor variável: <code>soma += nota</code></p></div>
+      <p class="pequeno">Os dois são declarados <strong>antes</strong> do laço.</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">maior e menor</div>
+  <h2>Guardando o maior valor visto até agora</h2>
+<pre><code>int maior = Integer.MIN_VALUE;
+int menor = Integer.MAX_VALUE;
+for (int i = 1; i <= n; i++) {
+    int valor = sc.nextInt();
+    if (valor > maior) maior = valor;
+    if (valor < menor) menor = valor;
+}</code></pre>
+  <div class="dica">Outra saída: use o <strong>primeiro valor lido</strong> como maior e menor iniciais.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">break e continue</div>
+  <h2>Saindo antes da hora</h2>
+  <div class="cols">
+    <div><h3><code>break</code>: interrompe o laço</h3>
+<pre><code>while (true) {
+    String nome = sc.nextLine();
+    if (nome.equalsIgnoreCase("fim")) {
+        break;
+    }
+    System.out.println("Olá, " + nome);
+}</code></pre></div>
+    <div><h3><code>continue</code>: pula para a próxima volta</h3>
+<pre><code>for (int i = 1; i <= 10; i++) {
+    if (i % 3 == 0) {
+        continue; // pula 3, 6, 9
+    }
+    System.out.println(i);
+}</code></pre></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: tabuada</h2>
+  <p>Leia um número de 1 a 10 e mostre a tabuada de multiplicação dele.</p>
+<pre><code>System.out.print("Tabuada do: ");
+int n = sc.nextInt();
+for (int i = 1; i <= 10; i++) {
+    System.out.printf("%d x %d = %d%n", n, i, n * i);
+}</code></pre>
+  <div class="caixa laranja">Desafio: valide a entrada com <code>do-while</code> e deixe o usuário escolher a operação (+, −, *, /). É o EX104.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: nomes e notas de 3 alunos</h2>
+  <ol class="pequeno">
+    <li>Repita 3 vezes: leia o nome e a nota</li>
+    <li>Acumule as notas</li>
+    <li>Guarde o nome de quem tirou a maior nota</li>
+    <li>No final, mostre a média da turma e o melhor aluno</li>
+  </ol>
+  <div class="atencao">Lendo <code>nextDouble()</code> e depois <code>nextLine()</code>? Lembre do <code>sc.nextLine();</code> extra para descartar o Enter.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">resumo</div>
+  <h2>Qual laço usar?</h2>
+  <div class="cols c3">
+    <div class="card"><span class="ic">🔢</span><h3>Sei quantas vezes</h3><p>“mostre de 1 a 100”, “leia 5 notas”</p><p style="margin-top:.4em"><span class="chip azul">for</span></p></div>
+    <div class="card"><span class="ic">❓</span><h3>Não sei quantas vezes</h3><p>“leia até digitar fim”, “enquanto houver saldo”</p><p style="margin-top:.4em"><span class="chip azul">while</span></p></div>
+    <div class="card destaque"><span class="ic">🛡️</span><h3>Preciso fazer pelo menos 1 vez</h3><p>“peça a nota até ser válida”, menus</p><p style="margin-top:.4em"><span class="chip">do-while</span></p></div>
+  </div>
+  <div class="dica">Todos os três podem resolver os mesmos problemas. A escolha certa deixa o código mais fácil de ler.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">revisão</div>
+  <h2>Vire as cartas</h2>
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">while</div><div class="verso">testa antes; pode rodar zero vezes</div></div></div>
+    <div class="virar"><div><div class="frente">do-while</div><div class="verso">roda pelo menos uma vez; ótimo para validar</div></div></div>
+    <div class="virar"><div><div class="frente">for</div><div class="verso">início; condição; passo — sabemos quantas vezes</div></div></div>
+    <div class="virar"><div><div class="frente">soma += x</div><div class="verso">acumulador: soma = soma + x</div></div></div>
+    <div class="virar"><div><div class="frente">cont++</div><div class="verso">contador: soma 1</div></div></div>
+    <div class="virar"><div><div class="frente">break</div><div class="verso">sai do laço na hora</div></div></div>
+    <div class="virar"><div><div class="frente">continue</div><div class="verso">pula para a próxima volta</div></div></div>
+    <div class="virar"><div><div class="frente">laço infinito</div><div class="verso">a condição nunca fica falsa — Ctrl+C</div></div></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">para casa</div>
+  <h2>Missão da semana 🎯</h2>
+  <ul class="objetivos">
+    <li>Obrigatórios: EX092, EX097, EX104, EX107, EX112 e EX114</li>
+    <li>Desafios ★: EX121 (fatorial) e EX124 (número primo)</li>
+    <li>O caderno 3 tem 87 exercícios: ótimo para treinar até a prova</li>
+  </ul>
+  <div class="caixa azul" style="margin-top:.8em"><h3>Próxima aula</h3><p>Manipulação de Strings: medir, recortar e percorrer textos.</p></div>
+</section>
+
+</main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

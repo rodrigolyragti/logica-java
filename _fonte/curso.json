@@ -1,0 +1,298 @@
+{
+  "titulo": "Lógica de Programação com Java",
+  "professor": "Prof. Rodrigo Lyra",
+  "turma": "2027",
+  "url": "https://rodrigolyragti.github.io/logica-java",
+  "descricao": "Portal do curso Lógica de Programação com Java da Treina Recife: slides, código de cada aula, exercícios e instalação do ambiente.",
+  "aulas": [
+    {
+      "num": "01",
+      "titulo": "Fundamentos: lógica, variáveis e entrada e saída",
+      "resumo": "Algoritmos, ambiente Java, tipos de dados, variáveis, operadores, Scanner e printf.",
+      "descricao": "Da ideia ao programa: o que é lógica e algoritmo, como um programa Java é organizado, como guardar dados em variáveis, fazer contas e conversar com o usuário pelo teclado.",
+      "vimos": [
+        "Lógica, algoritmo e programa: a “receita” que o computador segue, passo a passo",
+        "Formas de expressar um algoritmo: descrição narrativa e fluxograma",
+        "Nosso ambiente: JDK (compila e executa) e VS Code (editor)",
+        "Estrutura de um programa Java: <code>class</code>, método <code>main</code>, ponto e vírgula e chaves",
+        "Tipos primitivos (<code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>) e a classe <code>String</code>",
+        "Variáveis: declaração, regras de nome, camelCase e constantes com <code>final</code>",
+        "Conversão de tipos: implícita (cabe) e explícita com <em>casting</em>",
+        "Operadores aritméticos, precedência e a divisão inteira (<code>7 / 2</code> é <code>3</code>)",
+        "Entrada com <code>Scanner</code>, saída com <code>println</code> e <code>printf</code>"
+      ],
+      "codigos": [
+        {
+          "titulo": "Olá, Mundo!",
+          "codigo": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Olá, Mundo!\");\n    }\n}"
+        },
+        {
+          "titulo": "Entrada, processamento e saída: média de duas notas",
+          "codigo": "import java.util.Scanner;\n\npublic class Media {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n\n        // 1. Entrada\n        System.out.print(\"Primeira nota: \");\n        double nota1 = sc.nextDouble();\n        System.out.print(\"Segunda nota: \");\n        double nota2 = sc.nextDouble();\n\n        // 2. Processamento\n        double media = (nota1 + nota2) / 2;\n\n        // 3. Saída\n        System.out.printf(\"Média: %.2f%n\", media);\n        sc.close();\n    }\n}"
+        },
+        {
+          "titulo": "Divisão inteira, resto e casting",
+          "codigo": "public class Operadores {\n    public static void main(String[] args) {\n        int a = 11, b = 2;\n        System.out.println(a / b);          // 5  (divisão entre inteiros)\n        System.out.println(a % b);          // 1  (resto da divisão)\n        System.out.println((double) a / b); // 5.5 (casting para double)\n\n        double preco = 19.90;\n        int inteiro = (int) preco;          // 19 (perde a parte decimal)\n        System.out.println(inteiro);\n    }\n}"
+        }
+      ],
+      "exercicios": [
+        "EX001",
+        "EX003",
+        "EX005",
+        "EX009",
+        "EX014",
+        "EX020",
+        "EX041*",
+        "EX043*"
+      ],
+      "lista": {
+        "tema": "Estruturas imperativas",
+        "pdf": "01_Estruturas_Imperativas.pdf",
+        "qtd": 44,
+        "de": "EX001",
+        "ate": "EX044"
+      },
+      "frase": "Uma variável é uma caixa com etiqueta: o nome fica do lado de fora e o valor, dentro. O tipo diz que tamanho de coisa cabe nela.",
+      "status": "disponivel"
+    },
+    {
+      "num": "02",
+      "titulo": "Estruturas de decisão",
+      "resumo": "Operadores relacionais e lógicos, tabela verdade, if, else if, switch e ternário.",
+      "descricao": "Ensinar o programa a escolher: comparar valores, combinar condições com E, OU e NÃO e executar caminhos diferentes com if, else if e switch.",
+      "vimos": [
+        "Operadores relacionais: <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>",
+        "Operadores lógicos: <code>&amp;&amp;</code> (E), <code>||</code> (OU), <code>!</code> (NÃO) e a tabela verdade",
+        "Prioridade: parênteses, depois <code>!</code>, depois <code>&amp;&amp;</code>, depois <code>||</code>",
+        "<code>if</code> simples, <code>if/else</code> (composto) e <code>if</code> encadeado",
+        "<code>else if</code> para várias faixas de valores",
+        "<code>switch</code> para comparar uma variável com valores fixos (não esqueça o <code>break</code>)",
+        "Operador ternário: <code>condicao ? valorSeVerdadeiro : valorSeFalso</code>",
+        "Strings se comparam com <code>.equals()</code>, não com <code>==</code>"
+      ],
+      "codigos": [
+        {
+          "titulo": "if / else: aprovado ou reprovado",
+          "codigo": "import java.util.Scanner;\n\npublic class Aprovacao {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Média: \");\n        double media = sc.nextDouble();\n\n        if (media >= 7) {\n            System.out.println(\"Aprovado\");\n        } else {\n            System.out.println(\"Reprovado\");\n        }\n        sc.close();\n    }\n}"
+        },
+        {
+          "titulo": "else if: conceito pela nota",
+          "codigo": "if (nota >= 9.0) {\n    System.out.println(\"Conceito: A\");\n} else if (nota >= 8.0) {\n    System.out.println(\"Conceito: B\");\n} else if (nota >= 7.0) {\n    System.out.println(\"Conceito: C\");\n} else {\n    System.out.println(\"Conceito: D\");\n}"
+        },
+        {
+          "titulo": "switch: mês por extenso",
+          "codigo": "switch (mes) {\n    case 1:\n        System.out.println(\"Janeiro\");\n        break;\n    case 2:\n        System.out.println(\"Fevereiro\");\n        break;\n    // ... até o case 12\n    default:\n        System.out.println(\"Mês inválido\");\n}"
+        }
+      ],
+      "exercicios": [
+        "EX045",
+        "EX047",
+        "EX053",
+        "EX054",
+        "EX055",
+        "EX059",
+        "EX066*",
+        "EX081*"
+      ],
+      "lista": {
+        "tema": "Estruturas de decisão",
+        "pdf": "02_Estruturas_de_Decisao.pdf",
+        "qtd": 47,
+        "de": "EX045",
+        "ate": "EX091"
+      },
+      "frase": "O if é uma bifurcação na estrada: o programa olha a placa (a condição) e segue por um único caminho.",
+      "status": "disponivel"
+    },
+    {
+      "num": "03",
+      "titulo": "Estruturas de repetição",
+      "resumo": "while, do-while, for, contadores, acumuladores, break e continue.",
+      "descricao": "Fazer o computador repetir sem copiar e colar: laços while, do-while e for, contadores, acumuladores e como sair de um laço na hora certa.",
+      "vimos": [
+        "<code>while</code>: repete enquanto a condição for verdadeira (testa antes)",
+        "<code>do-while</code>: executa pelo menos uma vez (testa depois), ótimo para validar entradas",
+        "<code>for</code>: quando sabemos quantas vezes repetir — início; condição; incremento",
+        "Contador (<code>cont++</code>) e acumulador (<code>soma += valor</code>)",
+        "Maior e menor valor dentro de um laço",
+        "<code>break</code> interrompe o laço; <code>continue</code> pula para a próxima volta",
+        "Cuidado com o laço infinito: algo dentro do laço precisa mudar a condição"
+      ],
+      "codigos": [
+        {
+          "titulo": "while x for: números de 1 a 5",
+          "codigo": "// com while\nint i = 1;\nwhile (i <= 5) {\n    System.out.println(i);\n    i++;\n}\n\n// com for\nfor (int j = 1; j <= 5; j++) {\n    System.out.println(j);\n}"
+        },
+        {
+          "titulo": "do-while: validar uma nota",
+          "codigo": "double nota;\ndo {\n    System.out.print(\"Nota (0 a 10): \");\n    nota = sc.nextDouble();\n    if (nota < 0 || nota > 10) {\n        System.out.println(\"Valor inválido, tente de novo.\");\n    }\n} while (nota < 0 || nota > 10);"
+        },
+        {
+          "titulo": "Acumulador e break: ler nomes até “fim”",
+          "codigo": "int quantidade = 0;\nwhile (true) {\n    System.out.print(\"Nome do aluno (ou fim): \");\n    String nome = sc.nextLine();\n    if (nome.equalsIgnoreCase(\"fim\")) {\n        break;\n    }\n    quantidade++;\n}\nSystem.out.println(\"Alunos cadastrados: \" + quantidade);"
+        }
+      ],
+      "exercicios": [
+        "EX092",
+        "EX097",
+        "EX104",
+        "EX107",
+        "EX112",
+        "EX114",
+        "EX121*",
+        "EX124*"
+      ],
+      "lista": {
+        "tema": "Estruturas de repetição",
+        "pdf": "03_Estruturas_de_Repeticao.pdf",
+        "qtd": 87,
+        "de": "EX092",
+        "ate": "EX178"
+      },
+      "frase": "Um laço é como dar voltas na pista: você repete o percurso até a bandeira (a condição) mandar parar.",
+      "status": "disponivel"
+    },
+    {
+      "num": "04",
+      "titulo": "Manipulação de Strings",
+      "resumo": "Métodos de String, índices, substring (fatiamento), percorrer texto e imutabilidade.",
+      "descricao": "Trabalhar com textos: medir, comparar, recortar, procurar, trocar e percorrer caractere a caractere, sabendo que uma String nunca muda — os métodos devolvem uma nova.",
+      "vimos": [
+        "String é uma sequência de caracteres; o primeiro índice é 0",
+        "<code>length()</code>, <code>charAt(i)</code>, <code>indexOf()</code>, <code>contains()</code>",
+        "Fatiamento com <code>substring(inicio)</code> e <code>substring(inicio, fim)</code> — o fim não entra",
+        "<code>toUpperCase()</code>, <code>toLowerCase()</code>, <code>trim()</code>, <code>replace()</code>",
+        "Comparar com <code>equals()</code> e <code>equalsIgnoreCase()</code>",
+        "<code>split()</code> para quebrar o texto em partes",
+        "Percorrer uma String com <code>for</code> e <code>charAt</code>",
+        "Strings são imutáveis: <code>nome = nome.toUpperCase();</code>"
+      ],
+      "codigos": [
+        {
+          "titulo": "Principais métodos",
+          "codigo": "String curso = \"Lógica com Java\";\nSystem.out.println(curso.length());          // 15\nSystem.out.println(curso.charAt(0));         // L\nSystem.out.println(curso.toUpperCase());     // LÓGICA COM JAVA\nSystem.out.println(curso.indexOf(\"Java\"));   // 11\nSystem.out.println(curso.substring(0, 6));   // Lógica\nSystem.out.println(curso.contains(\"com\"));   // true"
+        },
+        {
+          "titulo": "Somar dia, mês e ano de uma data",
+          "codigo": "String data = \"22/05/2020\";\nint dia = Integer.parseInt(data.substring(0, 2));\nint mes = Integer.parseInt(data.substring(3, 5));\nint ano = Integer.parseInt(data.substring(6));\nSystem.out.println(\"Soma: \" + (dia + mes + ano)); // 2047"
+        },
+        {
+          "titulo": "Percorrer e contar vogais",
+          "codigo": "String frase = sc.nextLine().toLowerCase();\nint vogais = 0;\nfor (int i = 0; i < frase.length(); i++) {\n    char c = frase.charAt(i);\n    if (\"aeiou\".indexOf(c) >= 0) {\n        vogais++;\n    }\n}\nSystem.out.println(\"Vogais: \" + vogais);"
+        }
+      ],
+      "exercicios": [
+        "EX179",
+        "EX180",
+        "EX182",
+        "EX184",
+        "EX186",
+        "EX189",
+        "EX192*",
+        "EX200*"
+      ],
+      "lista": {
+        "tema": "Manipulação de Strings",
+        "pdf": "04_Manipulacao_de_Strings.pdf",
+        "qtd": 23,
+        "de": "EX179",
+        "ate": "EX201"
+      },
+      "frase": "Uma String é um colar de contas numeradas a partir de 0: dá para contar, escolher uma conta ou recortar um pedaço do colar.",
+      "status": "disponivel"
+    },
+    {
+      "num": "05",
+      "titulo": "Arrays (vetores)",
+      "resumo": "Criar, preencher e percorrer arrays; índice, length, for-each e a classe Arrays.",
+      "descricao": "Guardar vários valores do mesmo tipo em uma só variável: criar o array, acessar pelo índice, percorrer com for e for-each e usar os métodos prontos da classe Arrays.",
+      "vimos": [
+        "Array: coleção de tamanho fixo, de um único tipo, com índices a partir de 0",
+        "Criação: <code>int[] notas = new int[5];</code> ou <code>int[] notas = {55, 95, 80};</code>",
+        "Tamanho com <code>notas.length</code> (sem parênteses)",
+        "Percorrer com <code>for</code> (quando precisamos do índice) e com <code>for-each</code>",
+        "Somar, calcular média, achar maior/menor e buscar um valor",
+        "<code>Arrays.toString()</code>, <code>Arrays.sort()</code> e <code>Arrays.equals()</code>",
+        "Erro clássico: <code>ArrayIndexOutOfBoundsException</code> (índice fora do array)"
+      ],
+      "codigos": [
+        {
+          "titulo": "Criar, preencher e mostrar",
+          "codigo": "import java.util.Arrays;\nimport java.util.Scanner;\n\npublic class Notas {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double[] notas = new double[5];\n\n        for (int i = 0; i < notas.length; i++) {\n            System.out.print(\"Nota \" + (i + 1) + \": \");\n            notas[i] = sc.nextDouble();\n        }\n        System.out.println(Arrays.toString(notas));\n        sc.close();\n    }\n}"
+        },
+        {
+          "titulo": "for-each: soma e média",
+          "codigo": "double soma = 0;\nfor (double nota : notas) {\n    soma += nota;\n}\ndouble media = soma / notas.length;\nSystem.out.printf(\"Média: %.2f%n\", media);"
+        },
+        {
+          "titulo": "Maior valor e sua posição",
+          "codigo": "int[] vendas = {300, 950, 120, 780};\nint maior = vendas[0];\nint posicao = 0;\nfor (int i = 1; i < vendas.length; i++) {\n    if (vendas[i] > maior) {\n        maior = vendas[i];\n        posicao = i;\n    }\n}\nSystem.out.println(\"Maior: \" + maior + \" na posição \" + posicao);"
+        }
+      ],
+      "exercicios": [
+        "EX202",
+        "EX203",
+        "EX204",
+        "EX205",
+        "EX207",
+        "EX215",
+        "EX214*",
+        "EX222*"
+      ],
+      "lista": {
+        "tema": "Arrays",
+        "pdf": "05_Arrays.pdf",
+        "qtd": 21,
+        "de": "EX202",
+        "ate": "EX222"
+      },
+      "frase": "Um array é uma cartela de ovos: tem um número fixo de espaços, todos do mesmo tipo, cada um com sua posição.",
+      "status": "disponivel"
+    },
+    {
+      "num": "06",
+      "titulo": "ArrayList",
+      "resumo": "Listas dinâmicas: add, get, set, remove, size, contains e quando usar cada coleção.",
+      "descricao": "Quando não sabemos quantos itens virão: a lista que cresce e diminui sozinha. Adicionar, ler, alterar, remover, pesquisar e percorrer um ArrayList.",
+      "vimos": [
+        "Array tem tamanho fixo; <code>ArrayList</code> cresce e diminui conforme a necessidade",
+        "Criação: <code>ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();</code> (importar <code>java.util.ArrayList</code>)",
+        "Tipos primitivos viram classes: <code>ArrayList&lt;Integer&gt;</code>, <code>ArrayList&lt;Double&gt;</code>",
+        "<code>add()</code>, <code>get(i)</code>, <code>set(i, valor)</code>, <code>remove()</code>, <code>size()</code>",
+        "<code>contains()</code> e <code>indexOf()</code> para pesquisar",
+        "Percorrer com <code>for</code> + <code>get(i)</code> ou com <code>for-each</code>",
+        "Listas paralelas: a posição <em>i</em> de uma corresponde à posição <em>i</em> da outra"
+      ],
+      "codigos": [
+        {
+          "titulo": "Operações básicas",
+          "codigo": "import java.util.ArrayList;\n\npublic class Listas {\n    public static void main(String[] args) {\n        ArrayList<String> nomes = new ArrayList<>();\n        nomes.add(\"Ana\");\n        nomes.add(\"Bruno\");\n        nomes.add(\"Carlos\");\n\n        System.out.println(nomes);          // [Ana, Bruno, Carlos]\n        System.out.println(nomes.get(1));   // Bruno\n        nomes.set(2, \"Duda\");               // troca Carlos por Duda\n        nomes.remove(0);                    // remove Ana\n        System.out.println(nomes.size());   // 2\n        System.out.println(nomes.contains(\"Duda\")); // true\n    }\n}"
+        },
+        {
+          "titulo": "Lista de compras até digitar FIM",
+          "codigo": "ArrayList<String> compras = new ArrayList<>();\nwhile (true) {\n    System.out.print(\"Produto (ou FIM): \");\n    String produto = sc.nextLine();\n    if (produto.equalsIgnoreCase(\"FIM\")) {\n        break;\n    }\n    compras.add(produto);\n}\nfor (String item : compras) {\n    System.out.println(\"- \" + item);\n}\nSystem.out.println(compras.size() + \" itens\");"
+        }
+      ],
+      "exercicios": [
+        "EX223",
+        "EX224",
+        "EX225",
+        "EX226",
+        "EX230",
+        "EX231",
+        "EX233*",
+        "EX236*"
+      ],
+      "lista": {
+        "tema": "ArrayList",
+        "pdf": "06_ArrayList.pdf",
+        "qtd": 14,
+        "de": "EX223",
+        "ate": "EX236"
+      },
+      "frase": "O ArrayList é uma fila de pessoas: entra gente no fim, sai gente do meio, e a fila se reorganiza sozinha.",
+      "status": "disponivel"
+    }
+  ],
+  "carga_horaria": "36h"
+}

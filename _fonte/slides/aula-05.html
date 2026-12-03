@@ -1,0 +1,172 @@
+<section class="slide">
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Guardar vários valores em uma única variável</li>
+    <li>Acessar itens pelo índice (que começa em 0)</li>
+    <li>Percorrer com <code>for</code> e <code>for-each</code></li>
+    <li>Somar, achar o maior e buscar valores</li>
+    <li>Usar a classe <code>Arrays</code></li>
+  </ul>
+  <div class="analogia"><span class="ic">🥚</span><div><b>pense numa cartela de ovos</b>Número fixo de espaços, todos do mesmo tipo, cada um com sua posição. Cartela de 12 não vira de 13.</div></div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">o problema</div>
+  <h2>Guardar as notas de 40 alunos</h2>
+  <div class="cols">
+<pre><code>double nota1, nota2, nota3,
+       nota4, nota5, nota6,
+       /* ... */ nota40;   // 😩</code></pre>
+    <div class="caixa laranja"><p>Um <strong>array</strong> guarda vários valores do <strong>mesmo tipo</strong> em uma única variável.</p>
+<pre><code>double[] notas = new double[40];</code></pre></div>
+  </div>
+  <p>Pense em um armário com um número <strong>fixo</strong> de gavetas numeradas. Cada gaveta guarda um item.</p>
+</section>
+
+<section class="slide">
+  <div class="rotulo">conceito</div>
+  <h2>Como um array fica na memória</h2>
+  <p><code>int[] notas = {55, 95, 80, 45, 100};</code></p>
+  <div class="memoria">
+    <div><b>[0]</b><span>55</span></div><div><b>[1]</b><span>95</span></div><div><b>[2]</b><span>80</span></div><div><b>[3]</b><span>45</span></div><div><b>[4]</b><span>100</span></div>
+  </div>
+  <ul style="margin-top:.6em">
+    <li><strong>Coleção</strong> de itens do mesmo tipo</li>
+    <li><strong>Ordem e posição:</strong> cada item tem um índice; o primeiro é 0</li>
+    <li><strong>Acesso direto:</strong> <code>notas[2]</code> é 80</li>
+    <li><strong>Tamanho fixo:</strong> definido na criação, não muda depois</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="rotulo">criando</div>
+  <h2>Duas formas de criar</h2>
+  <div class="cols">
+    <div class="caixa"><h3>Tamanho primeiro, valores depois</h3>
+<pre><code>String[] nomes = new String[3];
+nomes[0] = "João";
+nomes[1] = "Maria";
+nomes[2] = "Paulo";</code></pre></div>
+    <div class="caixa"><h3>Valores na declaração</h3>
+<pre><code>String[] nomes = {"João", "Maria", "Paulo"};
+int[] numeros = {30, 10, 20};</code></pre></div>
+  </div>
+  <p class="pequeno">Valores iniciais quando você só informa o tamanho: <code>0</code> (int), <code>0.0</code> (double), <code>false</code> (boolean), <code>null</code> (String).</p>
+</section>
+
+<section class="slide">
+  <div class="rotulo">acessando</div>
+  <h2>Ler, trocar e medir</h2>
+<pre><code>int[] notas = {55, 95, 80, 45, 100};
+int segunda = notas[1];          // 95
+notas[3] = 60;                   // troca o 45 por 60
+System.out.println(notas.length); // 5  (sem parênteses!)</code></pre>
+  <div class="atencao fragmento"><code>notas[5] = 70;</code> → <code>ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5</code><br>Os índices válidos vão de 0 a <code>length - 1</code>.</div>
+</section>
+
+<section class="slide quiz">
+  <div class="rotulo">quiz</div>
+  <h2>Em <code>char[] letras = new char[8];</code>, qual é o último índice válido?</h2>
+  <div class="ops">
+    <button class="op" type="button">8</button>
+    <button class="op" type="button" data-certa>7</button>
+    <button class="op" type="button">9</button>
+    <button class="op" type="button">depende do conteúdo</button>
+  </div>
+  <p class="explica" hidden>8 posições: índices de 0 a 7. Último = <code>length - 1</code>.</p>
+</section>
+
+<section class="slide">
+  <div class="rotulo">percorrendo</div>
+  <h2>for com índice x for-each</h2>
+  <div class="cols">
+    <div><h3>for tradicional</h3>
+<pre><code>for (int i = 0; i < nomes.length; i++) {
+    System.out.println(i + ": " + nomes[i]);
+}</code></pre>
+      <p class="pequeno">Use quando precisar do <strong>índice</strong> ou for <strong>alterar</strong> o array.</p></div>
+    <div><h3>for-each</h3>
+<pre><code>for (String nome : nomes) {
+    System.out.println(nome);
+}</code></pre>
+      <p class="pequeno">Lê-se “para cada <code>nome</code> em <code>nomes</code>”. Mais simples, só para <strong>ler</strong>.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: ler 5 notas e mostrar as acima da média</h2>
+<pre><code>double[] notas = new double[5];
+double soma = 0;
+for (int i = 0; i < notas.length; i++) {
+    System.out.print("Nota " + (i + 1) + ": ");
+    notas[i] = sc.nextDouble();
+    soma += notas[i];
+}
+double media = soma / notas.length;
+System.out.printf("Média: %.2f%n", media);
+for (double nota : notas) {
+    if (nota > media) System.out.println("Acima da média: " + nota);
+}</code></pre>
+  <div class="notas">Esse é o EX202. Note que precisamos do array: sem ele não dá para comparar cada nota com a média depois de lê-las.</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">padrões</div>
+  <h2>Maior valor e busca</h2>
+  <div class="cols">
+<pre><code>// maior e posição
+int maior = v[0], pos = 0;
+for (int i = 1; i < v.length; i++) {
+    if (v[i] > maior) {
+        maior = v[i];
+        pos = i;
+    }
+}</code></pre>
+<pre><code>// busca: primeira ocorrência
+int procurado = sc.nextInt();
+int achou = -1;
+for (int i = 0; i < v.length; i++) {
+    if (v[i] == procurado) {
+        achou = i;
+        break;
+    }
+}</code></pre>
+  </div>
+  <p class="pequeno"><code>-1</code> é a convenção para “não encontrado”, igual ao <code>indexOf</code> das Strings.</p>
+</section>
+
+<section class="slide">
+  <div class="rotulo">classe Arrays</div>
+  <h2>Métodos prontos (<code>import java.util.Arrays;</code>)</h2>
+  <table>
+    <tr><th>Método</th><th>Faz</th><th>Exemplo</th></tr>
+    <tr><td><code>Arrays.toString(a)</code></td><td>mostra o array como texto</td><td><code>[1, 2, 3]</code></td></tr>
+    <tr><td><code>Arrays.sort(a)</code></td><td>ordena em ordem crescente</td><td>{30, 10, 20} → {10, 20, 30}</td></tr>
+    <tr><td><code>Arrays.equals(a, b)</code></td><td>mesmo tamanho e mesmos itens na mesma ordem?</td><td>true / false</td></tr>
+  </table>
+  <div class="atencao"><code>System.out.println(notas)</code> mostra algo como <code>[I@1b6d3586</code>. Para ver os valores, use <code>Arrays.toString(notas)</code>.</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: quantas vezes a nota 7.0 aparece?</h2>
+<pre><code>double[] notas = {8.5, 7.0, 9.2, 6.5, 7.0, 10.0};
+int vezes = 0;
+for (double n : notas) {
+    if (n == 7.0) vezes++;
+}
+System.out.println("7.0 aparece " + vezes + " vezes");   // 2</code></pre>
+  <div class="caixa laranja">Agora encontre o <strong>índice</strong> da primeira ocorrência de 9.2 (resposta: 2). Qual dos dois <code>for</code> você precisa usar?</div>
+</section>
+
+<section class="slide">
+  <div class="rotulo">para casa</div>
+  <h2>Missão da semana 🎯</h2>
+  <ul class="objetivos">
+    <li>Obrigatórios: EX202, EX203, EX204, EX205, EX207 e EX215</li>
+    <li>Desafios ★: EX214 (frequência dos valores) e EX222 (gabarito da prova)</li>
+  </ul>
+  <div class="caixa azul" style="margin-top:.8em"><h3>Próxima aula</h3><p>ArrayList: a lista que cresce sozinha.</p></div>
+</section>

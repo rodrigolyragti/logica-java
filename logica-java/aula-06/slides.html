@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 06 · ArrayList</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco">
+<section class="slide capa">
+  <div class="capa-topo"><img src="../../assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
+  <div class="capa-faixa"><h1><small>Aula 06 · ArrayList</small>Lógica de Programação<br>com Java</h1>
+    <img class="java" src="../../assets/img/java.png" alt="">
+    <span class="prof">Prof. Rodrigo Lyra</span></div>
+  <div class="capa-base">
+    <div class="tema-aula"><span>hoje</span>ArrayList</div>
+    <img src="../../assets/img/mascote.png" alt="">
+    <div class="data-aula">Do Zero ao Full Stack<br>Turma 2027</div>
+  </div>
+  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
+</section>
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Saber quando trocar o array pelo <code>ArrayList</code></li>
+    <li>Adicionar, ler, trocar e remover itens</li>
+    <li>Pesquisar com <code>contains</code> e <code>indexOf</code></li>
+    <li>Percorrer a lista</li>
+    <li>Trabalhar com listas paralelas</li>
+  </ul>
+  <div class="analogia"><span class="ic">🚶</span><div><b>pense numa fila</b>Entra gente no fim, sai gente do meio — e a fila se reorganiza sozinha. Não precisa saber o tamanho antes.</div></div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">array x lista</div>
+  <h2>O armário comum e o armário mágico</h2>
+  <div class="cols">
+    <div class="caixa"><h3>Array</h3><p>Número <strong>fixo</strong> de prateleiras. Encheu? Não cabe mais nada.</p>
+<pre><code>String[] nomes = new String[5];</code></pre></div>
+    <div class="caixa laranja"><h3>ArrayList</h3><p>Ganha uma prateleira nova <strong>sempre que precisa</strong>, e encolhe quando você tira algo.</p>
+<pre><code>ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();</code></pre></div>
+  </div>
+  <p class="pequeno">Use ArrayList quando <strong>não sabe</strong> quantos itens virão: “leia até digitar FIM”.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">criando</div>
+  <h2>Criando um ArrayList</h2>
+<pre><code>import java.util.ArrayList;
+
+ArrayList&lt;String&gt;  nomes  = new ArrayList&lt;&gt;();
+ArrayList&lt;Integer&gt; idades = new ArrayList&lt;&gt;();
+ArrayList&lt;Double&gt;  notas  = new ArrayList&lt;&gt;();</code></pre>
+  <ul>
+    <li>O tipo vai entre <code>&lt; &gt;</code> (os <em>genéricos</em>): garante que só entra aquele tipo</li>
+    <li>Tipos primitivos usam a classe “embrulho”: <code>int</code> → <code>Integer</code>, <code>double</code> → <code>Double</code>, <code>char</code> → <code>Character</code></li>
+  </ul>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">operações</div>
+  <h2>Os métodos do dia a dia</h2>
+  <table>
+    <tr><th>Método</th><th>Faz</th></tr>
+    <tr><td><code>add(x)</code></td><td>adiciona no final</td></tr>
+    <tr><td><code>add(i, x)</code></td><td>insere na posição i (empurra os outros)</td></tr>
+    <tr><td><code>get(i)</code></td><td>lê o item da posição i</td></tr>
+    <tr><td><code>set(i, x)</code></td><td>troca o item da posição i</td></tr>
+    <tr><td><code>remove(i)</code> / <code>remove(x)</code></td><td>remove pela posição / pelo valor</td></tr>
+    <tr><td><code>size()</code></td><td>quantidade de itens</td></tr>
+    <tr><td><code>contains(x)</code> / <code>indexOf(x)</code></td><td>existe? / em que posição (-1 se não achar)</td></tr>
+    <tr><td><code>isEmpty()</code> / <code>clear()</code></td><td>está vazia? / esvazia</td></tr>
+  </table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">passo a passo</div>
+  <h2>Acompanhe a lista mudando</h2>
+  <div class="cols c64">
+<pre><code>nomes.add("Ana");
+nomes.add("Bruno");
+nomes.add("Carlos");
+nomes.add("Daniel");
+nomes.remove(0);
+nomes.set(2, "Duda");</code></pre>
+    <div class="pequeno">
+      <p class="fragmento"><code>[Ana, Bruno, Carlos, Daniel]</code></p>
+      <p class="fragmento">remove(0) → <code>[Bruno, Carlos, Daniel]</code><br><span class="pequeno">os índices se reorganizam!</span></p>
+      <p class="fragmento">set(2, "Duda") → <code>[Bruno, Carlos, Duda]</code></p>
+      <p class="fragmento"><code>nomes.size()</code> → 3 · <code>nomes.get(1)</code> → "Carlos"</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>Depois de <code>lista.add(10); lista.add(20); lista.add(0, 5);</code> quanto vale <code>lista.get(1)</code>?</h2>
+  <div class="ops">
+    <button class="op" type="button">5</button>
+    <button class="op" type="button" data-certa>10</button>
+    <button class="op" type="button">20</button>
+    <button class="op" type="button">erro</button>
+  </div>
+  <p class="explica" hidden><code>add(0, 5)</code> insere o 5 no começo e empurra os outros: <code>[5, 10, 20]</code>. A posição 1 é o 10.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">percorrendo</div>
+  <h2>Igual ao array, com outros nomes</h2>
+  <div class="cols">
+    <div><h3>for com índice</h3>
+<pre><code>for (int i = 0; i < nomes.size(); i++) {
+    System.out.println(nomes.get(i));
+}</code></pre></div>
+    <div><h3>for-each</h3>
+<pre><code>for (String nome : nomes) {
+    System.out.println(nome);
+}</code></pre></div>
+  </div>
+  <table class="pequeno"><tr><th></th><th>Array</th><th>ArrayList</th></tr>
+    <tr><td>tamanho</td><td><code>v.length</code></td><td><code>lista.size()</code></td></tr>
+    <tr><td>ler</td><td><code>v[i]</code></td><td><code>lista.get(i)</code></td></tr>
+    <tr><td>trocar</td><td><code>v[i] = x</code></td><td><code>lista.set(i, x)</code></td></tr>
+    <tr><td>mostrar</td><td><code>Arrays.toString(v)</code></td><td><code>println(lista)</code></td></tr></table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: lista de compras</h2>
+<pre><code>ArrayList&lt;String&gt; compras = new ArrayList&lt;&gt;();
+while (true) {
+    System.out.print("Produto (ou FIM): ");
+    String produto = sc.nextLine();
+    if (produto.equalsIgnoreCase("FIM")) break;
+    compras.add(produto);
+}
+System.out.println("Itens: " + compras.size());
+for (String item : compras) System.out.println("- " + item);</code></pre>
+  <div class="caixa laranja">Desafio: não deixe entrar produto repetido (dica: <code>contains</code>).</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">cuidado</div>
+  <h2>Remover dentro de um laço</h2>
+  <div class="cols">
+    <div class="atencao"><p>Ao remover, os itens seguintes “andam” uma posição. Num <code>for</code> para frente, você pula o próximo item.</p></div>
+<pre><code>// remover os negativos: percorra de trás para frente
+for (int i = numeros.size() - 1; i >= 0; i--) {
+    if (numeros.get(i) < 0) {
+        numeros.remove(i);
+    }
+}</code></pre>
+  </div>
+  <p class="pequeno">Esse é o EX225 da lista.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">listas paralelas</div>
+  <h2>Nome e nota andando juntos</h2>
+  <div class="cols">
+<pre><code>ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();
+ArrayList&lt;Double&gt; notas = new ArrayList&lt;&gt;();
+nomes.add("Ana");   notas.add(8.5);
+nomes.add("Bruno"); notas.add(6.0);
+
+for (int i = 0; i < nomes.size(); i++) {
+    if (notas.get(i) >= 7) {
+        System.out.println(nomes.get(i) + " aprovado(a)");
+    }
+}</code></pre>
+    <div class="caixa"><p>A posição <strong>i</strong> de uma lista corresponde à posição <strong>i</strong> da outra.</p><p class="pequeno">Ao remover de uma, remova da outra na mesma posição. No módulo de POO vamos juntar os dois numa classe <code>Aluno</code>.</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">resumo</div>
+  <h2>Array ou ArrayList?</h2>
+  <div class="cols">
+    <div class="card"><span class="ic">🥚</span><h3>Array</h3><ul class="pequeno"><li>Tamanho fixo e conhecido</li><li>Aceita tipos primitivos direto (<code>int[]</code>)</li><li>Ex.: 12 meses, 7 dias, 10 questões</li></ul></div>
+    <div class="card destaque"><span class="ic">🚶</span><h3>ArrayList</h3><ul class="pequeno"><li>Tamanho muda durante o programa</li><li>Métodos prontos: add, remove, contains…</li><li>Ex.: carrinho de compras, fila, cadastro</li></ul></div>
+  </div>
+  <div class="dica">Na dúvida no mundo real, o ArrayList costuma ser a escolha mais confortável.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">revisão</div>
+  <h2>Vire as cartas</h2>
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">add</div><div class="verso">adiciona no final (ou na posição)</div></div></div>
+    <div class="virar"><div><div class="frente">get</div><div class="verso">lê pela posição</div></div></div>
+    <div class="virar"><div><div class="frente">set</div><div class="verso">troca o item da posição</div></div></div>
+    <div class="virar"><div><div class="frente">remove</div><div class="verso">tira pela posição ou pelo valor</div></div></div>
+    <div class="virar"><div><div class="frente">size</div><div class="verso">quantidade de itens</div></div></div>
+    <div class="virar"><div><div class="frente">contains</div><div class="verso">o item existe na lista?</div></div></div>
+    <div class="virar"><div><div class="frente">Integer</div><div class="verso">use no lugar de int dentro de &lt; &gt;</div></div></div>
+    <div class="virar"><div><div class="frente">array?</div><div class="verso">tamanho fixo e conhecido → array; variável → ArrayList</div></div></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">fechamento</div>
+  <h2>Fim do módulo de Lógica! 🎉</h2>
+  <ul>
+    <li>Exercícios da aula 06: EX223, EX224, EX225, EX226, EX230 e EX231 · ★ EX233 e EX236</li>
+    <li>Revise as aulas pelo site e termine os cadernos</li>
+    <li>Próximas etapas da jornada: <strong>SQL</strong>, <strong>Git e GitHub</strong> e <strong>POO com Java</strong></li>
+  </ul>
+  <div class="caixa laranja" style="margin-top:.6em"><p>Tudo o que vem pela frente (POO, Spring Boot, React) usa variáveis, decisões, laços e listas. A base é esta.</p></div>
+</section>
+
+</main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

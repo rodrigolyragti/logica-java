@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 01 · Fundamentos: lógica, variáveis e entrada e saída · Lógica com Java</title>
+<meta name="description" content="Da ideia ao programa: o que é lógica e algoritmo, como um programa Java é organizado, como guardar dados em variáveis, fazer contas e conversar com o usuário pelo teclado.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/logica-java/logica-java/aula-01/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 01 · Fundamentos: lógica, variáveis e entrada e saída · Lógica com Java">
+<meta property="og:description" content="Da ideia ao programa: o que é lógica e algoritmo, como um programa Java é organizado, como guardar dados em variáveis, fazer contas e conversar com o usuário pelo teclado.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/logica-java/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-01">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma 2027</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../instalacao.html">Instalação</a><a href="../../logica-java/index.html" aria-current="page">Aulas</a><a href="../../exercicios.html">Exercícios</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula 01 de 6</div>
+  <h1>Fundamentos: lógica, variáveis e entrada e saída</h1>
+  <p>Da ideia ao programa: o que é lógica e algoritmo, como um programa Java é organizado, como guardar dados em variáveis, fazer contas e conversar com o usuário pelo teclado.</p>
+  <div class="meta"><span>6 exercícios + 2 opcionais</span><span>slides em HTML</span><span>Estruturas imperativas</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/01_Estruturas_Imperativas.pdf" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-01.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Uma variável é uma caixa com etiqueta: o nome fica do lado de fora e o valor, dentro. O tipo diz que tamanho de coisa cabe nela.</p></div></div>
+    <ul class="vimos"><li>Lógica, algoritmo e programa: a “receita” que o computador segue, passo a passo</li><li>Formas de expressar um algoritmo: descrição narrativa e fluxograma</li><li>Nosso ambiente: JDK (compila e executa) e VS Code (editor)</li><li>Estrutura de um programa Java: <code>class</code>, método <code>main</code>, ponto e vírgula e chaves</li><li>Tipos primitivos (<code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>) e a classe <code>String</code></li><li>Variáveis: declaração, regras de nome, camelCase e constantes com <code>final</code></li><li>Conversão de tipos: implícita (cabe) e explícita com <em>casting</em></li><li>Operadores aritméticos, precedência e a divisão inteira (<code>7 / 2</code> é <code>3</code>)</li><li>Entrada com <code>Scanner</code>, saída com <code>println</code> e <code>printf</code></li></ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    <h3>Olá, Mundo!</h3>
+<pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println(&quot;Olá, Mundo!&quot;);
+    }
+}</code></pre>
+<h3>Entrada, processamento e saída: média de duas notas</h3>
+<pre><code>import java.util.Scanner;
+
+public class Media {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // 1. Entrada
+        System.out.print(&quot;Primeira nota: &quot;);
+        double nota1 = sc.nextDouble();
+        System.out.print(&quot;Segunda nota: &quot;);
+        double nota2 = sc.nextDouble();
+
+        // 2. Processamento
+        double media = (nota1 + nota2) / 2;
+
+        // 3. Saída
+        System.out.printf(&quot;Média: %.2f%n&quot;, media);
+        sc.close();
+    }
+}</code></pre>
+<h3>Divisão inteira, resto e casting</h3>
+<pre><code>public class Operadores {
+    public static void main(String[] args) {
+        int a = 11, b = 2;
+        System.out.println(a / b);          // 5  (divisão entre inteiros)
+        System.out.println(a % b);          // 1  (resto da divisão)
+        System.out.println((double) a / b); // 5.5 (casting para double)
+
+        double preco = 19.90;
+        int inteiro = (int) preco;          // 19 (perde a parte decimal)
+        System.out.println(inteiro);
+    }
+}</code></pre>
+</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os 6 obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/01_Estruturas_Imperativas.pdf" download>caderno em PDF</a>.</p>
+    <ul class="ex-lista"><li class="ex" data-ex="EX001">
+  <div><span class="cod">EX001</span><strong>Olá, Mundo!</strong><p>Faça um programa que mostre na tela a mensagem &quot;Lógica de Programação com Java – Treina Recife&quot;.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX003">
+  <div><span class="cod">EX003</span><strong>Soma de Dois Números</strong><p>Faça um programa que peça dois números inteiros e mostre a soma deles.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX005">
+  <div><span class="cod">EX005</span><strong>Média Aritmética de Duas Notas</strong><p>Faça um programa que receba do teclado dois valores do tipo real, nota1 e nota2, que correspondem às notas que um aluno obteve no curso de Lógica da Treina Recife. Calcule e exiba a mensagem &quot;A média calculada foi:&quot; seguida da média aritmética das notas. Como temos dois testes, execute o programa duas vezes.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX009">
+  <div><span class="cod">EX009</span><strong>Área do Círculo</strong><p>Faça um programa que peça o raio de um círculo, calcule e mostre a sua área com duas casas decimais. Use a constante Math.PI. Área = π × raio²</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX014">
+  <div><span class="cod">EX014</span><strong>Temperatura: Fahrenheit para Celsius</strong><p>Faça um programa que peça a temperatura em graus Fahrenheit, transforme e mostre a temperatura em graus Celsius. C = 5 × (F − 32) / 9</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX020">
+  <div><span class="cod">EX020</span><strong>Reajuste de Preços</strong><p>Devido ao aumento de custos operacionais, a Treina Recife irá reajustar em 7.5% os seus cursos de curta duração. Elabore um programa que receba o nome do curso e o valor atual. Ao final, exiba o nome do curso e o novo valor com o aumento. Valor_Reajustado = Valor_Atual + (Valor_Atual × perc_Reajuste / 100)</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX041*" data-opcional>
+  <div><span class="cod">EX041</span><strong>Número de Cédulas</strong><span class="opc">★ opcional</span><p>Faça um programa que receba um valor inteiro e calcule o menor número de cédulas em que o valor pode ser decomposto. As cédulas consideradas são de 100, 50, 20, 10, 5, 2 e 1. Mostre o valor lido e a quantidade de cédulas de cada tipo.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li>
+<li class="ex" data-ex="EX043*" data-opcional>
+  <div><span class="cod">EX043</span><strong>Soma dos Algarismos</strong><span class="opc">★ opcional</span><p>Faça um programa que receba um número inteiro de 3 algarismos e mostre a soma dos algarismos que o compõem.</p></div>
+  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+</li></ul>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 01</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../index.html">← Todas as aulas</a><a class="botao primario" href="../aula-02/index.html">Aula 02 →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="">
+      <div><strong>Lógica de Programação com Java</strong><br>Prof. Rodrigo Lyra · Treina Recife · Turma 2027</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

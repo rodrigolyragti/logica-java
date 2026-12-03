@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 04 · Manipulação de Strings</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco">
+<section class="slide capa">
+  <div class="capa-topo"><img src="../../assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
+  <div class="capa-faixa"><h1><small>Aula 04 · Manipulação de Strings</small>Lógica de Programação<br>com Java</h1>
+    <img class="java" src="../../assets/img/java.png" alt="">
+    <span class="prof">Prof. Rodrigo Lyra</span></div>
+  <div class="capa-base">
+    <div class="tema-aula"><span>hoje</span>Manipulação de Strings</div>
+    <img src="../../assets/img/mascote.png" alt="">
+    <div class="data-aula">Do Zero ao Full Stack<br>Turma 2027</div>
+  </div>
+  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
+</section>
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Entender a String como sequência numerada de caracteres</li>
+    <li>Usar os métodos mais comuns: <code>length</code>, <code>charAt</code>, <code>indexOf</code>…</li>
+    <li>Recortar textos com <code>substring</code></li>
+    <li>Percorrer um texto letra por letra</li>
+    <li>Converter texto em número</li>
+  </ul>
+  <div class="analogia"><span class="ic">📿</span><div><b>pense num colar de contas</b>Cada letra é uma conta numerada a partir de 0. Dá para contar, escolher uma conta ou recortar um pedaço.</div></div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">conceito</div>
+  <h2>String é uma sequência de caracteres</h2>
+  <div class="memoria indices">
+    <div><b>J</b><span>0</span></div><div><b>a</b><span>1</span></div><div><b>v</b><span>2</span></div><div><b>a</b><span>3</span></div>
+  </div>
+  <ul style="margin-top:.6em">
+    <li>Cada caractere tem uma posição (<strong>índice</strong>) que começa em <strong>0</strong></li>
+    <li>O último índice é sempre <code>length() - 1</code></li>
+    <li>Texto vai entre <strong>aspas duplas</strong>: <code>"Java"</code>; um <code>char</code> vai entre aspas simples: <code>'J'</code></li>
+  </ul>
+  <div class="analogia"><span class="ic">📿</span><div><b>em uma frase</b>Uma String é um colar de contas numeradas a partir de 0: dá para contar as contas, pegar uma ou recortar um pedaço.</div></div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">no dia a dia</div>
+  <h2>Onde os textos aparecem?</h2>
+  <div class="cols c4">
+    <div class="card"><span class="ic">📧</span><h3>E-mail</h3><p>tem “@”? termina com “.com”?</p></div>
+    <div class="card"><span class="ic">🪪</span><h3>CPF</h3><p>tirar pontos e traço, contar 11 dígitos</p></div>
+    <div class="card"><span class="ic">🔑</span><h3>Senha</h3><p>tem 8 caracteres? tem número?</p></div>
+    <div class="card"><span class="ic">🧾</span><h3>Nome</h3><p>“joão da silva” → “João da Silva”</p></div>
+  </div>
+  <p class="grande centro" style="margin-top:.8em">Hoje você aprende as <mark>ferramentas</mark> para tudo isso.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">métodos · 1</div>
+  <h2>Medir, pegar e comparar</h2>
+  <table>
+    <tr><th>Método</th><th>Faz</th><th>Exemplo</th></tr>
+    <tr><td><code>length()</code></td><td>quantidade de caracteres</td><td><code>"programação".length()</code> → 11</td></tr>
+    <tr><td><code>charAt(i)</code></td><td>caractere na posição i</td><td><code>"Java".charAt(2)</code> → 'v'</td></tr>
+    <tr><td><code>equals(s)</code></td><td>conteúdo igual?</td><td><code>"Brasil".equals("brasil")</code> → false</td></tr>
+    <tr><td><code>equalsIgnoreCase(s)</code></td><td>igual, ignorando maiúsculas</td><td><code>"Brasil".equalsIgnoreCase("brasil")</code> → true</td></tr>
+  </table>
+  <div class="atencao">Nunca compare textos com <code>==</code>. Às vezes até “funciona”, mas compara outra coisa (o endereço na memória). Use <code>equals</code>.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">métodos · 2</div>
+  <h2>Procurar e recortar</h2>
+  <table>
+    <tr><th>Método</th><th>Faz</th><th>Exemplo</th></tr>
+    <tr><td><code>indexOf(s)</code></td><td>posição da 1ª ocorrência (ou -1)</td><td><code>"Olá, mundo".indexOf("mundo")</code> → 5</td></tr>
+    <tr><td><code>contains(s)</code></td><td>contém o trecho?</td><td><code>"Olá, mundo".contains("mundo")</code> → true</td></tr>
+    <tr><td><code>substring(i)</code></td><td>do índice i até o fim</td><td><code>"Abacate".substring(3)</code> → "cate"</td></tr>
+    <tr><td><code>substring(i, f)</code></td><td>de i até f (<strong>f não entra</strong>)</td><td><code>"Banana".substring(1, 4)</code> → "ana"</td></tr>
+  </table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">fatiamento</div>
+  <h2><code>substring(inicio, fim)</code> passo a passo</h2>
+  <div class="memoria indices">
+    <div><b>B</b><span>0</span></div><div style="border-color:var(--laranja)"><b style="background:var(--laranja)">a</b><span>1</span></div><div style="border-color:var(--laranja)"><b style="background:var(--laranja)">n</b><span>2</span></div><div style="border-color:var(--laranja)"><b style="background:var(--laranja)">a</b><span>3</span></div><div><b>n</b><span>4</span></div><div><b>a</b><span>5</span></div>
+  </div>
+  <p style="margin-top:.6em"><code>"Banana".substring(1, 4)</code> pega os índices 1, 2 e 3 → <strong>"ana"</strong></p>
+<pre><code>String frase = "Curso da Treina Recife";
+frase.substring(0, 5);                  // "Curso"   (5 primeiros)
+frase.substring(frase.length() - 5);    // "ecife"   (5 últimos)</code></pre>
+  <div class="dica">Tamanho do pedaço = <code>fim - inicio</code>.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">métodos · 3</div>
+  <h2>Transformar</h2>
+  <table>
+    <tr><th>Método</th><th>Exemplo</th><th>Resultado</th></tr>
+    <tr><td><code>toUpperCase()</code></td><td><code>"java".toUpperCase()</code></td><td>"JAVA"</td></tr>
+    <tr><td><code>toLowerCase()</code></td><td><code>"JAVA".toLowerCase()</code></td><td>"java"</td></tr>
+    <tr><td><code>trim()</code></td><td><code>"  texto  ".trim()</code></td><td>"texto"</td></tr>
+    <tr><td><code>replace(a, b)</code></td><td><code>"cachorro".replace("o", "u")</code></td><td>"cachurru"</td></tr>
+    <tr><td><code>split(s)</code></td><td><code>"22/05/2020".split("/")</code></td><td>{"22", "05", "2020"}</td></tr>
+  </table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">importante</div>
+  <h2>String é imutável</h2>
+  <div class="cols">
+<pre><code>String nome = "ana";
+nome.toUpperCase();
+System.out.println(nome);   // ana  😮
+
+nome = nome.toUpperCase();  // guarda o resultado
+System.out.println(nome);   // ANA</code></pre>
+    <div class="caixa laranja"><p>Os métodos <strong>não alteram</strong> a String original: devolvem uma <strong>nova</strong>.</p><p class="pequeno">Se quiser o resultado, guarde-o numa variável.</p></div>
+  </div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>O que mostra <code>"Treina Recife".substring(7, 10)</code>?</h2>
+  <div class="ops">
+    <button class="op" type="button">"Recife"</button>
+    <button class="op" type="button" data-certa>"Rec"</button>
+    <button class="op" type="button">"Reci"</button>
+    <button class="op" type="button">" Rec"</button>
+  </div>
+  <p class="explica" hidden>“Treina” ocupa 0–5, o espaço é o 6, o R é o 7. Do 7 ao 9 (o 10 não entra): <strong>"Rec"</strong>.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">percorrendo</div>
+  <h2>Caractere por caractere</h2>
+  <div class="cols">
+<pre><code>String palavra = "Java";
+for (int i = 0; i < palavra.length(); i++) {
+    System.out.println(palavra.charAt(i));
+}</code></pre>
+<pre><code>// de trás para frente
+String invertida = "";
+for (int i = palavra.length() - 1; i >= 0; i--) {
+    invertida += palavra.charAt(i);
+}
+System.out.println(invertida); // avaJ</code></pre>
+  </div>
+  <div class="dica">Esse “for de trás para frente” resolve o EX180 e é a base do palíndromo (EX189).</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">conversões</div>
+  <h2>Texto ↔ número</h2>
+<pre><code>int ano = Integer.parseInt("2020");        // texto → int
+double preco = Double.parseDouble("19.90");  // texto → double
+String s = String.valueOf(42);             // número → texto
+String t = "" + 42;                        // também funciona</code></pre>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: somando uma data</h2>
+  <p>Receba uma data no formato <code>"DD/MM/AAAA"</code> e mostre a soma DD + MM + AAAA.</p>
+<pre><code>String data = sc.nextLine();                       // "22/05/2020"
+int dia = Integer.parseInt(data.substring(0, 2));
+int mes = Integer.parseInt(data.substring(3, 5));
+int ano = Integer.parseInt(data.substring(6));
+System.out.println("Soma: " + (dia + mes + ano)); // 2047</code></pre>
+  <table class="pequeno"><tr><th>Entrada</th><th>Saída</th></tr>
+    <tr><td>22/05/2020</td><td>2047</td></tr><tr><td>30/06/2020</td><td>2056</td></tr><tr><td>02/12/1964</td><td>1978</td></tr></table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: operações com frase</h2>
+  <p>Receba uma frase e mostre os 5 primeiros caracteres, os 5 últimos e o tamanho.</p>
+  <table><tr><th>Entrada</th><th>A</th><th>B</th><th>C</th></tr>
+    <tr><td>Curso da Treina Recife</td><td>Curso</td><td>ecife</td><td>22</td></tr>
+    <tr><td>Aprendendo Java</td><td>Apren</td><td>"&nbsp;Java"</td><td>15</td></tr></table>
+  <div class="dica fragmento">Pegadinha: os 5 últimos de “Aprendendo Java” são <strong>"&nbsp;Java"</strong>, com o espaço na frente. O espaço também é caractere e conta no <code>length()</code>.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: a maior frase</h2>
+  <p>Leia 5 frases e, ao final, mostre a maior delas.</p>
+<pre><code>String maior = "";
+for (int i = 1; i <= 5; i++) {
+    System.out.print("Frase " + i + ": ");
+    String frase = sc.nextLine();
+    if (frase.length() > maior.length()) {
+        maior = frase;
+    }
+}
+System.out.println("Maior frase: " + maior);</code></pre>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">para casa</div>
+  <h2>Missão da semana 🎯</h2>
+  <ul class="objetivos">
+    <li>Obrigatórios: EX179, EX180, EX182, EX184, EX186 e EX189</li>
+    <li>Desafios ★: EX192 (abreviação de nome) e EX200 (jogo da forca)</li>
+  </ul>
+  <div class="caixa azul" style="margin-top:.8em"><h3>Próxima aula</h3><p>Arrays: guardar vários valores em uma só variável.</p></div>
+</section>
+
+</main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

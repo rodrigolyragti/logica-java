@@ -1,0 +1,121 @@
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="etiqueta">Treina Recife · Do Zero ao Full Stack · Turma {{TURMA}}</span>
+      <h1>Lógica de Programação com Java</h1>
+      <p>O primeiro passo da jornada: aprender a pensar como programador e escrever seus primeiros programas em Java — com slides, código de cada aula e exercícios para treinar em casa.</p>
+      <div class="botoes">
+        <a class="botao primario" href="{{RAIZ}}logica-java/index.html">Ver as aulas</a>
+        <a class="botao secundario" href="{{RAIZ}}instalacao.html">Preparar meu computador</a>
+      </div>
+    </div>
+    <img class="mascote" src="{{RAIZ}}assets/img/mascote.png" alt="Mascote da Treina Recife">
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">seu progresso</span>
+    <h2>Até onde você já chegou</h2>
+    <p class="sem-js aviso-js">Ative o JavaScript do navegador para acompanhar as aulas estudadas.</p>
+    <div class="cartao com-js" hidden data-progresso-modulo="{{PROGRESSO_MODULO}}">
+      <strong data-txt>0 de {{TOTAL_AULAS}} aulas estudadas</strong>
+      <div class="progresso"><i></i></div>
+      <p style="color:var(--suave);font-size:15px">Uma aula conta como estudada quando você marca todos os exercícios obrigatórios dela.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <span class="etiqueta">a jornada</span>
+    <h2>Onde você está no curso</h2>
+    <p class="lead">Lógica com Java abre o Do Zero ao Full Stack, que termina com um projeto real. Tudo o que vem depois — banco de dados, POO, back-end e front-end — usa o que você aprende aqui.</p>
+    <ol class="trilha">
+      <li class="atual">Lógica com Java<span>{{CARGA}}</span><span class="st">agora</span></li>
+      <li>SQL: DDL, DCL e DML<span>18h</span><span class="st">em seguida</span></li>
+      <li>Git e GitHub<span>6h</span><span class="st">depois</span></li>
+      <li>POO com Java<span>18h</span><span class="st">depois</span></li>
+      <li>Spring Boot<span>24h</span><span class="st">depois</span></li>
+      <li>HTML, CSS, Bootstrap e JS<span>30h</span><span class="st">depois</span></li>
+      <li>React JS<span>24h</span><span class="st">depois</span></li>
+      <li>SCRUM e orientação profissional<span>6h</span><span class="st">no fim</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">comece por aqui</span>
+    <h2>Três passos para começar</h2>
+    <div class="grade g3" style="margin-top:20px">
+      <div class="cartao"><div class="num">1</div><h3>Prepare o computador</h3><p>Instale o JDK 21 e o VS Code e rode o “Olá, Mundo!”.</p><p><a href="{{RAIZ}}instalacao.html">Ir para a instalação →</a></p></div>
+      <div class="cartao"><div class="num">2</div><h3>Acompanhe a aula</h3><p>Cada aula tem uma página com slides, o código feito em sala e o resumo do que vimos.</p><p><a href="{{RAIZ}}logica-java/index.html">Ver as aulas →</a></p></div>
+      <div class="cartao"><div class="num">3</div><h3>Treine em casa</h3><p>Resolva os exercícios da aula e marque cada um como resolvido para acompanhar seu progresso.</p><p><a href="{{RAIZ}}exercicios.html">Ver os cadernos →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <span class="etiqueta">módulo</span>
+    <h2>As seis aulas</h2>
+    {{LISTA_AULAS}}
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">como funciona</span>
+    <h2>Como as aulas funcionam</h2>
+    <div class="grade g3" style="margin-top:20px">
+      <div class="cartao"><h3>🏫 Na sala</h3><p>Os slides guiam a aula presencial. Fazemos os exemplos juntos, ao vivo, no VS Code.</p></div>
+      <div class="cartao"><h3>🏠 Em casa</h3><p>Reveja os slides no seu ritmo, copie o código da aula e resolva os exercícios. Teoria sem prática não fixa.</p></div>
+      <div class="cartao"><h3>🆘 Travou?</h3><p>Leia a primeira linha do erro, compare com o código da aula e, se continuar, pergunte no grupo da turma com print do erro e do código.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <span class="etiqueta">quem ensina</span>
+    <h2>Quem é o professor</h2>
+    <div class="cartao prof" style="margin-top:20px">
+      <img class="foto" src="{{RAIZ}}assets/img/rodrigo.png" alt="Foto do Prof. Rodrigo Lyra">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:2px">Prof. Rodrigo M. M. Lyra</h3>
+        <p style="margin:0;color:var(--suave)">Educação Tech · Gestor de TI · Dev · Professor de Lógica de Programação</p>
+        <p>Une gestão, tecnologia e ensino para transformar processos manuais em soluções automatizadas — e explica tudo de um jeito que qualquer pessoa entende. Hoje o foco é a inteligência artificial aplicada a processos, com Python e modelos de linguagem. É autor de dois e-books didáticos: <em>Lógica de Programação</em> e <em>Programação Orientada a Objetos com Java</em>.</p>
+        <div class="colunas">
+          <div><h4>Experiência</h4><ul class="linha-tempo">
+            <li>CEO · Rodrigo Lyra Consultoria Digital</li>
+            <li>Professor · Treina Recife <small>desde 2023 · Informática Básica, Lógica com Python e com Java, SQL</small></li>
+            <li>Consultor em projetos de desenvolvimento · Treina Recife <small>desde 2023 · requisitos, liderança técnica e arquitetura de dados</small></li>
+            <li>Consultor de automação e dados (Excel/VBA) · Concape <small>desde 2023</small></li>
+            <li>Coordenador · Concape <small>2013–2023 · equipes, processos, contratos e bancos de dados</small></li></ul></div>
+          <div><h4>Formação</h4><ul class="linha-tempo">
+            <li>MBA Executivo em Gestão Estratégica de Negócios · FNAT <small>em andamento, até 2027</small></li>
+            <li>Gestão da Tecnologia da Informação · CESAR School <small>2023–2025</small></li>
+            <li>Especialização em Gestão de Pessoas</li>
+            <li>Comunicação Social (Relações Públicas) · UNICAP <small>2005–2010</small></li></ul></div>
+        </div>
+        <p class="botoes" style="margin-top:12px"><a class="botao secundario pequeno" href="https://www.linkedin.com/in/rodrigolyragti/" rel="noopener">LinkedIn</a> <a class="botao secundario pequeno" href="https://github.com/rodrigolyragti" rel="noopener">GitHub</a> <a class="botao secundario pequeno" href="https://www.instagram.com/rodrigo_lyra/" rel="noopener">Instagram</a> <a class="botao secundario pequeno" href="mailto:rodrigolyragti@gmail.com">rodrigolyragti@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <span class="etiqueta">dúvidas frequentes</span>
+    <h2>Perguntas comuns</h2>
+    <details><summary>Preciso saber programar antes?</summary><p>Não. O curso começa do zero: o que é lógica, o que é um algoritmo e como escrever o primeiro programa.</p></details>
+    <details><summary>Que computador eu preciso?</summary><p>Notebook ou desktop com Windows, macOS ou Linux, com pelo menos 4 GB de memória (8 GB deixam tudo mais rápido) e uns 2 GB livres. Celular, tablet e Chromebook não servem para as atividades. Detalhes na página <a href="{{RAIZ}}instalacao.html">Instalação</a>.</p></details>
+    <details><summary>Perdi uma aula. E agora?</summary><p>Abra a página da aula: estão lá os slides, o resumo, o código e os exercícios. Refaça os exemplos e traga as dúvidas para o grupo ou para a próxima aula.</p></details>
+    <details><summary>Onde peço ajuda?</summary><p>No grupo da turma no WhatsApp. Mande o print do erro <em>e</em> do código, e diga o que você já tentou.</p></details>
+    <details><summary>Posso usar ChatGPT, Gemini ou outra IA nos exercícios?</summary><p>Para tirar dúvidas e entender um erro, sim. Para resolver o exercício por você, não: o objetivo é treinar o seu raciocínio. Tente primeiro sozinho; use a IA para revisar depois.</p></details>
+    <details><summary>Preciso saber inglês?</summary><p>Não. Os comandos do Java são em inglês (<code>if</code>, <code>while</code>, <code>print</code>), mas você aprende o significado de cada um ao longo das aulas.</p></details>
+    <details><summary>Onde meu progresso fica salvo?</summary><p>Só neste navegador, neste computador. Se trocar de navegador ou limpar os dados, o progresso começa do zero. Não há login nem nota.</p>
+      <p><button class="botao secundario pequeno" type="button" data-apagar-progresso>Apagar meu progresso neste navegador</button></p></details>
+  </div>
+</section>

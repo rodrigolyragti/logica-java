@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 02 · Estruturas de decisão</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco">
+<section class="slide capa">
+  <div class="capa-topo"><img src="../../assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
+  <div class="capa-faixa"><h1><small>Aula 02 · Estruturas de decisão</small>Lógica de Programação<br>com Java</h1>
+    <img class="java" src="../../assets/img/java.png" alt="">
+    <span class="prof">Prof. Rodrigo Lyra</span></div>
+  <div class="capa-base">
+    <div class="tema-aula"><span>hoje</span>Estruturas de decisão</div>
+    <img src="../../assets/img/mascote.png" alt="">
+    <div class="data-aula">Do Zero ao Full Stack<br>Turma 2027</div>
+  </div>
+  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
+</section>
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">objetivos de hoje</div>
+  <h2>Ao final desta aula, você vai…</h2>
+  <ul class="objetivos">
+    <li>Comparar valores com <code>&gt;</code>, <code>==</code>, <code>!=</code>…</li>
+    <li>Combinar condições com E, OU e NÃO</li>
+    <li>Fazer o programa escolher com <code>if</code> / <code>else</code></li>
+    <li>Tratar várias faixas com <code>else if</code></li>
+    <li>Usar <code>switch</code> para valores exatos</li>
+  </ul>
+  <div class="analogia"><span class="ic">🛣️</span><div><b>pense numa bifurcação</b>O programa chega numa placa (a condição), lê e segue por <strong>um único</strong> caminho. Nunca pelos dois.</div></div>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">1</div><div class="rotulo">parte 1</div><h1>Comparando valores</h1><p>o resultado é sempre true ou false</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">operadores relacionais</div>
+  <h2>Toda comparação vira um boolean</h2>
+  <div class="cols">
+    <table>
+      <tr><th>Op.</th><th>Significa</th></tr>
+      <tr><td><code>&gt;</code></td><td>maior que</td></tr>
+      <tr><td><code>&gt;=</code></td><td>maior ou igual</td></tr>
+      <tr><td><code>&lt;</code></td><td>menor que</td></tr>
+      <tr><td><code>&lt;=</code></td><td>menor ou igual</td></tr>
+      <tr><td><code>==</code></td><td>igual (dois sinais!)</td></tr>
+      <tr><td><code>!=</code></td><td>diferente</td></tr>
+    </table>
+    <div>
+<pre><code>3 >= 5      // false
+10 < 2      // false
+4 == 7      // false
+4 != 7      // true</code></pre>
+      <div class="atencao"><code>=</code> <strong>atribui</strong>, <code>==</code> <strong>compara</strong>. Textos (String) se comparam com <code>.equals()</code>:<br><code>nome.equals("Maria")</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">operadores lógicos</div>
+  <h2>Combinando condições</h2>
+  <div class="cols c3">
+    <div class="caixa"><h3><code>&amp;&amp;</code> — E</h3><p class="pequeno">verdadeiro só se <strong>todas</strong> forem verdadeiras</p></div>
+    <div class="caixa"><h3><code>||</code> — OU</h3><p class="pequeno">verdadeiro se <strong>pelo menos uma</strong> for verdadeira</p></div>
+    <div class="caixa"><h3><code>!</code> — NÃO</h3><p class="pequeno">inverte: <code>!true</code> é <code>false</code></p></div>
+  </div>
+<pre><code>(idade >= 18) && (temCarteira)       // pode dirigir?
+(dia == 6) || (dia == 7)             // é fim de semana?
+!(nota >= 7)                         // não foi aprovado?</code></pre>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">tabela verdade · E</div>
+  <h2>“Vou à praia se fizer sol <em>e</em> receber o salário”</h2>
+  <table>
+    <tr><th>Fizer sol</th><th>Receber salário</th><th>Vou à praia?</th></tr>
+    <tr><td>V</td><td>V</td><td class="v fragmento">V</td></tr>
+    <tr><td>V</td><td>F</td><td class="f fragmento">F</td></tr>
+    <tr><td>F</td><td>V</td><td class="f fragmento">F</td></tr>
+    <tr><td>F</td><td>F</td><td class="f fragmento">F</td></tr>
+  </table>
+  <div class="dica fragmento">O <strong>E</strong> só é verdadeiro quando <strong>todas</strong> as condições são verdadeiras.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">tabela verdade · OU</div>
+  <h2>“Vou ao cinema se receber o salário <em>ou</em> ganhar a rifa”</h2>
+  <table>
+    <tr><th>Receber salário</th><th>Ganhar a rifa</th><th>Vou ao cinema?</th></tr>
+    <tr><td>V</td><td>V</td><td class="v fragmento">V</td></tr>
+    <tr><td>V</td><td>F</td><td class="v fragmento">V</td></tr>
+    <tr><td>F</td><td>V</td><td class="v fragmento">V</td></tr>
+    <tr><td>F</td><td>F</td><td class="f fragmento">F</td></tr>
+  </table>
+  <div class="dica fragmento">O <strong>OU</strong> só é falso quando <strong>todas</strong> as condições são falsas.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">resolvendo expressões</div>
+  <h2>Prioridade: <code>( )</code> → <code>!</code> → <code>&amp;&amp;</code> → <code>||</code></h2>
+<pre><code>(5 > 3) && (3 <= 6)               // true && true   → true
+((5+4) > 10) || ((5+4) == (6+3))  // false || true  → true
+(5 >= 3) && !(6 >= 3)             // true && false  → false</code></pre>
+  <div class="caixa fragmento"><p><code>(6==3) &amp;&amp; (5&lt;8) &amp;&amp; (3==3) &amp;&amp; ((5&gt;=4) || (3==2))</code></p>
+    <p class="pequeno">false &amp;&amp; true &amp;&amp; true &amp;&amp; (true || false) → <strong>false</strong>. Bastou o primeiro ser falso: num E, um falso derruba tudo.</p></div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>Quanto vale <code>!(10 &gt; 5) || (2 + 2 == 4)</code>?</h2>
+  <div class="ops">
+    <button class="op" type="button" data-certa>true</button>
+    <button class="op" type="button">false</button>
+    <button class="op" type="button">4</button>
+    <button class="op" type="button">não compila</button>
+  </div>
+  <p class="explica" hidden><code>!(10 &gt; 5)</code> é <code>!true</code> = false. <code>2 + 2 == 4</code> é true. false || true = <strong>true</strong>.</p>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">2</div><div class="rotulo">parte 2</div><h1>if e else</h1><p>dando ao programa a capacidade de escolher</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">no dia a dia</div>
+  <h2>Você já usa <code>if</code> o tempo todo</h2>
+  <div class="cols c3">
+    <div class="card"><span class="ic">🏧</span><h3>Caixa eletrônico</h3><p><strong>se</strong> saldo ≥ saque → libera o dinheiro<br><strong>senão</strong> → “saldo insuficiente”</p></div>
+    <div class="card"><span class="ic">🔐</span><h3>Login</h3><p><strong>se</strong> senha correta → entra<br><strong>senão</strong> → tenta de novo</p></div>
+    <div class="card"><span class="ic">🛒</span><h3>Frete</h3><p><strong>se</strong> compra &gt; R$ 200 → frete grátis<br><strong>senão</strong> → cobra frete</p></div>
+  </div>
+<pre><code>if (compra > 200) {
+    frete = 0;
+} else {
+    frete = 15.90;
+}</code></pre>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">if simples</div>
+  <h2>Executa o bloco <em>só se</em> a condição for verdadeira</h2>
+  <div class="cols">
+<pre><code>if (condicao) {
+    // roda só se for true
+}
+// continua aqui de qualquer jeito</code></pre>
+    <div class="caixa"><p class="pequeno">“Vou ao restaurante. <strong>Se</strong> o carro estiver na reserva, paro no posto antes.”</p>
+<pre><code>if (idade >= 18) {
+    System.out.println("Maior de idade");
+}</code></pre></div>
+  </div>
+  <div class="dica">As chaves <code>{ }</code> marcam o que pertence ao <code>if</code>. Use sempre, mesmo com uma linha só.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">if composto</div>
+  <h2><code>if / else</code>: um caminho ou o outro</h2>
+  <div class="cols">
+<pre><code>if (condicao) {
+    // condição verdadeira
+} else {
+    // condição falsa
+}</code></pre>
+<pre><code>if (n1 > n2) {
+    System.out.println(n1 + n2);
+} else {
+    System.out.println(n1 * n2);
+}</code></pre>
+  </div>
+  <p>Exatamente <strong>um</strong> dos dois blocos é executado. Nunca os dois, nunca nenhum.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: par ou ímpar</h2>
+  <div class="cols c64">
+<pre><code>import java.util.Scanner;
+
+public class ParImpar {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Número: ");
+        int n = sc.nextInt();
+        if (n % 2 == 0) {
+            System.out.println(n + " é par");
+        } else {
+            System.out.println(n + " é ímpar");
+        }
+        sc.close();
+    }
+}</code></pre>
+    <div class="caixa laranja"><p>Par: o resto da divisão por 2 é zero.</p><p class="pequeno">Teste com 4, 7, 0 e -3.</p></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">encadeamento</div>
+  <h2>if dentro de if</h2>
+  <div class="cols c64">
+<pre><code>if (idade > 30) {
+    if (sexo == 'M' && salario <= 3000) {
+        novo = salario * 1.30;
+    } else if (sexo == 'F') {
+        novo = salario * 1.50;
+    }
+} else {
+    if (sexo == 'F') {
+        novo = salario * 1.40;
+    } else {
+        novo = salario * 1.20;
+    }
+}</code></pre>
+    <div class="pequeno"><h3>Reajuste por idade e sexo</h3>
+      <ul><li>Mais de 30 anos: homens até R$ 3.000 → 30%; mulheres → 50%</li>
+      <li>Até 30 anos: mulheres → 40%; homens → 20%</li>
+      <li>Alguns não recebem aumento</li></ul>
+      <p>Teste: 32, ‘M’, 2500 → 3250,00 · 50, ‘M’, 5000 → sem aumento</p></div>
+  </div>
+  <div class="notas">Comece novo = salario antes dos ifs, para quem não tem aumento. Exercício EX066 da lista.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">else if</div>
+  <h2>Várias faixas: <code>else if</code></h2>
+  <div class="cols">
+<pre><code>if (nota >= 9.0) {
+    System.out.println("Conceito A");
+} else if (nota >= 8.0) {
+    System.out.println("Conceito B");
+} else if (nota >= 7.0) {
+    System.out.println("Conceito C");
+} else {
+    System.out.println("Conceito D");
+}</code></pre>
+    <div><p>O Java testa de cima para baixo e para na <strong>primeira</strong> verdadeira.</p>
+      <div class="dica">Por isso o segundo teste não precisa de <code>nota &lt; 9.0</code>: se chegou ali, já não era maior ou igual a 9.</div>
+      <p class="pequeno">O <code>else</code> final é opcional: roda quando nenhuma condição foi verdadeira.</p></div>
+  </div>
+</section>
+
+<section class="slide quiz"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">quiz</div>
+  <h2>Com <code>nota = 8.5</code>, o que o código do slide anterior mostra?</h2>
+  <div class="ops">
+    <button class="op" type="button">Conceito A</button>
+    <button class="op" type="button" data-certa>Conceito B</button>
+    <button class="op" type="button">Conceito B e Conceito C</button>
+    <button class="op" type="button">Conceito C</button>
+  </div>
+  <p class="explica" hidden>8.5 ≥ 9.0 é falso; 8.5 ≥ 8.0 é verdadeiro → mostra “Conceito B” e <strong>sai</strong> da cadeia. Os testes de baixo nem são feitos.</p>
+</section>
+
+<section class="slide secao"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="num">3</div><div class="rotulo">parte 3</div><h1>switch e ternário</h1><p>atalhos para casos específicos</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">switch</div>
+  <h2>Uma variável, vários valores fixos</h2>
+  <div class="cols">
+<pre><code>switch (mes) {
+    case 1:
+        System.out.println("Janeiro");
+        break;
+    case 2:
+        System.out.println("Fevereiro");
+        break;
+    // ...
+    default:
+        System.out.println("Mês inválido");
+}</code></pre>
+    <div><ul class="pequeno">
+      <li>Funciona com <code>int</code>, <code>char</code> e <code>String</code></li>
+      <li><code>break</code> sai do switch. Sem ele, o Java continua executando o próximo <code>case</code></li>
+      <li><code>default</code> = nenhum caso bateu</li></ul>
+      <div class="dica">Use <strong>if/else</strong> para faixas e condições complexas; <strong>switch</strong> para comparar com valores exatos.</div></div>
+  </div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">operador ternário</div>
+  <h2>Um if/else em uma linha</h2>
+<pre><code>// condicao ? valorSeVerdadeiro : valorSeFalso
+String situacao = (media >= 7) ? "Aprovado" : "Reprovado";
+
+int maior = (a > b) ? a : b;</code></pre>
+  <p>Ótimo para escolher entre <strong>dois valores</strong>. Para mais que isso, volte ao <code>if</code>: legibilidade vem primeiro.</p>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">ao vivo</div>
+  <h2>Lab: mês por extenso</h2>
+  <p>Leia um número de 1 a 12 e mostre o mês correspondente. Fora do intervalo: “Mês inválido”.</p>
+  <ol class="pequeno">
+    <li>Leia <code>int mes</code> com o Scanner</li>
+    <li>Monte o <code>switch</code> com os 12 <code>case</code></li>
+    <li>Não esqueça os <code>break</code> e o <code>default</code></li>
+    <li>Teste: 1, 12, 0 e 13</li>
+  </ol>
+  <div class="caixa laranja">Desafio: refaça com <code>if / else if</code> e compare qual ficou mais legível.</div>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">resumo</div>
+  <h2>Qual estrutura usar?</h2>
+  <table>
+    <tr><th>Situação</th><th>Use</th><th>Exemplo</th></tr>
+    <tr><td>Fazer algo só se for verdade</td><td><code>if</code></td><td>avisar se o estoque acabou</td></tr>
+    <tr><td>Dois caminhos</td><td><code>if / else</code></td><td>aprovado ou reprovado</td></tr>
+    <tr><td>Várias faixas de valor</td><td><code>else if</code></td><td>conceito A, B, C, D</td></tr>
+    <tr><td>Uma variável, valores exatos</td><td><code>switch</code></td><td>número do mês → nome</td></tr>
+    <tr><td>Escolher entre dois valores</td><td><code>? :</code></td><td><code>maior = a &gt; b ? a : b</code></td></tr>
+  </table>
+</section>
+
+<section class="slide"><img class="s-logo" src="../../assets/img/treina-recife.png" alt=""><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+  <div class="rotulo">para casa</div>
+  <h2>Missão da semana 🎯</h2>
+  <ul class="objetivos">
+    <li>Obrigatórios: EX045, EX047, EX053, EX054, EX055 e EX059</li>
+    <li>Desafios ★: EX066 (reajuste por idade e sexo) e EX081 (ano bissexto)</li>
+  </ul>
+  <div class="caixa azul" style="margin-top:.8em"><h3>Próxima aula</h3><p>Estruturas de repetição: <code>while</code>, <code>do-while</code> e <code>for</code>.</p></div>
+</section>
+
+</main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

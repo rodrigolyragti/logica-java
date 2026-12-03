@@ -1,0 +1,946 @@
+{
+"EX001": {
+"t": "Olá, Mundo!",
+"body": "Faça um programa que mostre na tela a mensagem \"Lógica de Programação com Java – Treina Recife\"."
+},
+"EX002": {
+"t": "Número Informado",
+"body": "Faça um programa que peça um número inteiro e então mostre a mensagem: O número informado foi [número]."
+},
+"EX003": {
+"t": "Soma de Dois Números",
+"body": "Faça um programa que peça dois números inteiros e mostre a soma deles."
+},
+"EX004": {
+"t": "Calculadora",
+"body": "Faça um programa que leia dois números inteiros e calcule a soma, a subtração, a divisão e a multiplicação entre eles. Ao final, exiba os valores conforme o quadro abaixo. Lembre-se de que a divisão entre dois int descarta a parte decimal."
+},
+"EX005": {
+"t": "Média Aritmética de Duas Notas",
+"body": "Faça um programa que receba do teclado dois valores do tipo real, nota1 e nota2, que correspondem às notas que um aluno obteve no curso de Lógica da Treina Recife. Calcule e exiba a mensagem \"A média calculada foi:\" seguida da média aritmética das notas. Como temos dois testes, execute o programa duas vezes."
+},
+"EX006": {
+"t": "Média das Notas Bimestrais",
+"body": "Faça um programa que peça as 4 notas bimestrais de um aluno e mostre a média, com duas casas decimais."
+},
+"EX007": {
+"t": "Média Ponderada",
+"body": "Leia duas notas A e B de um aluno (de 0 a 10, com uma casa decimal). Calcule a média ponderada sabendo que a nota A tem peso 3.5 e a nota B tem peso 7.5. Exiba a média com 5 casas decimais. Média = (A × 3.5 + B × 7.5) / (3.5 + 7.5)"
+},
+"EX008": {
+"t": "Conversão de Metros para Centímetros",
+"body": "Faça um programa que leia uma medida em metros e mostre o valor convertido para centímetros (1 m = 100 cm)."
+},
+"EX009": {
+"t": "Área do Círculo",
+"body": "Faça um programa que peça o raio de um círculo, calcule e mostre a sua área com duas casas decimais. Use a constante Math.PI. Área = π × raio²"
+},
+"EX010": {
+"t": "Dobro da Área do Quadrado",
+"body": "Faça um programa que leia o lado de um quadrado, calcule a sua área e, em seguida, mostre o dobro dessa área. Área = lado²"
+},
+"EX011": {
+"t": "Áreas do Triângulo e do Retângulo",
+"body": "Faça um programa que leia a base e a altura de uma figura e mostre a área do triângulo e a área do retângulo com essas medidas. Área_Triângulo = base × altura / 2 e Área_Retângulo = base × altura"
+},
+"EX012": {
+"t": "Volumes de Sólidos",
+"body": "Faça um programa que leia um valor r e um valor h e calcule, com duas casas decimais: a) o volume de uma esfera de raio r: V = 4/3 × π × r³; b) o volume de um cilindro de raio r e altura h: V = π × r² × h; c) o volume de um cone de raio r e altura h: V = 1/3 × π × r² × h; d) o volume de um cubo de aresta r: V = r³. Dica: Cuidado com 4/3 em Java: como os dois números são inteiros, o resultado é 1. Escreva 4.0/3.0."
+},
+"EX013": {
+"t": "Salário do Professor",
+"body": "A Treina Recife remunera seus professores por hora. Escreva um programa que receba o nome do professor, a quantidade de horas trabalhadas no mês e o valor da hora. Calcule e exiba o nome e o valor que o professor irá receber naquele mês."
+},
+"EX014": {
+"t": "Temperatura: Fahrenheit para Celsius",
+"body": "Faça um programa que peça a temperatura em graus Fahrenheit, transforme e mostre a temperatura em graus Celsius. C = 5 × (F − 32) / 9"
+},
+"EX015": {
+"t": "Temperatura: Celsius para Fahrenheit",
+"body": "Faça um programa que peça a temperatura em graus Celsius, transforme e mostre a temperatura em graus Fahrenheit. F = 9 × C / 5 + 32"
+},
+"EX016": {
+"t": "Conversão de Quilogramas para Libras",
+"body": "Faça um programa que receba um valor em quilogramas e mostre o valor equivalente em libras, com duas casas decimais. Considere 1 kg = 2.20462 libras."
+},
+"EX017": {
+"t": "Conversão de Moeda",
+"body": "Faça um programa que leia a cotação do dólar e a quantidade de dólares que o usuário possui. Mostre o valor convertido em reais."
+},
+"EX018": {
+"t": "Números Inteiros e Reais",
+"body": "Faça um programa que peça 2 números inteiros e 1 número real. Calcule e mostre: a) o produto do dobro do primeiro com a metade do segundo; b) a soma do triplo do primeiro com o terceiro; c) o terceiro elevado ao cubo."
+},
+"EX019": {
+"t": "Troca de Valores",
+"body": "Faça um programa que leia dois valores nas variáveis A e B e troque os valores entre elas, de forma que A passe a ter o valor de B e B passe a ter o valor de A. Apresente os valores trocados. Dica: Use uma terceira variável auxiliar."
+},
+"EX020": {
+"t": "Reajuste de Preços",
+"body": "Devido ao aumento de custos operacionais, a Treina Recife irá reajustar em 7.5% os seus cursos de curta duração. Elabore um programa que receba o nome do curso e o valor atual. Ao final, exiba o nome do curso e o novo valor com o aumento. Valor_Reajustado = Valor_Atual + (Valor_Atual × perc_Reajuste / 100)"
+},
+"EX021": {
+"t": "Desconto de Preços",
+"body": "A Treina Recife resolveu dar um desconto de 4.5% em todos os produtos da sua lojinha. Elabore um programa que receba o nome do produto e o valor atual. Ao final, exiba o nome do produto e o novo valor com o desconto aplicado. Valor_Com_Desconto = Valor_Atual − (Valor_Atual × perc_Desconto / 100)"
+},
+"EX022": {
+"t": "Custo do Carro ao Consumidor",
+"body": "O custo de um carro novo ao consumidor é formado pelo custo de fábrica acrescido dos impostos (45% sobre o custo de fábrica) e, sobre esse resultado, da porcentagem do distribuidor (28%). Faça um programa que leia o custo de fábrica e informe o custo ao consumidor."
+},
+"EX023": {
+"t": "Consumo do Automóvel",
+"body": "Elabore um programa que calcule o consumo médio de um automóvel, sendo fornecidos a distância total percorrida (em km) e o total de combustível gasto (em litros). O consumo médio é a razão entre a distância e o combustível gasto. Exiba o valor com três casas decimais seguido de \"km/l\"."
+},
+"EX024": {
+"t": "Comissão a Receber",
+"body": "Faça um programa que receba o nome de um vendedor, o seu salário fixo e o valor total das vendas que ele efetuou no mês. Sabendo que ele ganha 15% de comissão sobre as vendas, exiba o nome, o salário fixo e o total a receber no final do mês."
+},
+"EX025": {
+"t": "Estatística do Concurso Público",
+"body": "Em um concurso público são informadas as quantidades de candidatos presentes do sexo masculino e do sexo feminino, bem como o total de ausentes. Calcule e exiba, com 4 casas decimais: P1 = o percentual de homens presentes em relação ao total de candidatos inscritos; P2 = o percentual de ausentes em relação ao total de presentes. Percentual = Parte × 100 / Todo"
+},
+"EX026": {
+"t": "Conta de Energia",
+"body": "Sabe-se que o quilowatt de energia custa um milésimo do salário mínimo. Elabore um programa que receba o valor do salário mínimo e a quantidade de quilowatts consumida por uma residência. Calcule e exiba: - o valor, em reais, de cada quilowatt (3 casas decimais); - o valor da conta a ser paga pela residência; - o valor da conta com desconto de 15%."
+},
+"EX027": {
+"t": "Salário Líquido",
+"body": "Faça um programa que calcule e exiba o salário líquido de um funcionário. Serão informados o salário fixo, as vantagens e os descontos. O salário líquido é obtido somando as vantagens ao salário fixo e abatendo os descontos."
+},
+"EX028": {
+"t": "Cálculo do Imposto",
+"body": "Faça um programa que receba o salário bruto de um funcionário. Calcule e exiba o valor do Imposto de Renda (5% do salário bruto), o valor do INSS (11% do salário bruto) e o salário líquido (salário bruto menos os dois descontos)."
+},
+"EX029": {
+"t": "Salário por Hora com Descontos",
+"body": "Faça um programa que pergunte quanto o funcionário ganha por hora e quantas horas trabalhou no mês. Sabendo que são descontados 11% de Imposto de Renda, 8% de INSS e 5% de sindicato, mostre no formato abaixo: - + Salário Bruto - − IR (11%) - − INSS (8%) - − Sindicato (5%) - = Salário Líquido"
+},
+"EX030": {
+"t": "Rateio do Condomínio",
+"body": "A energia da área comum e a água consumida no Edifício Prata Nobre são rateadas entre os apartamentos. Escreva um programa que receba a quantidade de apartamentos, o valor da conta de energia e o valor da conta de água. Calcule e mostre o valor que cada apartamento deve pagar."
+},
+"EX031": {
+"t": "Promoção da Loja",
+"body": "Uma loja oferece a promoção: na compra de 3 produtos, o terceiro sai 50% mais barato. Faça um programa que leia o preço dos 3 produtos (o terceiro é o que recebe o desconto) e calcule o valor total da compra."
+},
+"EX032": {
+"t": "Juros Simples",
+"body": "Uma instituição financeira oferece empréstimo com juros simples de 5% ao mês. Faça um programa que leia o valor do empréstimo e o número de meses e calcule o total a ser pago. Juros = Valor_Empréstimo × Taxa × Meses / 100"
+},
+"EX033": {
+"t": "Rendimento da Poupança",
+"body": "Faça um programa que receba o valor depositado na poupança e mostre o valor após um mês, considerando um rendimento fixo de 0.5% ao mês."
+},
+"EX034": {
+"t": "Prestações sem Juros",
+"body": "A loja Mamão com Açúcar vende seus produtos em 5 prestações sem juros. Faça um programa que receba o valor de uma compra e mostre o valor de cada prestação."
+},
+"EX035": {
+"t": "Show ao Vivo",
+"body": "A empresa Show Life cobra por hora de apresentação, mais R$ 50.00 por quilômetro de deslocamento. Ela paga ao transportador dos equipamentos um frete de 35% sobre o valor cobrado pela distância. Elabore um programa que receba o valor da hora da banda, a distância em km e a duração do show em horas. Calcule e exiba o valor do show e o valor do frete."
+},
+"EX036": {
+"t": "Latas de Tinta",
+"body": "Faça um programa para uma loja de tintas. O programa deve pedir o tamanho, em metros quadrados, da área a ser pintada. Considere que 1 litro de tinta cobre 3 m² e que a tinta é vendida em latas de 18 litros, que custam R$ 80.00. Informe a quantidade de latas a serem compradas e o preço total. Dica: Não existe meia lata: use Math.ceil() para arredondar para cima."
+},
+"EX037": {
+"t": "Tempo de Download",
+"body": "Faça um programa que peça o tamanho de um arquivo (em MB) e a velocidade do link de internet (em Mbps). Calcule e informe o tempo aproximado de download em minutos. Dica: 1 byte = 8 bits, então um arquivo de 1 MB tem 8 Mb."
+},
+"EX038": {
+"t": "Idade em Dias",
+"body": "Faça um programa que leia a idade de uma pessoa expressa em anos, meses e dias e mostre-a expressa apenas em dias. Considere o ano com 365 dias e o mês com 30 dias."
+},
+"EX039": {
+"t": "Conversão de Dias em Anos, Meses e Dias",
+"body": "Faça um programa que receba a idade de uma pessoa em dias e informe-a em anos, meses e dias. Considere o ano com 365 dias e o mês com 30 dias. Dica: Use a divisão inteira / e o resto %."
+},
+"EX040": {
+"t": "Conversão de Segundos em Horas",
+"body": "Faça um programa que receba a duração de um evento em segundos (variável int) e mostre-a em horas, minutos e segundos no formato HH:MM:SS. Dica: printf(\"%02d\", x) exibe o número com 2 dígitos, completando com zero à esquerda."
+},
+"EX041": {
+"t": "Número de Cédulas",
+"body": "Faça um programa que receba um valor inteiro e calcule o menor número de cédulas em que o valor pode ser decomposto. As cédulas consideradas são de 100, 50, 20, 10, 5, 2 e 1. Mostre o valor lido e a quantidade de cédulas de cada tipo."
+},
+"EX042": {
+"t": "Centenas, Dezenas e Unidades",
+"body": "Dado um número inteiro positivo menor que 1000, mostre a quantidade de centenas, dezenas e unidades desse número."
+},
+"EX043": {
+"t": "Soma dos Algarismos",
+"body": "Faça um programa que receba um número inteiro de 3 algarismos e mostre a soma dos algarismos que o compõem."
+},
+"EX044": {
+"t": "Inversão de Quatro Algarismos",
+"body": "Faça um programa que inverta um número inteiro de quatro algarismos usando apenas operações aritméticas (/ e %). Importante: se o número for 3000, o invertido deve ser 3 e não 0003."
+},
+"EX045": {
+"t": "Maior de Dois Números",
+"body": "Faça um programa que peça dois números e mostre o maior deles. Se forem iguais, informe isso."
+},
+"EX046": {
+"t": "Positivo, Negativo ou Zero",
+"body": "Faça um programa que peça um valor e mostre na tela se ele é positivo, negativo ou zero."
+},
+"EX047": {
+"t": "Par ou Ímpar",
+"body": "Faça um programa que peça um número inteiro e informe se ele é par ou ímpar. Dica: Um número é par quando o resto da divisão por 2 é zero: n % 2 == 0."
+},
+"EX048": {
+"t": "Múltiplo de 3 e de 7",
+"body": "Faça um programa que receba um número inteiro e verifique se ele é múltiplo de 3 e de 7 ao mesmo tempo. Escreva \"é múltiplo de 3 e de 7\" ou \"não é múltiplo de 3 e de 7\"."
+},
+"EX049": {
+"t": "Inteiro ou Decimal",
+"body": "Faça um programa que peça um número real e informe se ele é inteiro ou decimal. Dica: Compare o número com Math.floor(numero)."
+},
+"EX050": {
+"t": "Comparação de Números",
+"body": "Faça um programa que leia dois inteiros x e y e mostre, nesta ordem, o resultado das comparações: x > y, x == y, x < y, x != y, x >= y e x <= y. Exiba 1 quando a comparação for verdadeira e 0 quando for falsa (um resultado por linha)."
+},
+"EX051": {
+"t": "Feminino ou Masculino",
+"body": "Faça um programa que leia uma letra e verifique se ela é \"F\" ou \"M\". Conforme a letra, escreva: \"F – Feminino\", \"M – Masculino\" ou \"Sexo Inválido\". Aceite letras maiúsculas ou minúsculas."
+},
+"EX052": {
+"t": "Vogal ou Consoante",
+"body": "Faça um programa que leia uma letra e informe se ela é vogal ou consoante. Se o caractere digitado não for uma letra, informe \"Caractere inválido\". Dica: Character.isLetter(c) informa se o caractere é uma letra."
+},
+"EX053": {
+"t": "Situação Acadêmica",
+"body": "Faça um programa que leia as duas notas parciais de um aluno, calcule a média e apresente: - \"Aprovado com Distinção\", se a média for igual a 10; - \"Aprovado\", se a média for maior ou igual a 7; - \"Reprovado\", se a média for menor que 7. Exiba também a média alcançada."
+},
+"EX054": {
+"t": "Conceito do Aluno",
+"body": "Faça um programa que leia as duas notas de um aluno, calcule a média e atribua o conceito conforme a tabela. Mostre as notas, a média, o conceito e a mensagem \"APROVADO\" (conceitos A, B ou C) ou \"REPROVADO\" (conceitos D ou E). ------------------------------------------------------------------- Média Conceito --------------------------------- --------------------------------- 9.0 até 10.0 A 7.5 até menos de 9.0 B 6.0 até menos de 7.5 C 4.0 até menos de 6.0 D Menos de 4.0 E -------------------------------------------------------------------"
+},
+"EX055": {
+"t": "Maior e Menor de Três",
+"body": "Faça um programa que leia três valores inteiros e mostre o maior e o menor entre eles."
+},
+"EX056": {
+"t": "Ordem Crescente e Decrescente",
+"body": "Faça um programa que leia três valores inteiros e mostre-os em ordem crescente. Depois de funcionando, altere o programa para mostrar também a ordem decrescente. Dica: Resolva sem usar vetores ou métodos de ordenação prontos: compare e troque os valores entre as variáveis."
+},
+"EX057": {
+"t": "Produto Mais Barato",
+"body": "Faça um programa que pergunte o nome e o preço de três produtos e informe qual deve ser comprado, sabendo que a decisão é sempre pelo mais barato."
+},
+"EX058": {
+"t": "Saudação por Turno",
+"body": "Faça um programa que pergunte em qual turno o aluno estuda: M – Matutino, V – Vespertino ou N – Noturno. Mostre \"Bom Dia!\", \"Boa Tarde!\", \"Boa Noite!\" ou \"Valor Inválido!\", conforme o caso. Resolva usando switch."
+},
+"EX059": {
+"t": "Dia da Semana",
+"body": "Faça um programa que leia um número de 1 a 7 e mostre o dia da semana correspondente (1 – Domingo, 2 – Segunda-feira, ... 7 – Sábado). Para qualquer outro valor mostre \"Valor inválido\". Use switch."
+},
+"EX060": {
+"t": "Número por Extenso (1 a 10)",
+"body": "Faça um programa que leia um número inteiro e mostre-o por extenso. O número deve estar entre 1 e 10; caso contrário, mostre \"Número inválido\"."
+},
+"EX061": {
+"t": "Classe Eleitoral",
+"body": "Faça um programa que leia a idade de uma pessoa e informe a sua classe eleitoral: - Não eleitor: abaixo de 16 anos; - Eleitor facultativo: 16 e 17 anos, ou 70 anos ou mais; - Eleitor obrigatório: de 18 a 69 anos."
+},
+"EX062": {
+"t": "Pesque e Pague",
+"body": "João é dono de um pesque-pague em Pernambuco. O regulamento diz que, se o cliente pescar mais de 50 kg de peixe, deve pagar uma multa de R$ 4.00 por quilo excedente. Faça um programa que receba o peso dos peixes e verifique se há excesso. Se houver, exiba o excesso e o valor da multa; caso contrário, mostre \"Peso ok!\"."
+},
+"EX063": {
+"t": "Reposição de Estoque",
+"body": "Uma loja deseja saber se um produto está em falta. O programa deve ler a quantidade em estoque e informar \"Produto em falta! Deve ser reabastecido\" se a quantidade for inferior a 10 unidades; caso contrário, \"Estoque suficiente\"."
+},
+"EX064": {
+"t": "Desconto em Vendas",
+"body": "Uma loja aplica 10% de desconto em compras acima de R$ 500.00. Faça um programa que leia o valor da compra e mostre o valor final, aplicando o desconto se a regra permitir."
+},
+"EX065": {
+"t": "Reajuste do Dia do Trabalho",
+"body": "Devido à proximidade do Dia do Trabalho, uma empresa vai conceder aumento aos funcionários: salário até R$ 1100.00 (inclusive) terá aumento de 10%; acima de R$ 1100.00 até R$ 2000.00 (inclusive), 7%; acima de R$ 2000.00, 5%. Faça um programa que receba o salário atual e mostre: o salário antes do reajuste, o percentual aplicado, o valor do aumento e o novo salário."
+},
+"EX066": {
+"t": "Reajuste por Idade e Sexo",
+"body": "Faça um programa que receba a idade, o sexo ('M' ou 'F') e o salário de um funcionário. Calcule e exiba o novo salário e o percentual utilizado, conforme as regras: - Mais de 30 anos: homens com salário menor ou igual a R$ 3000.00 – 30%; mulheres com qualquer salário – 50%; - 30 anos ou menos: mulheres – 40%; homens – 20%; - Os demais funcionários não recebem aumento."
+},
+"EX067": {
+"t": "Folha de Pagamento",
+"body": "Faça um programa que peça o valor da hora e a quantidade de horas trabalhadas no mês. Calcule o salário bruto e os descontos: Imposto de Renda conforme a tabela e INSS de 10%. O FGTS corresponde a 11% do salário bruto, mas não é descontado (é depositado pela empresa). O salário líquido é o bruto menos os descontos. ------------------------------------------------------------------- Salário Bruto IR --------------------------------- --------------------------------- Até R$ 900.00 Isento Acima de R$ 900.00 até R$ 1500.00 5% Acima de R$ 1500.00 até R$ 10% 2500.00 Acima de R$ 2500.00 20% -------------------------------------------------------------------"
+},
+"EX068": {
+"t": "Imposto de Renda do Casal",
+"body": "Elabore um programa que calcule o Imposto de Renda de um casal a partir da renda de cada um. O imposto é calculado sobre a renda conjunta (soma das duas rendas) conforme a tabela. Exiba a renda conjunta, o percentual do imposto, o valor do imposto e a renda líquida. ------------------------------------------------------------------- Renda Conjunta % IR --------------------------------- --------------------------------- Até R$ 900.00 0% De R$ 900.01 até R$ 1500.00 10% De R$ 1500.01 até R$ 2500.00 15% Acima de R$ 2500.00 25% -------------------------------------------------------------------"
+},
+"EX069": {
+"t": "Desconto Assistencial na Conta de Energia",
+"body": "A TOMASHOK S.A. distribui energia e faz cobrança proporcional à renda da família e ao bairro. O programa deve ler o código do bairro (S – Santa Ana; I – Industriários; T – Tabatinga), a renda da família e o valor do consumo em reais, e aplicar o desconto da tabela. Regras: se o bairro for inválido, mostre \"BAIRRO INVÁLIDO\"; se a renda ou o consumo forem negativos, mostre \"RENDA E CONSUMO NÃO PODEM SER NEGATIVOS\"; se a renda estiver fora das faixas do bairro, não há desconto. ------------------------------------------------------------------ Bairro Renda (R$) Desconto (R$) --------------------- --------------------- ---------------------- Santa Ana de 50 até 500 50.00 Santa Ana acima de 500 até 1000 25.00 Industriários de 240 até 1000 240.00 Industriários acima de 1000 até 120.00 5000 Tabatinga acima de 5000 até 720.00 10000 Tabatinga acima de 10000 até 360.00 20000 ------------------------------------------------------------------"
+},
+"EX070": {
+"t": "Duração do Jogo",
+"body": "Faça um programa que receba a hora inicial e a hora final de um jogo (apenas horas inteiras, de 0 a 23) e calcule a duração. O jogo pode começar em um dia e terminar no outro, com duração mínima de 1 hora e máxima de 24 horas."
+},
+"EX071": {
+"t": "Definição do Animal",
+"body": "Leia 3 palavras que, da esquerda para a direita, identificam um animal segundo o esquema da tabela. Em seguida, mostre qual animal foi escolhido. ------------------------------------------------------------------- Palavra 1 Palavra 2 Palavra 3 Animal ---------------- ---------------- ---------------- ---------------- vertebrado ave carnívoro águia vertebrado ave onívoro pomba vertebrado mamífero onívoro homem vertebrado mamífero herbívoro vaca invertebrado inseto hematófago pulga invertebrado inseto herbívoro lagarta invertebrado anelídeo hematófago sanguessuga invertebrado anelídeo onívoro minhoca -------------------------------------------------------------------"
+},
+"EX072": {
+"t": "Parque de Diversões",
+"body": "Em um parque, três brinquedos têm limite de altura e idade: - Barca Viking: 1.5 m de altura e 12 anos; - Elevator of Death: 1.4 m de altura e 14 anos; - Final Killer: 1.7 m de altura ou 16 anos. Dada a altura e a idade de uma pessoa, informe em quantos brinquedos ela pode andar."
+},
+"EX073": {
+"t": "Requisitos Mínimos do Trabalho",
+"body": "O Professor José só avalia trabalhos que cumpram todos os requisitos mínimos: - Requisito 1: Interface Gráfica OU Inteligência Artificial; - Requisito 2: Encapsulamento E Indentação; - Requisito 3: uso de Structs. A entrada é composta de 5 números (0 – não possui; 1 – possui), nesta ordem: Interface Gráfica, Inteligência Artificial, Encapsulamento, Indentação e Structs. Mostre \"AVALIADO\" se o aluno atendeu aos requisitos ou \"0 – Não atendeu aos requisitos\"."
+},
+"EX074": {
+"t": "Peso Ideal pela Fórmula",
+"body": "Tendo como dados de entrada a altura (h) e o sexo de uma pessoa, calcule o seu peso ideal com duas casas decimais, usando as fórmulas: - Homens: (72.7 × h) − 58 - Mulheres: (62.1 × h) − 44.7"
+},
+"EX075": {
+"t": "Peso Ideal pela Tabela",
+"body": "Elabore um programa que receba o peso e a altura de uma pessoa adulta e exiba \"Parabéns, peso ideal!\", \"Engorde XX kg\" ou \"Emagreça XX kg\", conforme a tabela. ------------------------------------------------------------------- Altura Peso ideal --------------------------------- --------------------------------- Até 1.50 m 50 kg Acima de 1.50 m até 1.90 m 70 kg Acima de 1.90 m 100 kg -------------------------------------------------------------------"
+},
+"EX076": {
+"t": "Cálculo do IMC",
+"body": "O IMC (Índice de Massa Corporal) é a relação entre o peso e o quadrado da altura: IMC = peso / (altura × altura). Faça um programa que leia o peso e a altura e mostre o IMC (duas casas decimais) e a situação conforme a tabela. ------------------------------------------------------------------- IMC Situação --------------------------------- --------------------------------- abaixo de 20 Abaixo do peso de 20 até menos de 25 Peso normal de 25 até menos de 30 Sobrepeso de 30 até 40 Obeso acima de 40 Obeso mórbido -------------------------------------------------------------------"
+},
+"EX077": {
+"t": "Dosagem de Medicamento",
+"body": "Elabore um programa que, a partir da idade e do peso de um paciente, calcule quantas gotas de um medicamento ele deve tomar por dose. O medicamento possui 500 mg por ml, e cada ml corresponde a 20 gotas. - A partir de 12 anos: peso igual ou acima de 60 kg toma 1000 mg; abaixo de 60 kg toma 875 mg. - Abaixo de 12 anos: a dose depende do peso, conforme a tabela. ------------------------------------------------------------------- Peso Dosagem --------------------------------- --------------------------------- 5 a 9 kg 125 mg 9.1 a 16 kg 250 mg 16.1 a 24 kg 375 mg 24.1 a 30 kg 500 mg Acima de 30 kg 750 mg ------------------------------------------------------------------- Dica: Este é um exercício de programação com valores fictícios. Não use o resultado como orientação médica."
+},
+"EX078": {
+"t": "Vovó Rosa",
+"body": "Vovó Rosa ficou indignada com o aumento do preço do ingresso do cinema e quer fazer um cartaz: QUE ABSURDO! O PREÇO DO CINEMA SUBIU ... % !!! Faça um programa que leia o valor antigo e o valor novo do ingresso e mostre o percentual de aumento seguido do símbolo %. Se o valor antigo for maior que o novo, mostre \"Valores inválidos!\". Percentual = ((Valor_Novo / Valor_Antigo) − 1) × 100"
+},
+"EX079": {
+"t": "Tipo do Triângulo",
+"body": "Faça um programa que leia os 3 lados de um triângulo e informe se eles podem formar um triângulo. Se formarem, indique se ele é equilátero, isósceles ou escaleno. - Três lados formam um triângulo quando cada lado é menor que a soma dos outros dois; - Equilátero: três lados iguais; Isósceles: dois lados iguais; Escaleno: três lados diferentes."
+},
+"EX080": {
+"t": "Equação do 2º Grau",
+"body": "Faça um programa que calcule as raízes de uma equação do 2º grau na forma ax² + bx + c = 0. Peça os valores de a, b e c e trate as situações: a) se a for zero, a equação não é do 2º grau: informe e encerre sem pedir os demais valores; b) se o delta for negativo, a equação não possui raízes reais; c) se o delta for zero, há apenas uma raiz real; d) se o delta for positivo, há duas raízes reais. Δ = b² − 4ac e x = (−b ± √Δ) / 2a"
+},
+"EX081": {
+"t": "Ano Bissexto",
+"body": "Faça um programa que peça um ano e informe se ele é bissexto. Um ano é bissexto quando é divisível por 4 e não é divisível por 100, ou quando é divisível por 400."
+},
+"EX082": {
+"t": "Data Válida",
+"body": "Faça um programa que peça uma data, informando dia, mês e ano separadamente, e determine se ela é válida. Considere os meses com 30 e 31 dias e o mês de fevereiro com 28 ou 29 dias (ano bissexto)."
+},
+"EX083": {
+"t": "Centenas, Dezenas e Unidades por Extenso",
+"body": "Faça um programa que leia um número inteiro menor que 1000 e mostre a quantidade de centenas, dezenas e unidades, respeitando o singular e o plural e a colocação do \"e\" e das vírgulas. Teste com: 326, 300, 100, 320, 310, 305, 301, 101, 311, 111, 25, 20, 10, 21, 11, 1, 7 e 16."
+},
+"EX084": {
+"t": "Palíndromo de Cinco Algarismos",
+"body": "Um número é palíndromo quando pode ser lido de trás para frente e continua com o mesmo valor. Dado um número de 5 algarismos, mostre \"S\" se ele for palíndromo e \"N\" se não for. Resolva com / e %."
+},
+"EX085": {
+"t": "Calculadora com Análise do Resultado",
+"body": "Faça um programa que leia 2 números e pergunte qual operação o usuário deseja realizar (+, −, * ou /). Mostre o resultado e uma frase dizendo se ele é: a) par ou ímpar; b) positivo, negativo ou zero; c) inteiro ou decimal. Trate a divisão por zero."
+},
+"EX086": {
+"t": "Par ou Ímpar do Quico",
+"body": "Na vila, a vez de pular amarelinha é decidida no par ou ímpar. Leia o nome do jogador 1, a escolha dele (PAR ou ÍMPAR) e o número escolhido; depois, o nome do jogador 2, a escolha e o número (as escolhas são sempre diferentes). Mostre o nome do vencedor em letras maiúsculas: se a soma for par, vence quem escolheu PAR."
+},
+"EX087": {
+"t": "Detetive",
+"body": "Faça um programa que faça 5 perguntas (respostas S ou N) a uma pessoa sobre um crime: a) \"Telefonou para a vítima?\" b) \"Esteve no local do crime?\" c) \"Mora perto da vítima?\" d) \"Devia para a vítima?\" e) \"Já trabalhou com a vítima?\" Classifique a pessoa: 2 respostas positivas – \"Suspeita\"; 3 ou 4 – \"Cúmplice\"; 5 – \"Assassino\"; caso contrário – \"Inocente\"."
+},
+"EX088": {
+"t": "Desconto no Combustível",
+"body": "Um posto vende combustível com a tabela de descontos abaixo. Leia a quantidade de litros e o tipo de combustível (A – álcool; G – gasolina) e mostre o valor a pagar. O litro da gasolina custa R$ 2.50 e o do álcool R$ 1.90. - Álcool: até 20 litros, desconto de 3% por litro; acima de 20 litros, desconto de 5% por litro. - Gasolina: até 20 litros, desconto de 4% por litro; acima de 20 litros, desconto de 6% por litro."
+},
+"EX089": {
+"t": "Frutaria",
+"body": "Uma frutaria vende com a tabela de preços abaixo. Se o cliente comprar mais de 8 kg de frutas no total ou se o valor da compra ultrapassar R$ 25.00, recebe ainda 10% de desconto sobre o total. Leia a quantidade (kg) de morangos e de maçãs e mostre o valor a pagar. ------------------------------------------------------------------ Fruta Até 5 kg Acima de 5 kg --------------------- --------------------- ---------------------- Morango R$ 2.50 por kg R$ 2.20 por kg Maçã R$ 1.80 por kg R$ 1.50 por kg ------------------------------------------------------------------"
+},
+"EX090": {
+"t": "Cupom Fiscal do Açougue",
+"body": "O Hipermercado Tabajara está com uma promoção de carnes conforme a tabela. Cada cliente pode levar apenas um tipo de carne, sem limite de quantidade. Pagando com o cartão Tabajara, o cliente recebe 5% de desconto sobre o total. Peça o tipo de carne, a quantidade e a forma de pagamento e gere um cupom com: tipo e quantidade de carne, preço total, forma de pagamento, valor do desconto e valor a pagar. ------------------------------------------------------------------ Carne Até 5 kg Acima de 5 kg --------------------- --------------------- ---------------------- Filé Duplo R$ 4.90 por kg R$ 5.80 por kg Alcatra R$ 5.90 por kg R$ 6.80 por kg Picanha R$ 6.90 por kg R$ 7.80 por kg ------------------------------------------------------------------"
+},
+"EX091": {
+"t": "Latas e Galões de Tinta",
+"body": "Faça um programa para uma loja de tintas que peça a área a ser pintada (m²). Considere que 1 litro cobre 6 m², que a tinta é vendida em latas de 18 litros (R$ 80.00) ou galões de 3.6 litros (R$ 25.00) e acrescente 10% de folga à quantidade de tinta. Sempre arredonde para cima (embalagens cheias). Informe a quantidade e o preço em 3 situações: a) comprar apenas latas de 18 litros; b) comprar apenas galões de 3.6 litros; c) misturar latas e galões de forma que o desperdício de tinta seja o menor possível."
+},
+"EX092": {
+"t": "Sequência de 1 a 20",
+"body": "Faça um programa que mostre os números de 1 a 20, um abaixo do outro. Depois, modifique o programa para mostrar os números um ao lado do outro, separados por espaço."
+},
+"EX093": {
+"t": "Números Pares de 1 a 100",
+"body": "Faça um programa que mostre os números pares entre 1 e 100, inclusive, um por linha."
+},
+"EX094": {
+"t": "Números Ímpares e sua Soma",
+"body": "Faça um programa que mostre os números ímpares entre 1 e 50 e, ao final, a soma deles."
+},
+"EX095": {
+"t": "Números Consecutivos",
+"body": "Leia um valor inteiro e apresente o valor digitado e os 6 valores consecutivos a partir dele."
+},
+"EX096": {
+"t": "Intervalo entre Dois Números",
+"body": "Faça um programa que receba dois números inteiros e mostre os números do intervalo entre eles, do menor para o maior (incluindo os dois). Ao final, mostre a soma dos números do intervalo. O usuário pode digitar o maior número primeiro."
+},
+"EX097": {
+"t": "Somatório de 1 a N",
+"body": "Faça um programa que leia um número inteiro positivo N e mostre a soma de todos os números de 1 a N."
+},
+"EX098": {
+"t": "HO HO HO",
+"body": "Papai Noel sorteia um número N (1 < N ≤ 10) que indica quantos \"HO\" ele deve falar. Mostre todos os \"HO\" separados por espaço e, após o último, um \"!\"."
+},
+"EX099": {
+"t": "PUM",
+"body": "Leia um inteiro N, que é a quantidade de linhas de saída. Cada linha mostra três números consecutivos seguidos da palavra PUM, continuando a contagem de onde parou (o número que seria o quarto é substituído por PUM)."
+},
+"EX100": {
+"t": "Sequência I e J (I)",
+"body": "Faça um programa sem entrada que mostre a sequência abaixo: I começa em 1 e aumenta de 3 em 3; J começa em 60 e diminui de 5 em 5, até J chegar a 0."
+},
+"EX101": {
+"t": "Sequência I e J (II)",
+"body": "Faça um programa sem entrada que mostre a sequência abaixo: I varia de 1 a 9, de 2 em 2. Para cada valor de I, J assume os valores 7, 6 e 5. Use um laço dentro de outro (laços aninhados)."
+},
+"EX102": {
+"t": "Sequência em Linhas",
+"body": "Leia dois valores X e Y (1 < X < 20 e X < Y < 100000). Mostre a sequência de 1 até Y, passando para a próxima linha a cada X números. Separe os números por um espaço e não deixe espaço após o último número da linha."
+},
+"EX103": {
+"t": "Potências de 3",
+"body": "Mostre os 20 primeiros termos da série 1, 3, 9, 27, 81, ... Dica: O 20º termo vale 1162261467, que ainda cabe em um int. Para séries maiores, use long."
+},
+"EX104": {
+"t": "Tabuada",
+"body": "Desenvolva um gerador de tabuada para qualquer número inteiro de 1 a 10. O usuário informa o número e a operação desejada (+, −, * ou /), e o programa mostra as 10 linhas da tabuada."
+},
+"EX105": {
+"t": "Tabuada com Início e Fim",
+"body": "Desenvolva um programa que monte a tabuada de multiplicação de um número inteiro, começando e terminando em valores informados pelo usuário. Verifique se o valor final não é menor que o inicial."
+},
+"EX106": {
+"t": "Tabela de Preços",
+"body": "O Sr. Manoel Joaquim usa tabelas para agilizar o caixa. Faça um programa que leia o nome da loja e o preço unitário de um produto e monte a tabela com o preço de 1 até 50 unidades."
+},
+"EX107": {
+"t": "Validação de Nota",
+"body": "Faça um programa que peça uma nota entre 0 e 10. Mostre uma mensagem caso o valor seja inválido e continue pedindo até que o usuário informe um valor válido."
+},
+"EX108": {
+"t": "Login e Senha",
+"body": "Faça um programa que leia um nome de usuário e uma senha e não aceite a senha igual ao nome do usuário: mostre uma mensagem de erro e peça as informações novamente."
+},
+"EX109": {
+"t": "Validação de Cadastro",
+"body": "Faça um programa que leia e valide as informações abaixo, repetindo cada pergunta até receber um valor válido: a) Nome: mais de 3 caracteres; b) Idade: entre 0 e 150; c) Salário: maior que zero; d) Sexo: 'f' ou 'm'; e) Estado civil: 's', 'c', 'v' ou 'd'."
+},
+"EX110": {
+"t": "Média Semestral com Notas Válidas",
+"body": "Faça um programa que leia as notas das duas avaliações de um aluno e calcule a média semestral. Só aceite notas válidas (intervalo de 0 a 10); cada nota deve ser validada separadamente. Para cada nota inválida, mostre \"NOTA INVÁLIDA\". Quando duas notas válidas forem lidas, mostre \"MÉDIA = \" seguido do resultado."
+},
+"EX111": {
+"t": "Ticket Médio",
+"body": "A Treina Recife quer calcular o total de vendas e o ticket médio dos últimos 7 dias. Faça um programa que leia os 7 valores de venda e mostre o total e o ticket médio."
+},
+"EX112": {
+"t": "Média de N Notas",
+"body": "Faça um programa que pergunte quantas notas serão informadas, leia cada uma delas e mostre a média com duas casas decimais."
+},
+"EX113": {
+"t": "Maior e Menor Venda",
+"body": "Uma empresa deseja saber qual foi o maior e o menor valor entre as 10 vendas feitas em um dia. Leia os 10 valores e mostre o maior e o menor."
+},
+"EX114": {
+"t": "Maior, Menor e Soma",
+"body": "Faça um programa que pergunte quantos números serão digitados (N), leia os N números e mostre o menor, o maior e a soma. Aceite apenas números entre 0 e 1000: se o valor estiver fora da faixa, peça novamente."
+},
+"EX115": {
+"t": "Menor Peso",
+"body": "Elabore um programa que receba pesos de pessoas. Encerre a leitura quando for digitado um peso maior que 200 kg, que não deve entrar nos cálculos. Ao final, mostre o menor peso."
+},
+"EX116": {
+"t": "Miscelânea",
+"body": "Elabore um programa que receba números inteiros até que seja digitado 999 (que não entra nos cálculos). Ao final, mostre: a) a quantidade de números digitados; b) a soma dos números; c) a média dos números pares digitados (3 casas decimais)."
+},
+"EX117": {
+"t": "Pares e Ímpares",
+"body": "Faça um programa que leia 10 números inteiros e mostre a quantidade e o percentual de números pares e de números ímpares."
+},
+"EX118": {
+"t": "Contagem por Intervalos",
+"body": "Faça um programa que leia números positivos até que seja digitado um número negativo. Conte quantos estão em cada intervalo: [0-25], [26-50], [51-75] e [76-100]. Valores acima de 100 devem ser contados como \"fora dos intervalos\"."
+},
+"EX119": {
+"t": "Cálculo do Lucro",
+"body": "A Treina Recife deseja calcular o lucro das vendas de 5 produtos. Leia o valor de venda e o valor de custo de cada produto e mostre o lucro total."
+},
+"EX120": {
+"t": "Potência sem Math.pow",
+"body": "Faça um programa que peça a base e o expoente (inteiro e não negativo) e mostre a base elevada ao expoente. Não use Math.pow()."
+},
+"EX121": {
+"t": "Fatorial",
+"body": "Faça um programa que calcule o fatorial de um número inteiro N (N! = N × (N−1) × ... × 1, com 0! = 1). Mostre a conta no formato do exemplo. Permita que o usuário calcule várias vezes e aceite apenas números de 0 a 15. Dica: O fatorial cresce muito rápido. Use long, que comporta até 20!."
+},
+"EX122": {
+"t": "Soma de Fatoriais",
+"body": "Leia dois valores inteiros M e N (de 0 a 20) e mostre a soma dos fatoriais de M e de N. Use uma variável do tipo long."
+},
+"EX123": {
+"t": "Série de Fibonacci",
+"body": "A série de Fibonacci é 1, 1, 2, 3, 5, 8, 13, ..., em que cada termo, a partir do terceiro, é a soma dos dois anteriores. Faça um programa que: a) leia N e mostre os N primeiros termos; b) mostre todos os termos menores ou iguais a 500."
+},
+"EX124": {
+"t": "Número Primo",
+"body": "Um número primo é divisível somente por 1 e por ele mesmo. Faça um programa que leia um número inteiro maior que 1 e informe se ele é primo. Caso não seja, mostre por quais números (além de 1 e dele mesmo) ele é divisível."
+},
+"EX125": {
+"t": "Números Primos em um Intervalo",
+"body": "Faça um programa que leia dois números inteiros A e B e mostre todos os números primos entre eles (inclusive), a quantidade encontrada e quantas divisões foram feitas para encontrá-los. Tente reduzir o número de divisões (por exemplo, testando divisores apenas até a raiz quadrada do número)."
+},
+"EX126": {
+"t": "Números Perfeitos",
+"body": "Um número é perfeito quando a soma dos seus divisores, exceto ele próprio, é igual ao número. Exemplo: 6 = 1 + 2 + 3. Mostre todos os números perfeitos entre 1 e 1000."
+},
+"EX127": {
+"t": "Quantidade de Divisores",
+"body": "Faça um programa que mostre cada número entre 300 e 400 e a quantidade de divisores de cada um."
+},
+"EX128": {
+"t": "Número Triangular",
+"body": "Um número inteiro positivo é triangular quando é o produto de três números naturais consecutivos. Exemplo: 120 = 4 × 5 × 6. Leia um número e mostre \"Número Triangular\" ou \"Número não Triangular\"."
+},
+"EX129": {
+"t": "Multiplicação com Somas",
+"body": "Faça um programa que leia dois números inteiros positivos N1 e N2 e mostre o produto N1 × N2. A \"máquina\" só sabe somar e subtrair: não use o operador *."
+},
+"EX130": {
+"t": "Quociente e Resto com Subtrações",
+"body": "Leia dois inteiros positivos N1 e N2 e calcule o quociente e o resto da divisão de N1 por N2 usando apenas somas e subtrações (sem / e %). Exemplo: 14 − 4 = 10, 10 − 4 = 6, 6 − 4 = 2: foram 3 subtrações, então o quociente é 3 e o resto é 2."
+},
+"EX131": {
+"t": "MDC e MMC",
+"body": "Faça um programa que leia dois números inteiros positivos e mostre o máximo divisor comum (MDC), pelo método das divisões sucessivas, e o mínimo múltiplo comum (MMC). Depois, adapte o programa para calcular o MDC de três números. Dica: MMC(a, b) = a × b / MDC(a, b)."
+},
+"EX132": {
+"t": "Inversão de Número",
+"body": "Faça um programa que peça um número inteiro positivo com qualquer quantidade de algarismos e mostre o número invertido."
+},
+"EX133": {
+"t": "Conversão de Bases",
+"body": "Faça um programa que leia um número inteiro positivo e: a) converta da base 10 para a base 2; b) converta da base 10 para a base 16; c) leia um número na base 8 e converta para a base 10; d) leia números na base 3 até que seja digitado 0 e converta cada um para a base 10. Dica: Resolva com divisões sucessivas e com %, sem usar métodos prontos como Integer.toBinaryString(). Depois, use-os para conferir o resultado."
+},
+"EX134": {
+"t": "Crescimento Populacional",
+"body": "A população do país A cresce 3% ao ano e a do país B cresce 1.5% ao ano. Faça um programa que leia as duas populações iniciais (a de A deve ser menor que a de B) e as taxas de crescimento, e calcule quantos anos são necessários para que a população de A ultrapasse ou iguale a de B. Valide a entrada e permita repetir a operação."
+},
+"EX135": {
+"t": "Evolução do Salário",
+"body": "Um funcionário foi contratado em 1995 com salário de R$ 1000.00. Em 1996 recebeu aumento de 1.5% e, a partir de 1997 (inclusive), cada aumento corresponde ao dobro do percentual do ano anterior. Faça um programa que leia um ano (a partir de 1996) e mostre o salário do funcionário naquele ano. Depois, altere o programa para que o usuário também informe o salário inicial."
+},
+"EX136": {
+"t": "Informações de Carros",
+"body": "João e Maria querem informações sobre os carros da cidade. Eles vão digitar 4 grupos de informações; cada grupo tem 3 carros, e de cada carro são lidos o ano e a velocidade máxima. Para cada grupo, mostre o ano do carro mais novo, a velocidade do mais rápido e a velocidade média."
+},
+"EX137": {
+"t": "Medição da Glicose",
+"body": "O médico pediu que Genival medisse a glicose 4 vezes ao longo do dia. Leia as 4 medições e, para cada uma, mostre NORMAL (abaixo de 110), ALTERADA (de 110 a 125) ou MUITO ALTA (acima de 125). Ao final, mostre a média das leituras. Dica: Este é um exercício de programação com valores fictícios. Não use o resultado como orientação médica."
+},
+"EX138": {
+"t": "Posto de Combustíveis",
+"body": "Um posto deseja saber a preferência dos clientes. Leia o tipo de combustível (1 – Álcool, 2 – Gasolina, 3 – Diesel) e a quantidade de litros de 5 abastecimentos. Mostre, para cada tipo, a quantidade de clientes e o total de litros."
+},
+"EX139": {
+"t": "Estatísticas de Altura",
+"body": "Leia a altura e o sexo (\"M\" ou \"F\") de várias pessoas. A leitura termina quando o sexo informado for \"FIM\". Mostre: a) a maior altura do grupo; b) a média de altura das mulheres; c) a quantidade de homens."
+},
+"EX140": {
+"t": "Pessoa Mais Nova",
+"body": "Elabore um programa que leia o nome e a idade de 5 pessoas e mostre a maior idade, o nome da pessoa mais nova e a média das idades."
+},
+"EX141": {
+"t": "Classificação da Turma pela Idade",
+"body": "Faça um programa que peça a idade de N pessoas e, ao final, classifique a turma pela média das idades: até 25 anos – jovem; de 26 a 60 anos – adulta; acima de 60 anos – idosa."
+},
+"EX142": {
+"t": "Pesquisa de Satisfação",
+"body": "Uma empresa pesquisou se as pessoas gostaram de um novo produto. Para cada entrevistado são lidos o sexo (\"M\" ou \"F\") e a resposta (\"sim\" ou \"não\"). A leitura termina quando o sexo for \"FIM\". Calcule e mostre: a) a quantidade de pessoas que responderam sim; b) a quantidade de pessoas que responderam não; c) o percentual de mulheres que responderam sim em relação ao total de mulheres; d) o percentual de homens que responderam não em relação ao total de respostas."
+},
+"EX143": {
+"t": "Pesquisa de Características Físicas",
+"body": "Uma pesquisa coletou de cada habitante: sexo (\"M\" ou \"F\"), cor dos olhos (\"A\" – azuis, \"V\" – verdes, \"C\" – castanhos) e idade. A leitura termina quando a idade informada for −1. Mostre: a) a maior idade; b) o percentual de mulheres com idade entre 18 e 35 anos (inclusive) e olhos verdes, em relação ao total de habitantes."
+},
+"EX144": {
+"t": "Censo da Academia",
+"body": "Uma academia quer descobrir o cliente mais alto, o mais baixo, o mais pesado e o mais leve. Leia o código, a altura e o peso de cada cliente; a leitura termina quando o código for 0. Ao final, mostre o código e o valor de cada um desses clientes, além da média das alturas e dos pesos."
+},
+"EX145": {
+"t": "Análise de Desempenho Anual",
+"body": "Uma empresa deseja analisar as vendas dos 12 meses do ano. Leia as vendas de cada mês e mostre o mês com maior e o mês com menor venda."
+},
+"EX146": {
+"t": "Eleição Presidencial",
+"body": "Em uma eleição existem 4 candidatos (monte a tabela, ex.: 1 – José, 2 – João, ...). Os votos são informados pelos códigos: 1 a 4 para os candidatos, 5 para voto nulo e 6 para voto em branco. A votação termina quando for digitado 0. Mostre: o total de votos de cada candidato, o total de nulos, o total de brancos e os percentuais de nulos e de brancos sobre o total de votos."
+},
+"EX147": {
+"t": "Média de Alunos por Turma",
+"body": "Faça um programa que leia a quantidade de turmas e, para cada turma, a quantidade de alunos (no máximo 40 por turma: valide). Mostre a média de alunos por turma."
+},
+"EX148": {
+"t": "Caixa Registradora",
+"body": "O Sr. Manoel Joaquim agora tem uma loja de conveniência. Faça uma caixa registradora: o programa lê os preços dos produtos até que seja digitado 0, mostra o total, pergunta o valor pago e mostra o troco. Depois, volta ao início para registrar a próxima compra."
+},
+"EX149": {
+"t": "Cardápio da Lanchonete",
+"body": "Faça um programa que leia o código e a quantidade de cada item pedido. Mostre o valor de cada item (preço × quantidade) e o total do pedido. O cliente informa quando o pedido termina (código 0). ------------------------------------------------------------------ Especificação Código Preço --------------------- --------------------- ---------------------- Cachorro-quente 100 R$ 5.50 Bauru simples 101 R$ 8.80 Bauru com ovo 102 R$ 9.50 Hambúrguer 103 R$ 11.20 Cheeseburguer 104 R$ 13.00 Refrigerante 105 R$ 6.00 ------------------------------------------------------------------"
+},
+"EX150": {
+"t": "Parcelamento de Dívida",
+"body": "Faça um programa que receba o valor de uma dívida e mostre uma tabela com: valor da dívida (com juros), valor dos juros, quantidade de parcelas e valor de cada parcela, para as opções abaixo. ------------------------------------------------------------------- Parcelas Juros sobre o valor inicial --------------------------------- --------------------------------- 1 0% 3 10% 6 15% 9 20% 12 25% -------------------------------------------------------------------"
+},
+"EX151": {
+"t": "Competição de Ginástica",
+"body": "Cada atleta recebe notas de 7 jurados. A melhor e a pior nota são eliminadas e o resultado é a média das 5 restantes. Leia o nome do atleta e as 7 notas e mostre a melhor nota, a pior nota e a média. Resolva sem vetores: acumule a soma e guarde a maior e a menor nota."
+},
+"EX152": {
+"t": "Siglas das Cidades",
+"body": "Leia a sigla da cidade de origem de um grupo de pessoas (RJ, BH, SP ou outra) até que seja digitado \"fim\". Ao final, informe quantas pessoas são de cada cidade (Rio de Janeiro, Belo Horizonte e São Paulo) e quantas são de outras cidades."
+},
+"EX153": {
+"t": "Bônus de Clientes",
+"body": "Uma loja vai mandar uma correspondência aos clientes com um bônus especial: 10% do valor das compras se ele for menor que R$ 500.00 e 15% se for maior ou igual. Leia o nome, o endereço e o valor das compras de cada cliente até que o nome seja \"FIM\", e mostre o nome e o bônus de cada um."
+},
+"EX154": {
+"t": "Salário dos Vendedores de Carros",
+"body": "Uma revendedora paga aos vendedores: salário de R$ 1500.00; comissão de R$ 100.00 por carro vendido (até 10 carros no mês) ou de R$ 200.00 por carro (acima de 10 carros); e mais 1% do valor de cada carro vendido acima de R$ 50000.00. Para cada vendedor são lidos o nome, a quantidade de carros vendidos e o valor de cada carro. Repita até que o nome seja \"vazio\"."
+},
+"EX155": {
+"t": "Mortalidade Infantil",
+"body": "Para calcular o índice de mortalidade infantil, leia o número de crianças nascidas no período. Depois, leia o sexo (masculino/feminino) e os meses de vida de cada criança que faleceu, até que o sexo seja \"vazio\". Mostre: a) o percentual de crianças que faleceram no período; b) o percentual de crianças do sexo masculino que faleceram; c) o percentual de crianças que viveram 24 meses ou menos. Dica: Defina e escreva no programa em relação a qual total cada percentual é calculado (nascidos ou falecidos)."
+},
+"EX156": {
+"t": "Estatística de Acidentes de Trânsito",
+"body": "Para cada motorista envolvido em acidente são lidos: ano de nascimento, sexo ('M' ou 'F') e código de registro (1 – Pernambuco; 0 – outro estado). A leitura termina quando o ano de nascimento for 0. Mostre: a) o percentual de motoristas com menos de 25 anos; b) o percentual de mulheres; c) o percentual de motoristas com registro de fora de Pernambuco."
+},
+"EX157": {
+"t": "Índices de Trânsito por Cidade",
+"body": "Foram coletados, em cinco cidades, o código da cidade, o número de veículos de passeio e o número de acidentes com vítimas. Mostre: a) o maior e o menor índice de acidentes (acidentes por veículo) e a que cidade pertencem; b) a média de veículos das cinco cidades; c) a média de acidentes nas cidades com menos de 2000 veículos."
+},
+"EX158": {
+"t": "Pesquisa Eleitoral",
+"body": "Uma empresa de pesquisa registra, para um número indeterminado de eleitores, o candidato escolhido (A, B ou C), a idade e o sexo. A entrada termina com o candidato \"X\". Mostre: a) o candidato mais votado; b) a média de idade dos eleitores desse candidato; c) o candidato preferido dos homens."
+},
+"EX159": {
+"t": "Lucro do Teatro",
+"body": "Uma companhia de teatro calcula que, com o ingresso a R$ 6.00, venderá 130 ingressos, e que as despesas serão de R$ 300.00. A cada redução de R$ 0.60 no preço espera-se vender 30 ingressos a mais. Mostre uma tabela do lucro esperado, variando o preço de R$ 6.00 até R$ 1.00 de R$ 0.60 em R$ 0.60. Ao final, mostre o lucro máximo, o preço e a quantidade de ingressos correspondentes. Lucro = Preço × Ingressos − Despesas"
+},
+"EX160": {
+"t": "Séries Numéricas",
+"body": "Faça um programa para calcular e mostrar o valor de cada série abaixo: a) S = 1/1 + 3/2 + 5/3 + 7/4 + ... + 99/50 b) S = 37×38/1 + 36×37/2 + 35×36/3 + ... + 1×2/37 c) S = 1000/1 − 997/2 + 994/3 − 991/4 + ... (50 termos) d) S = 1/225 − 2/196 + 4/169 − 8/144 + ... + 16384/1 e) S = 100/0! + 99/1! + 98/2! + 97/3! + ... (20 termos) f) S = 1!/1 − 2!/3 + 3!/7 − 4!/15 + 5!/31 − ... (50 termos) g) H = 1 + 1/2 + 1/3 + ... + 1/N (N informado) h) S = 1/1 + 2/3 + 3/5 + 4/7 + ... (N termos informados) – mostre também cada termo i) S = 1 + 3/2 + 5/4 + 7/8 + ... + 39/? (o denominador dobra a cada termo) j) A = N + (N−1)/2 + (N−2)/3 + ... + 1/N (N informado)"
+},
+"EX161": {
+"t": "Aproximações por Séries",
+"body": "Faça um programa que: a) calcule π com 51 termos da série S = 1/1³ − 1/3³ + 1/5³ − 1/7³ + ..., sendo π = raiz cúbica de (S × 32); b) mostre uma tabela do seno dos ângulos de 0.0 a 6.3 radianos (de 0.1 em 0.1) usando a série sen A = A − A³/3! + A⁵/5! − A⁷/7!, comparando com Math.sin(); c) leia x e calcule cos(x) com 20 termos da série cos x = 1 − x²/2! + x⁴/4! − x⁶/6! + ...; mostre o valor calculado e a diferença em relação a Math.cos(x). Dica: A raiz cúbica pode ser calculada com Math.cbrt()."
+},
+"EX162": {
+"t": "Raiz Quadrada pelo Método de Newton",
+"body": "Calcule a raiz quadrada de um número positivo Y com 20 aproximações do método de Newton: a primeira aproximação é X1 = Y / 2 e as seguintes são X(n+1) = (Xn² + Y) / (2 × Xn). Compare com Math.sqrt()."
+},
+"EX163": {
+"t": "Raiz de Equação por Aproximações",
+"body": "Uma raiz real da equação x³ − 3x² + 1 = 0 pode ser encontrada pela fórmula X(n+1) = Xn − (Xn³ − 3Xn² + 1) / (3Xn² − 6Xn). Considere X1 = 1.5 e mostre a 30ª aproximação."
+},
+"EX164": {
+"t": "Volume da Esfera em Tabela",
+"body": "Mostre uma tabela com o volume de uma esfera para o raio variando de 0 a 20 cm, de 0.5 em 0.5 cm (V = 4/3 × π × R³)."
+},
+"EX165": {
+"t": "Grãos no Tabuleiro de Xadrez",
+"body": "Um monge pediu como pagamento grãos de trigo em um tabuleiro de xadrez (64 casas): 1 grão na primeira casa e, em cada casa seguinte, o dobro da anterior. Mostre, para cada casa, a quantidade de grãos e a soma acumulada. Dica: A soma final (2^64 − 1) não cabe em um long. Use double (o valor será aproximado) ou a classe java.math.BigInteger (valor exato)."
+},
+"EX166": {
+"t": "Série de Fetuccine",
+"body": "Na série de Fetuccine, os dois primeiros termos são informados pelo usuário. A partir do terceiro, o termo Ai é a soma dos dois anteriores quando i é ímpar e a diferença (A(i−1) − A(i−2)) quando i é par. Leia os dois primeiros termos e a quantidade de termos e mostre a série."
+},
+"EX167": {
+"t": "Tabulação de Funções",
+"body": "Faça um programa que tabule as funções abaixo, mostrando x, y (e z) e o resultado: a) f(x, y) = (x² + 3x + y²) / (xy − 5y − 3x + 15), para x = 1, 4, 9, 16, ..., 100 e, para cada x, y = 0, 1, 2, ..., 5. Quando o denominador for zero, mostre \"indefinido\"; b) f(x, y, z) = (x² + y² + z²) / (x⁴ × y⁴ × z⁴), para x = 1, 4, 9, ..., 100; para cada x, y = 6, 9, 12, ..., 30; e, para cada y, z = 3, 5, 7, ..., 15."
+},
+"EX168": {
+"t": "Geometria no Plano",
+"body": "Faça um programa com as três partes abaixo. Em cada uma, a leitura continua até que a linha de parada seja informada. a) Leia as coordenadas de dois pontos P(x1, y1) e Q(x2, y2) e mostre a distância entre eles: d = √((x2 − x1)² + (y2 − y1)²). Pare quando todas as coordenadas forem zero. b) Leia os parâmetros A e B de uma reta Y = AX + B e mostre a área do triângulo formado pela reta e os eixos. Se A ou B for zero, não há triângulo (área 0). Pare com A = 0 e B = 0. c) Leia as coordenadas de um ponto no primeiro quadrante e informe \"INTERIOR\" se ele estiver entre as retas y = x/3 e y = 3x, ou \"EXTERIOR\" caso contrário. Pare com o ponto (0, 0)."
+},
+"EX169": {
+"t": "Sistema de Equações Lineares",
+"body": "A solução do sistema ax + by = u e cx + dy = v é x = (d·u − b·v) / (ad − bc) e y = (−c·u + a·v) / (ad − bc). Leia várias linhas com a, b, c, d, u, v e mostre a solução de cada sistema. A leitura termina quando a, b, c e d forem zero. Se ad − bc for zero, informe que o sistema não tem solução única."
+},
+"EX170": {
+"t": "Soma dos Cubos dos Pares",
+"body": "Leia dois números inteiros A e B (B > A) e mostre a soma dos cubos dos números pares entre A e B, incluindo os extremos."
+},
+"EX171": {
+"t": "Polígonos Inscritos e o Valor de π",
+"body": "a) Leia a quantidade de polígonos e, para cada um, o número de lados N e o raio R da circunferência em que está inscrito. Mostre a área do polígono regular: Área = N × R² × sen(2π/N) / 2. b) Mostre uma tabela do semiperímetro de polígonos regulares inscritos em uma circunferência de raio 1, com N variando de 5 a 100, de 5 em 5. Semiperímetro = N × sen(π/N). Observe que o valor se aproxima de π."
+},
+"EX172": {
+"t": "Classificação do Aço",
+"body": "Um aço é classificado por três testes: Teste 1 – conteúdo de carbono abaixo de 7%; Teste 2 – dureza Rockwell maior que 50; Teste 3 – resistência à tração maior que 80000 psi. O aço recebe grau 10 se passar nos três testes; 9 se passar apenas nos testes 1 e 2; 8 se passar apenas no teste 1; e 7 nos demais casos. Leia a quantidade de amostras e, para cada uma, o número da amostra, o carbono, a dureza e a resistência. Mostre o número e o grau de cada amostra."
+},
+"EX173": {
+"t": "Rally Automobilístico",
+"body": "Uma comissão quer apurar os resultados de um rally com três etapas. Leia a primeira linha com o tempo-padrão (em minutos) de cada etapa. Depois, leia o número de inscrição de cada equipe e os seus tempos nas três etapas; a leitura termina com a inscrição 9999. Para cada etapa, seja Δ a diferença absoluta entre o tempo-padrão e o tempo da equipe: - Δ < 3 minutos: 100 pontos; - 3 ≤ Δ ≤ 5: 80 pontos; - Δ > 5: 80 − (Δ − 5) / 5 pontos. Mostre, para cada equipe, a inscrição, os pontos de cada etapa e o total. Ao final, mostre as equipes em 1º, 2º e 3º lugar."
+},
+"EX174": {
+"t": "Linhas de Montagem",
+"body": "Uma fábrica de rádios tem duas linhas: padrão (até 24 operários; cada rádio dá lucro de X reais e gasta 1 homem-dia) e luxo (até 32 operários; cada rádio dá lucro de Y reais e gasta 2 homens-dia). A fábrica tem 40 operários. Leia X e Y e, testando todas as divisões possíveis de operários entre as linhas, mostre o esquema de maior lucro diário: operários em cada linha, rádios produzidos de cada tipo e o lucro."
+},
+"EX175": {
+"t": "Troco do Gilberto",
+"body": "Gilberto vende esfirras, mas só sabe dar o troco usando exatamente duas cédulas. As cédulas disponíveis são de 2, 5, 10, 20, 50, 100 e 200 reais (as duas podem ser iguais). Leia o valor da compra e o valor pago (inteiros) e mostre \"Possível\" se o troco exato puder ser dado com duas cédulas ou \"Impossível\" caso contrário."
+},
+"EX176": {
+"t": "Elevador Chinês",
+"body": "Os chineses não usam números de andar que contenham o dígito 4 ou a sequência 13. Assim, os primeiros andares são numerados 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, ... Faça um programa que leia N (1 ≤ N ≤ 100000) e mostre o número atribuído ao N-ésimo andar. Dica: Converta o número para texto com String.valueOf(n) e use contains(\"4\") e contains(\"13\")."
+},
+"EX177": {
+"t": "Quadrados Perfeitos Capicuas",
+"body": "Capicuas são números que têm o mesmo valor lidos da esquerda para a direita ou da direita para a esquerda (ex.: 44, 232). Mostre todos os números inteiros positivos menores que 10000 que são, ao mesmo tempo, quadrados perfeitos e capicuas."
+},
+"EX178": {
+"t": "Fatorial de um Número Grande",
+"body": "Calcule a diferença entre a soma dos números pares e a soma dos números ímpares do intervalo [1; 50] e mostre o fatorial desse resultado. Use a classe java.math.BigInteger, pois o valor não cabe em um long."
+},
+"EX179": {
+"t": "Comparação de Strings",
+"body": "Faça um programa que leia duas strings e mostre o conteúdo e o tamanho de cada uma. Informe também se elas têm o mesmo tamanho e se o conteúdo é igual ou diferente."
+},
+"EX180": {
+"t": "Nome ao Contrário em Maiúsculas",
+"body": "Faça um programa que leia o nome do usuário e mostre-o de trás para frente, usando somente letras maiúsculas (o usuário pode digitar maiúsculas ou minúsculas)."
+},
+"EX181": {
+"t": "Nome na Vertical e em Escada",
+"body": "Faça um programa que leia o nome do usuário e mostre: a) o nome na vertical, uma letra por linha; b) o nome em formato de escada (F, FU, FUL, ...); c) o nome em escada invertida (FULANO, FULAN, FULA, ...)."
+},
+"EX182": {
+"t": "Quantidade de Letras \"A\"",
+"body": "Elabore um programa que receba 5 frases e, ao final, mostre o total de letras \"a\" existentes em todas elas, considerando maiúsculas e minúsculas (letras acentuadas, como \"á\" e \"ã\", não entram na contagem)."
+},
+"EX183": {
+"t": "Espaços e Vogais",
+"body": "Faça um programa que leia uma frase e conte: a) quantos espaços em branco ela tem; b) quantas vezes aparece cada vogal (a, e, i, o, u)."
+},
+"EX184": {
+"t": "Operações com Frase",
+"body": "Faça um programa que receba uma frase e mostre: a) os primeiros 5 caracteres; b) os últimos 5 caracteres; c) os primeiros 5 caracteres invertidos; d) a quantidade de caracteres da frase."
+},
+"EX185": {
+"t": "Busca de Sobrenome",
+"body": "Elabore um programa que receba o nome completo de um aluno e verifique se ele possui o sobrenome \"Silva\" (como palavra completa e sem diferenciar maiúsculas de minúsculas). Dica: \"Silvana\" contém as letras \"Silva\", mas não é o sobrenome Silva. Use split() para separar as palavras."
+},
+"EX186": {
+"t": "Contagem de Palavras",
+"body": "Faça um programa que receba uma frase e mostre a quantidade de palavras. Pode haver mais de um espaço entre as palavras."
+},
+"EX187": {
+"t": "Maior Palavra",
+"body": "Faça um programa que receba uma frase e mostre a maior palavra. Se houver mais de uma com o mesmo tamanho, mostre a primeira encontrada."
+},
+"EX188": {
+"t": "Placas de Automóvel",
+"body": "Elabore um programa que receba 5 placas no formato \"LLLNLNN\" (L = letra, N = número) e mostre, para cada placa, a soma dos algarismos que estão nas posições \"N\"."
+},
+"EX189": {
+"t": "Palíndromo",
+"body": "Um palíndromo é um texto que tem a mesma leitura da esquerda para a direita e da direita para a esquerda, ignorando os espaços. Faça um programa que leia um texto (sem acentos) e mostre \"É um palíndromo\" ou \"Não é um palíndromo\". Resolva de duas formas: comparando os caracteres com charAt() e usando um vetor de caracteres obtido com toCharArray()."
+},
+"EX190": {
+"t": "Telefone com Nono Dígito",
+"body": "Os celulares de Recife precisam receber o dígito 9 na frente do número. Leia 3 números no formato 081NNNNNNNN e mostre cada um no formato (081)9.NNNN-NNNN."
+},
+"EX191": {
+"t": "Gerador de Senhas",
+"body": "Receba um nome com no mínimo 10 caracteres (valide). Divida-o em duas partes (se o tamanho for ímpar, a segunda parte fica com o caractere a mais) e gere a senha concatenando: os dois primeiros caracteres da segunda parte + \"%%\" + os três últimos caracteres da primeira parte. Mostre a parte 1, a parte 2 e a senha."
+},
+"EX192": {
+"t": "Abreviação de Nome",
+"body": "Faça um programa que leia um nome completo e mostre-o abreviado: o primeiro nome por extenso, as iniciais dos nomes do meio seguidas de ponto e o último sobrenome por extenso. Ignore as partículas \"de\", \"da\", \"do\", \"dos\" e \"das\"."
+},
+"EX193": {
+"t": "Nome Próprio Formatado",
+"body": "Faça um programa que leia um nome digitado de qualquer forma (ex.: \"mARIA dA sILVA\") e mostre-o com a primeira letra de cada palavra maiúscula e as demais minúsculas. As partículas \"da\", \"de\", \"do\", \"das\" e \"dos\" devem ficar todas em minúsculas."
+},
+"EX194": {
+"t": "Data por Extenso",
+"body": "Faça um programa que leia uma data de nascimento no formato dd/mm/aaaa e mostre-a com o nome do mês por extenso. Dica: Use split(\"/\") e Integer.parseInt()."
+},
+"EX195": {
+"t": "Número por Extenso até 99",
+"body": "Faça um programa que leia um número inteiro de 0 a 99 e mostre-o por extenso."
+},
+"EX196": {
+"t": "Validação de E-mail",
+"body": "Faça um programa que leia um e-mail e informe se ele é válido segundo as regras simplificadas: possui exatamente um \"@\"; há pelo menos um caractere antes do \"@\"; depois do \"@\" existe um \".\" que não é o último caractere; não há espaços."
+},
+"EX197": {
+"t": "Validação de CPF",
+"body": "O CPF tem 11 dígitos: os 9 primeiros identificam a pessoa e os 2 últimos são dígitos verificadores. Leia um CPF no formato xxx.xxx.xxx-xx, verifique se a formatação está correta e calcule os dígitos verificadores: a) 1º dígito: multiplique os 9 primeiros dígitos pelos pesos 10, 9, 8, ..., 2 e some os resultados. Calcule o resto da divisão da soma por 11. Se o resto for menor que 2, o dígito é 0; senão, é 11 − resto. b) 2º dígito: multiplique os 10 primeiros dígitos (incluindo o 1º verificador) pelos pesos 11, 10, ..., 2 e repita a regra. c) CPFs com todos os dígitos iguais (ex.: 111.111.111-11) são inválidos. Dica: Para testar, gere CPFs válidos em um site gerador de CPF para testes. Não use CPFs de pessoas reais."
+},
+"EX198": {
+"t": "Manipulando Texto",
+"body": "Considere o texto: \"Aprender Java é abrir portas para o futuro. Cada linha de código é um passo rumo ao domínio da tecnologia. Acredite no seu potencial, insista nos desafios e celebre cada conquista. Com dedicação e prática, você vai transformar ideias em soluções reais. A TREINA RECIFE está aqui para te direcionar e te manter no caminho certo.\" Elabore um programa que: 1) mostre o texto invertido; 2) mostre o texto em minúsculas; 3) mostre a segunda frase com a primeira letra de cada palavra em maiúscula; 4) mostre a última frase sem espaços; 5) mostre as palavras distintas do texto em ordem alfabética (desconsidere a pontuação); 6) informe quantas frases existem no texto; 7) informe quantas palavras o texto tem no total (contando as repetidas); 8) informe quantos caracteres o texto tem; 9) informe a posição da palavra \"Java\" no texto; 10) junte a primeira frase com a última."
+},
+"EX199": {
+"t": "Leet Speak",
+"body": "Leet é uma forma de escrever trocando letras por números ou símbolos parecidos. Faça um programa que leia um texto e transforme-o para leet usando a tabela: A → 4, E → 3, I → 1, O → 0, S → 5, T → 7 (maiúsculas ou minúsculas)."
+},
+"EX200": {
+"t": "Jogo da Forca",
+"body": "Desenvolva um jogo da forca. Guarde uma lista de palavras em um vetor de Strings e sorteie uma delas com a classe java.util.Random. A cada letra digitada, mostre a palavra com as letras já descobertas (as demais como \"_\"). O jogador pode errar 6 vezes antes de ser enforcado."
+},
+"EX201": {
+"t": "Palavra Embaralhada",
+"body": "Desenvolva um jogo em que o usuário tenta adivinhar uma palavra mostrada com as letras embaralhadas. Sorteie a palavra de um vetor de Strings e embaralhe as letras. O jogador tem 6 tentativas. Ao final, mostre a palavra e informe se ele ganhou ou perdeu."
+},
+"EX202": {
+"t": "Vetor de Notas",
+"body": "Faça um programa que leia 5 notas de um aluno e guarde-as em um array de 5 posições. Ao final, mostre a média e as notas que ficaram acima da média."
+},
+"EX203": {
+"t": "Soma e Média do Vetor",
+"body": "Faça um programa que leia 5 números inteiros, guarde-os em um array e mostre a soma e a média dos valores."
+},
+"EX204": {
+"t": "Inversão do Vetor",
+"body": "Faça um programa que leia 10 números inteiros, guarde-os em um array e mostre-os na ordem inversa à que foram digitados. Não use funções prontas de inversão."
+},
+"EX205": {
+"t": "Maior, Menor e Posição",
+"body": "Elabore um programa que leia 8 valores inteiros e guarde-os em um array. Mostre o maior e o menor valor e as respectivas posições (a primeira posição é 0). Considere que não há valores iguais."
+},
+"EX206": {
+"t": "Temperaturas da Semana",
+"body": "Faça um programa que leia as temperaturas dos 7 dias da semana e guarde-as em um array. Mostre a temperatura média e a quantidade de dias em que a temperatura ficou acima da média."
+},
+"EX207": {
+"t": "Busca em Vetor",
+"body": "Elabore um programa que leia 10 números inteiros e guarde-os em um array. Em seguida, leia um valor a ser pesquisado e informe a posição da primeira ocorrência (a primeira posição é 0). Se o valor não existir, mostre \"Valor não encontrado\"."
+},
+"EX208": {
+"t": "Soma de Vetores",
+"body": "Faça um programa que leia dois arrays A e B, cada um com 5 números inteiros, e gere um terceiro array C em que cada elemento é a soma dos elementos de mesma posição: C[i] = A[i] + B[i]. Mostre o vetor C."
+},
+"EX209": {
+"t": "Multiplicação por um Número",
+"body": "Faça um programa que leia um array de 6 números inteiros e um número multiplicador. Guarde em um novo array o resultado da multiplicação de cada elemento pelo multiplicador e mostre-o."
+},
+"EX210": {
+"t": "Pares e Ímpares",
+"body": "Elabore um programa que leia 10 números inteiros e guarde-os em um array. Copie os pares para um array PARES e os ímpares para um array IMPARES. Mostre os dois vetores e a quantidade de elementos de cada um. Dica: Como não sabemos de antemão quantos números serão pares, crie os dois vetores com 10 posições e use contadores para saber até onde cada um foi preenchido."
+},
+"EX211": {
+"t": "Concatenação de Vetores",
+"body": "Faça um programa que leia dois arrays de 5 inteiros e crie um terceiro array de 10 posições com os elementos do primeiro seguidos dos elementos do segundo. Mostre o novo array."
+},
+"EX212": {
+"t": "Interseção de Vetores",
+"body": "Faça um programa que leia dois arrays de 5 inteiros e crie um terceiro array com os elementos que aparecem nos dois (sem repetir). Mostre o resultado."
+},
+"EX213": {
+"t": "Remoção de Duplicados",
+"body": "Faça um programa que leia 10 números inteiros em um array e gere um novo array sem os elementos repetidos, mantendo a ordem da primeira ocorrência."
+},
+"EX214": {
+"t": "Frequência dos Valores",
+"body": "Faça um programa que leia 20 números inteiros em um array e mostre quantas vezes cada número aparece (cada número deve ser mostrado uma única vez)."
+},
+"EX215": {
+"t": "Ordenação do Vetor",
+"body": "Faça um programa que leia 10 números inteiros em um array e ordene-os em ordem crescente sem usar Arrays.sort(). Mostre o vetor ordenado. Dica: No método da bolha (Bubble Sort), percorra o vetor várias vezes comparando cada elemento com o seguinte e trocando-os de lugar quando estiverem fora de ordem."
+},
+"EX216": {
+"t": "Vetor Está Ordenado?",
+"body": "Faça um programa que leia 8 números inteiros em um array e informe se ele está em ordem crescente. Caso não esteja, mostre a primeira posição em que a ordem é quebrada."
+},
+"EX217": {
+"t": "Rotação do Vetor",
+"body": "Faça um programa que leia 6 números inteiros em um array e desloque todos os elementos uma posição para a direita; o último elemento passa a ser o primeiro. Mostre o vetor antes e depois da rotação."
+},
+"EX218": {
+"t": "Segunda Maior Nota",
+"body": "Faça um programa que leia 10 notas de alunos (de 0 a 10) em um array e mostre a segunda maior nota diferente da maior."
+},
+"EX219": {
+"t": "Média Móvel",
+"body": "Faça um programa que leia 10 números inteiros em um array e calcule a média móvel de 3 elementos consecutivos, mostrando a média de cada grupo. Exemplo com a série 10, 20, 30, 40, 50, 60: (10+20+30)/3 = 20; (20+30+40)/3 = 30; (30+40+50)/3 = 40; (40+50+60)/3 = 50."
+},
+"EX220": {
+"t": "Contagem de Vogais com Vetor de Caracteres",
+"body": "Faça um programa que leia uma frase, converta-a em um array de caracteres com toCharArray() e conte quantas vogais (a, e, i, o, u, maiúsculas ou minúsculas) existem nela."
+},
+"EX221": {
+"t": "Competição de Salto em Distância",
+"body": "Cada atleta tem direito a 5 saltos. O melhor e o pior são eliminados e o resultado é a média dos 3 restantes. Leia o nome do atleta e as 5 distâncias, guardando-as em um array. Mostre os saltos, o melhor, o pior e a média. Repita para vários atletas até que seja informado um nome vazio."
+},
+"EX222": {
+"t": "Gabarito da Prova",
+"body": "Uma prova tem 10 questões. Guarde o gabarito em um array de char (A, B, C, D, E, E, D, C, B, A). Para cada aluno, leia as 10 respostas, calcule os acertos e a nota (1 ponto por acerto). Após cada aluno, pergunte se outro aluno vai usar o sistema. Ao final, mostre o maior e o menor número de acertos, o total de alunos e a média da turma. Como melhoria, permita que o professor digite o gabarito antes dos alunos."
+},
+"EX223": {
+"t": "Lista de Compras",
+"body": "Faça um programa que receba nomes de produtos e adicione-os a um ArrayList até que seja digitada a palavra \"FIM\" (que não entra na lista). Ao final, mostre a quantidade de produtos e a lista em ordem alfabética."
+},
+"EX224": {
+"t": "Conversão de Array para ArrayList",
+"body": "Faça um programa que leia 5 números inteiros, guarde-os em um array e depois copie-os para um ArrayList. Mostre o ArrayList e adicione mais um número digitado pelo usuário, mostrando a lista novamente (isso não seria possível com o array de tamanho fixo)."
+},
+"EX225": {
+"t": "Remoção de Negativos",
+"body": "Elabore um programa que receba números inteiros e adicione-os a um ArrayList até que seja digitado 0 (que não entra na lista). Remova da lista todos os valores negativos e mostre a lista final e a quantidade de valores removidos."
+},
+"EX226": {
+"t": "Aprovados da Turma",
+"body": "Faça um programa que receba o nome e a nota de alunos, guardando os nomes em um ArrayList e as notas em outro. A leitura termina quando o nome for \"FIM\". Mostre a média da turma e o nome dos alunos aprovados (nota maior ou igual a 7.0)."
+},
+"EX227": {
+"t": "Valores sem Repetição",
+"body": "Elabore um programa que receba 10 números inteiros e adicione cada um a um ArrayList somente se ele ainda não existir na lista. Mostre a lista e a quantidade de valores distintos."
+},
+"EX228": {
+"t": "Lista Sempre Ordenada",
+"body": "Faça um programa que leia números inteiros até que seja digitado 0 e insira cada um na posição correta de um ArrayList, de modo que a lista fique sempre em ordem crescente. Não use Collections.sort(): encontre a posição e use add(indice, valor). Mostre a lista após cada inserção."
+},
+"EX229": {
+"t": "Cidades de Pernambuco",
+"body": "Faça um programa que receba o nome de 5 cidades e adicione-as a um ArrayList. Em seguida, receba o nome de uma nova cidade e a posição em que ela deve ser inserida (a primeira posição é 0) e, depois, o nome de uma cidade a ser removida. Mostre a lista após a inserção e após a remoção."
+},
+"EX230": {
+"t": "Gerenciador de Nomes",
+"body": "Crie um programa com um menu que permita: 1 – adicionar um nome; 2 – remover um nome; 3 – pesquisar um nome (informar se está ou não na lista); 4 – exibir todos os nomes; 0 – sair. Use um ArrayList de Strings e mostre mensagens adequadas, por exemplo, ao tentar remover um nome que não existe."
+},
+"EX231": {
+"t": "Fila de Atendimento",
+"body": "Uma clínica controla a fila de atendimento com um ArrayList. O programa recebe comandos: \"C nome\" indica a chegada de um paciente (entra no final da fila); \"A\" indica um atendimento (o primeiro da fila sai); \"FIM\" encerra. Trate o caso de atendimento com a fila vazia. Ao final, mostre os pacientes atendidos e os que continuam na fila."
+},
+"EX232": {
+"t": "Histórico com Desfazer",
+"body": "Faça um editor de lista de tarefas que receba comandos: \"+ texto\" adiciona uma tarefa; \"D\" desfaz a última tarefa adicionada (remove a última posição da lista); \"L\" lista as tarefas; \"FIM\" encerra. Se não houver o que desfazer, mostre \"Nada para desfazer\"."
+},
+"EX233": {
+"t": "Agenda de Contatos",
+"body": "Faça uma agenda com dois ArrayLists paralelos: um para nomes e outro para telefones (a posição i de um corresponde à posição i do outro). Ofereça um menu para: cadastrar contato, buscar o telefone pelo nome, excluir um contato (removendo das duas listas) e listar todos."
+},
+"EX234": {
+"t": "Controle de Estoque",
+"body": "Uma loja guarda o nome dos produtos em um ArrayList de Strings e as quantidades em um ArrayList de Integer. Faça um programa com as opções: E – entrada (se o produto já existir, soma a quantidade; senão, cadastra); S – saída (subtrai, sem deixar ficar negativo); R – relatório (mostra todos os produtos e destaca os que têm menos de 5 unidades); F – fim."
+},
+"EX235": {
+"t": "Estatística de Vendas",
+"body": "A Treina Recife deseja analisar as vendas de um dia. Receba os valores das vendas e adicione-os a um ArrayList até que seja digitado 0 (que não entra nos cálculos). Mostre a quantidade de vendas, o total vendido, a maior e a menor venda e as vendas acima da média."
+},
+"EX236": {
+"t": "Ranking de Pontuação",
+"body": "Leia o nome e a pontuação de jogadores até que o nome seja \"FIM\", guardando-os em dois ArrayLists paralelos. Ao final, mostre o ranking completo em ordem decrescente de pontuação (ao trocar duas pontuações de lugar, troque também os nomes) e destaque os 3 primeiros colocados."
+}
+}
