@@ -142,7 +142,7 @@ def substituir(texto, raiz):
 # ---------- páginas simples ----------
 PAGINAS = [
     ("index.html", "inicio.html", CURSO["titulo"] + " · " + CURSO["professor"], CURSO["descricao"]),
-    ("instalacao.html", "instalacao.html", "Instalação: prepare seu computador · Lógica com Java", "Passo a passo para instalar o JDK 21 e o VS Code e rodar seu primeiro programa Java."),
+    ("instalacao.html", "instalacao.html", "Instalação: prepare seu computador · Lógica com Java", "Passo a passo para instalar o JDK 25 e o VS Code e rodar seu primeiro programa Java."),
     ("recursos.html", "recursos.html", "Recursos e glossário · Lógica com Java", "Listas de exercícios em PDF, sites recomendados, glossário e material de apoio do curso."),
     ("logica-java/index.html", "modulo.html", "Aulas do módulo · Lógica com Java", "As seis aulas do módulo de Lógica de Programação com Java, com slides, código e exercícios."),
 ]

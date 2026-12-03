@@ -1,7 +1,7 @@
 <section class="cab-aula"><div class="container">
   <div class="migalhas"><a href="{{RAIZ}}index.html">Início</a> · instalação</div>
   <h1>Prepare seu computador</h1>
-  <p>Você vai instalar duas ferramentas: o <strong>JDK 21</strong>, que compila e executa programas Java, e o <strong>VS Code</strong>, o editor onde escrevemos o código. Leva uns 20 minutos.</p>
+  <p>Você vai instalar duas ferramentas: o <strong>JDK 25</strong>, que compila e executa programas Java, e o <strong>VS Code</strong>, o editor onde escrevemos o código. Leva uns 20 minutos.</p>
   <div class="acoes"><a class="botao secundario" href="{{RAIZ}}downloads/tutorial-ambiente.pdf" download>Tutorial completo com prints (PDF)</a></div>
 </div></section>
 
@@ -14,7 +14,7 @@
       <li>Internet para baixar os instaladores</li></ul>
       <p style="color:var(--suave);font-size:15px">Celular, tablet e Chromebook não servem para as atividades.</p></div>
     <div class="cartao"><h3>✅ Checklist do dia 1</h3><ul class="checklist">
-      <li><code>java -version</code> mostra 21</li>
+      <li><code>java -version</code> mostra 25</li>
       <li>VS Code com Extension Pack for Java</li>
       <li>“Olá, Mundo!” rodando</li></ul>
       <p style="color:var(--suave);font-size:15px">Conseguiu os três? Você está pronto para a aula 01.</p></div>
@@ -23,15 +23,15 @@
 
   <ol class="passos" style="margin-top:28px">
     <li>
-      <h3>Baixe e instale o JDK 21</h3>
+      <h3>Baixe e instale o JDK 25</h3>
       <p>Qualquer uma das duas opções funciona. Escolha uma:</p>
       <div class="grade g2">
         <div class="cartao"><h3>Opção A · Eclipse Temurin <span class="etiqueta">mais simples</span></h3>
           <p>Gratuito, sem cadastro. No instalador do Windows, ative <strong>“Set JAVA_HOME variable”</strong>: assim você pula o passo 3.</p>
-          <p><a class="botao secundario pequeno" href="https://adoptium.net/temurin/releases/?version=21" rel="noopener">adoptium.net</a></p></div>
+          <p><a class="botao secundario pequeno" href="https://adoptium.net/temurin/releases/?version=25" rel="noopener">adoptium.net</a></p></div>
         <div class="cartao"><h3>Opção B · Oracle JDK</h3>
           <p>A opção do tutorial em PDF. No Windows, baixe o <em>x64 Installer</em> (<code>.exe</code>).</p>
-          <p><a class="botao secundario pequeno" href="https://www.oracle.com/br/java/technologies/downloads/#java21" rel="noopener">oracle.com</a></p></div>
+          <p><a class="botao secundario pequeno" href="https://www.oracle.com/br/java/technologies/downloads/#java25" rel="noopener">oracle.com</a></p></div>
       </div>
       <p>Abra o instalador e avance até concluir. Pode manter a pasta sugerida.</p>
     </li>
@@ -49,13 +49,13 @@
       <p>Depois rode:</p>
 <pre><code>java -version
 javac -version</code></pre>
-      <p>Os dois devem mostrar a versão <strong>21</strong>. Deu certo? Pule para o passo 4. Apareceu <em>“não é reconhecido como um comando”</em>? Siga o passo 3.</p>
+      <p>Os dois devem mostrar a versão <strong>25</strong>. Deu certo? Pule para o passo 4. Apareceu <em>“não é reconhecido como um comando”</em>? Siga o passo 3.</p>
     </li>
     <li>
       <h3>Só se o passo 2 falhou: variáveis de ambiente (Windows)</h3>
       <p>Na busca do Windows digite <strong>variáveis</strong> e abra <em>Editar as variáveis de ambiente do sistema</em> → <em>Variáveis de Ambiente</em>.</p>
       <ul>
-        <li>Em <em>Variáveis do sistema</em>, clique em <em>Novo</em>: nome <code>JAVA_HOME</code>, valor a pasta do JDK (ex.: <code>C:\Program Files\Java\jdk-21</code>).</li>
+        <li>Em <em>Variáveis do sistema</em>, clique em <em>Novo</em>: nome <code>JAVA_HOME</code>, valor a pasta do JDK (ex.: <code>C:\Program Files\Java\jdk-25</code>).</li>
         <li>Edite a variável <code>Path</code>, clique em <em>Novo</em> e adicione <code>%JAVA_HOME%\bin</code>. Mova essa linha para o topo.</li>
         <li>Feche o terminal, abra outro e repita o passo 2.</li>
       </ul>
@@ -96,7 +96,7 @@ javac -version</code></pre>
     <tr><td><code>'java' não é reconhecido como um comando</code></td><td>O Java não está no Path. Faça o passo 3 e abra um terminal novo.</td></tr>
     <tr><td><code>class Main is public, should be declared in a file named Main.java</code></td><td>O nome do arquivo precisa ser igual ao nome da classe, com a mesma letra maiúscula.</td></tr>
     <tr><td>O botão Run não aparece</td><td>Confira se a extensão <em>Extension Pack for Java</em> está instalada e se você abriu uma <strong>pasta</strong> (não só o arquivo).</td></tr>
-    <tr><td><code>java -version</code> mostra 8, 11 ou 17</td><td>Há um Java antigo no Path. Ajuste o <code>JAVA_HOME</code> e o <code>Path</code> para a pasta do JDK 21 (passo 3).</td></tr>
+    <tr><td><code>java -version</code> mostra 8, 11, 17 ou 21</td><td>Há um Java antigo no Path. Ajuste o <code>JAVA_HOME</code> e o <code>Path</code> para a pasta do JDK 25 (passo 3).</td></tr>
     <tr><td><code>'javac' não é reconhecido</code>, mas o <code>java</code> funciona</td><td>Foi instalado só o ambiente de execução (JRE). Instale o <strong>JDK</strong>.</td></tr>
     <tr><td><code>InputMismatchException</code> ao digitar 7.5</td><td>O Scanner espera vírgula (7,5) no Windows em português. Veja a dica na aula 01.</td></tr>
   </table>

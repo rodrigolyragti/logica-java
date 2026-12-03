@@ -265,3 +265,11 @@ body.com-notas .notas { display: block; }
 .passo > .num:last-child { margin-left: auto; padding-left: 12px; }
 .card.navy b { color: var(--amarelo); }
 .capa-esq .marca { display: block; }
+
+/* contatos clicáveis */
+.contatos { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 4px; }
+.contatos a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: var(--fundo-2); border: 1px solid var(--linha); color: var(--texto); font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .15s, border-color .15s; }
+.contatos a:hover, .contatos a:focus-visible { transform: translateY(-2px); border-color: currentColor; }
+.contatos .ic { width: 26px; height: 26px; padding: 4px; border-radius: 50%; color: #fff; }
+.ct-wa .ic { background: #25d366; } .ct-li .ic { background: #0a66c2; } .ct-gh .ic { background: #24292f; }
+.ct-ig .ic { background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); } .ct-em .ic { background: var(--laranja); }
