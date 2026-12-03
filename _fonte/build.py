@@ -34,6 +34,7 @@ def gravar(rel, texto):
 
 CURSO = json.loads(ler("curso.json"))
 EXS = json.loads(ler("exercicios.json"))
+QUIZ = json.loads(ler("quiz.json"))
 AULAS = CURSO["aulas"]
 URL = CURSO["url"].rstrip("/")
 
@@ -42,6 +43,7 @@ MENU = [
     ("Instalação", "instalacao.html"),
     ("Aulas", "logica-java/index.html"),
     ("Exercícios", "exercicios.html"),
+    ("Quiz", "quiz.html"),
     ("Recursos", "recursos.html"),
 ]
 
@@ -148,16 +150,19 @@ PAGINAS = [
 ]
 for destino, fonte, titulo, desc in PAGINAS:
     raiz = "../" * destino.count("/")
-    gravar(destino, cabecalho(raiz, titulo, desc, destino, destino) + substituir(ler("paginas/" + fonte), raiz) + rodape(raiz))
+    conteudo = substituir(ler("paginas/" + fonte), raiz)
+    if "{i:" in conteudo:
+        conteudo = ler("icones.svg") + re.sub(r"\{i:([a-z]+)\}", lambda m: '<svg class="ic"><use href="#i-%s"/></svg>' % m.group(1), conteudo)
+    gravar(destino, cabecalho(raiz, titulo, desc, destino, destino) + conteudo + rodape(raiz))
 
 # ---------- página com todos os exercícios ----------
 def pagina_exercicios():
     raiz = ""
-    partes = ["""<section class="cab-aula"><div class="container">
+    partes = ["""<section class="cab-aula"><div class="container"><div>
 <span class="etiqueta" style="background:rgba(255,255,255,.12);color:#ffd2b5">cadernos de exercícios</span>
 <h1>Exercícios do curso</h1>
 <p>São 236 exercícios em seis cadernos, um por tema. Em cada aula há uma seleção mínima para marcar como resolvida; aqui estão os cadernos completos para baixar e treinar mais.</p>
-</div></section>
+</div></div></section>
 <div class="container" style="padding:34px 22px 60px">
 <div class="grade g3">"""]
     for a in AULAS:
@@ -172,6 +177,28 @@ def pagina_exercicios():
 </div>""")
     return cabecalho(raiz, "Exercícios · Lógica com Java", "Cadernos de exercícios do curso Lógica de Programação com Java em PDF.", "exercicios.html", "exercicios.html") + "\n".join(partes) + rodape(raiz)
 gravar("exercicios.html", pagina_exercicios())
+
+# ---------- quiz ----------
+def pagina_quiz():
+    from collections import Counter
+    cont = Counter(q["aula"] for q in QUIZ)
+    aulas = {a["num"]: a["titulo"].split(":")[0] for a in AULAS}
+    dados = json.dumps(QUIZ, ensure_ascii=False).replace("</", "<\\/")
+    corpo = """<section class="cab-aula"><div class="container"><div>
+<span class="etiqueta">quiz</span>
+<h1>Quiz de Lógica com Java</h1>
+<p>São {total} perguntas para treinar o que vimos nas aulas: múltipla escolha, verdadeiro ou falso e leitura de código. Escolha uma aula, responda e veja a explicação de cada resposta.</p>
+</div></div></section>
+<div class="container qz-area">
+<noscript><p class="nota">Ative o JavaScript para usar o quiz.</p></noscript>
+<div id="quiz" aria-live="polite"></div>
+</div>
+<script type="application/json" id="quiz-dados">{dados}</script>
+<script type="application/json" id="quiz-aulas">{aulas}</script>
+<script src="assets/js/quiz.js"></script>
+""".format(total=len(QUIZ), dados=dados, aulas=json.dumps(aulas, ensure_ascii=False))
+    return cabecalho("", "Quiz · Lógica com Java", "Quiz com %d perguntas de lógica de programação com Java, separadas por aula, com correção e explicação." % len(QUIZ), "quiz.html", "quiz.html") + corpo + rodape("")
+gravar("quiz.html", pagina_quiz())
 
 
 ICONES = ler("icones.svg")
@@ -309,6 +336,7 @@ for i, a in enumerate(AULAS):
   <div class="acoes">
     <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
     <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="../../quiz.html#aula-{n}">Quiz da aula</a>
     <a class="botao secundario" href="#codigo">Código da aula</a>
     <a class="botao secundario" href="../../downloads/{pdf}" download>Caderno completo (PDF)</a>
   </div></div>
@@ -325,6 +353,10 @@ for i, a in enumerate(AULAS):
   <section id="exercicios"><h2>Exercícios da aula</h2>
     <p>Resolva pelo menos os {nobr} obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/{pdf}" download>caderno em PDF</a>.</p>
     <ul class="ex-lista">{exs}</ul>
+  </section>
+  <section id="quiz"><h2>Quiz da aula</h2>
+    <p>Teste o que ficou da aula com {nquiz} perguntas de múltipla escolha, verdadeiro ou falso e leitura de código. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#aula-{n}">Fazer o quiz da aula {n} →</a></p>
   </section>
   <section id="travou"><h2>Travou? Faça nesta ordem</h2>
     <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
@@ -346,12 +378,12 @@ for i, a in enumerate(AULAS):
   </div>
   <div class="painel"><h3>Nesta página</h3><ol>
     <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
-    <li><a href="#exercicios">Exercícios</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
 </aside>
 </div>
 """.format(n=n, tot=len(AULAS), titulo=html.escape(a["titulo"]), desc=html.escape(a["descricao"]), nobr=len(obr),
            nopc=(" + %d opcionais" % opc) if opc else "", lista_tema=html.escape(a["lista"]["tema"]), pdf=a["lista"]["pdf"],
-           vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs, nav_ant=nav_ant, nav_prox=nav_prox)
+           nquiz=sum(1 for q in QUIZ if q["aula"] == n), vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs, nav_ant=nav_ant, nav_prox=nav_prox)
     gravar(caminho, cabecalho(raiz, "Aula %s · %s · Lógica com Java" % (n, a["titulo"]), a["descricao"], "logica-java/index.html", caminho,
                               ' data-aula="aula-%s"' % n) + corpo + rodape(raiz))
 
