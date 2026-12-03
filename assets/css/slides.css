@@ -273,3 +273,7 @@ body.com-notas .notas { display: block; }
 .contatos .ic { width: 26px; height: 26px; padding: 4px; border-radius: 50%; color: #fff; }
 .ct-wa .ic { background: #25d366; } .ct-li .ic { background: #0a66c2; } .ct-gh .ic { background: #24292f; }
 .ct-ig .ic { background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); } .ct-em .ic { background: var(--laranja); }
+/* botão fechar (Esc) */
+.s-fechar { position: fixed; top: 12px; right: 12px; z-index: 30; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(4,9,24,.55); border: 1px solid rgba(255,255,255,.22); text-decoration: none; transition: background .15s, transform .15s; }
+.s-fechar:hover, .s-fechar:focus-visible { background: var(--laranja); border-color: var(--laranja); transform: scale(1.06); }
+@media print { .s-fechar { display: none !important; } }

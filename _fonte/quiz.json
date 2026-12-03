@@ -43,8 +43,8 @@
  {
   "aula": "01",
   "tipo": "mc",
-  "q": "Qual alternativa representa uma conversão widening?",
-  "why": "A conversão de int para double é widening: amplia a representação numérica e ocorre implicitamente.",
+  "q": "Qual alternativa representa uma conversão implícita (widening), em que o Java converte sozinho?",
+  "why": "int cabe em double, então o Java converte sozinho: 8 vira 8.0. As outras alternativas usam casting (conversão explícita).",
   "opts": [
    "double valor = 8;",
    "int valor = (int) 8.9;",
@@ -407,19 +407,6 @@
  {
   "aula": "01",
   "tipo": "mc",
-  "q": "Como converter a String \"42\" para int?",
-  "why": "Integer.parseInt converte texto numérico em int.",
-  "opts": [
-   "parseInteger(42)",
-   "Integer.parseInt(\"42\")",
-   "String.toInt(\"42\")",
-   "int(\"42\")"
-  ],
-  "a": 1
- },
- {
-  "aula": "01",
-  "tipo": "mc",
   "q": "Para que servem parênteses em expressões?",
   "why": "Parênteses agrupam expressões.",
   "opts": [
@@ -522,8 +509,8 @@
  {
   "aula": "01",
   "tipo": "vf",
-  "q": "int para double é narrowing.",
-  "why": "É widening.",
+  "q": "Converter int para double exige casting, porque é uma conversão explícita (narrowing).",
+  "why": "Falso. int cabe em double: é conversão implícita (widening), feita sem casting. O casting é necessário no caminho contrário, de double para int.",
   "opts": [
    "Verdadeiro",
    "Falso"
@@ -573,7 +560,7 @@
   "aula": "01",
   "tipo": "code",
   "q": "Qual é a saída?",
-  "why": "Widening converte int em double.",
+  "why": "int cabe em double, então a conversão é implícita (widening): o valor 10 vira 10.0, com casa decimal.",
   "code": "int a = 10;\ndouble b = a;\nSystem.out.println(b);",
   "opts": [
    "10",
@@ -748,7 +735,7 @@
   "aula": "01",
   "tipo": "code",
   "q": "O programa deve preservar o resultado decimal da divisão. Qual correção é adequada?",
-  "why": "Converta um operando para double antes da divisão.",
+  "why": "A divisão entre dois int dá resultado inteiro (4). Convertendo um operando antes, com (double) a / b, a divisão passa a ser decimal e dá 4.5.",
   "code": "int a = 9;\nint b = 2;\ndouble resultado = a / b;\nSystem.out.println(resultado);",
   "opts": [
    "double resultado = (double) a / b;",
@@ -924,8 +911,8 @@
  {
   "aula": "01",
   "tipo": "mc",
-  "q": "O que caracteriza casting explícito (narrowing)?",
-  "why": "Narrowing exige casting e pode perder a parte fracionária ou informação de faixa.",
+  "q": "O que caracteriza o casting, a conversão explícita (narrowing)?",
+  "why": "É a conversão para um tipo menor, escrita pelo programador com (tipo), como (int) 19.90. Pode perder informação: a parte decimal é cortada.",
   "opts": [
    "Conversão para tipo mais largo sem indicação.",
    "Conversão para tipo mais curto, indicada pelo programador e que pode perder informação.",
@@ -1441,6 +1428,19 @@
   ],
   "a": 0,
   "why": "O acumulador soma 1 + 2 + 3 + 4 = 10."
+ },
+ {
+  "aula": "04",
+  "tipo": "mc",
+  "q": "Como converter a String \"42\" para int?",
+  "why": "Integer.parseInt converte um texto com número em int. Para double, use Double.parseDouble.",
+  "opts": [
+   "parseInteger(42)",
+   "Integer.parseInt(\"42\")",
+   "String.toInt(\"42\")",
+   "int(\"42\")"
+  ],
+  "a": 1
  },
  {
   "aula": "04",

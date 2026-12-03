@@ -286,12 +286,13 @@ def montar_slides(a, raiz):
 <main class="palco"><div class="deck">
 {capa}{slides}
 </div></main>
+<a class="s-fechar" href="index.html" data-s-fechar aria-label="Fechar os slides e voltar para a aula" title="Fechar (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
 <button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
 <button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
 <div class="s-ui">
-  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <a href="index.html">← <span class="rotulo-bt">voltar para a aula</span></a>
   <span class="esp"></span>
-  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <span class="atalhos">← → · Esc fechar · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
   {tema_html}
   <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
   <span class="s-contador"></span>

@@ -268,18 +268,36 @@ final double TAXA = 0.15;</code></pre>
 </section>
 
 <section class="slide" data-n="13" data-rot="conversão de tipos" data-titulo="Quem cabe em quem?">
-  <p class="lead" style="text-align:center"><code>byte</code> → <code>short</code> → <code>int</code> → <code>long</code> → <code>float</code> → <code>double</code></p>
+  <p class="lead" style="text-align:center;margin-bottom:6px"><code>byte</code> → <code>short</code> → <code>int</code> → <code>long</code> → <code>float</code> → <code>double</code></p>
   <div class="g2">
-    <div class="card vd"><h3>Implícita (automática)</h3><p>Copo no balde: do menor para o maior, sempre cabe.</p>
+    <div class="card vd"><h3>Implícita · <i>widening</i></h3><p>Copo no balde: do menor para o maior, sempre cabe. O Java converte sozinho.</p>
 <pre><code>int x = 10;
 double y = x;    // 10.0</code></pre></div>
-    <div class="card lj"><h3>Explícita (casting)</h3><p>Balde no copo: você força e pode derramar.</p>
+    <div class="card lj"><h3>Explícita · <i>casting</i> ou <i>narrowing</i></h3><p>Balde no copo: você força com <code>(tipo)</code> e pode derramar (perder dados).</p>
 <pre><code>double preco = 19.90;
 int p = (int) preco;  // 19</code></pre></div>
   </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span><b>Sem casting, não compila:</b> <code>int p = preco;</code> dá erro. E o casting <b>corta</b> os decimais, não arredonda: <code>(int) 9.99</code> vale <code>9</code>.</span></div>
+  <div class="notas">Widening = alargar (cabe). Narrowing = estreitar (exige casting). Perguntar: quanto vale (int) 7.8?</div>
 </section>
 
-<section class="slide" data-n="14" data-rot="operadores" data-titulo="Fazendo contas">
+<section class="slide" data-n="14" data-rot="conversão de tipos" data-titulo="Casting na divisão">
+  <div class="vs">
+    <div class="ruim"><h3>{i:x} Resultado errado</h3>
+<pre><code>int a = 11, b = 2;
+double media = a / b;
+System.out.println(media); // 5.0</code></pre>
+      <p style="margin-top:14px"><code>a / b</code> é feita entre <b>int</b> (dá 5) e só depois vira <code>double</code>.</p></div>
+    <div class="bom"><h3>{i:check} Resultado certo</h3>
+<pre><code>int a = 11, b = 2;
+double media = (double) a / b;
+System.out.println(media); // 5.5</code></pre>
+      <p style="margin-top:14px">Converta <b>um dos operandos</b> antes da divisão.</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:text}</span><span>E de <b>texto para número</b>? <code>Integer.parseInt("42")</code> e <code>Double.parseDouble("7.5")</code>. Veremos com calma na aula de Strings.</span></div>
+</section>
+
+<section class="slide" data-n="15" data-rot="operadores" data-titulo="Fazendo contas">
   <div class="g64">
     <table>
       <tr><th>Op.</th><th>Faz</th><th>Exemplo</th><th>=</th></tr>
@@ -307,7 +325,7 @@ int p = (int) preco;  // 19</code></pre></div>
   <div class="callout explica" hidden><span class="bola">{i:check}</span><span>Parêntese: 10 + 20 = 30 → divisão: 30 / 2 = 15 → soma: 10 + 15 = <b>25</b>.</span></div>
 </section>
 
-<section class="slide" data-n="15" data-rot="o operador %" data-titulo="Caixa eletrônico: quantas notas?">
+<section class="slide" data-n="16" data-rot="o operador %" data-titulo="Caixa eletrônico: quantas notas?">
   <div class="g64">
 <pre><code>int valor = 380;
 int n100 = valor / 100;  // 3
@@ -327,7 +345,7 @@ valor = valor % 20;      // sobra 10</code></pre>
   <div class="num">03</div><h1>Entrada<br>e saída</h1><p>conversando com o usuário</p><div class="mao">entra · processa · sai</div>
 </section>
 
-<section class="slide" data-n="16" data-rot="o fluxo de todo programa" data-titulo="Entrada, processamento e saída">
+<section class="slide" data-n="17" data-rot="o fluxo de todo programa" data-titulo="Entrada, processamento e saída">
   <div class="eps">
     <div><span class="rt">Entrada</span><p>Os dados que o programa recebe. Em Java: <code>Scanner</code>.</p></div><span>{i:arrow}</span>
     <div><span class="rt">Processamento</span><p>Os cálculos e decisões sobre esses dados.</p></div><span>{i:arrow}</span>
@@ -341,7 +359,7 @@ valor = valor % 20;      // sobra 10</code></pre>
   <div class="callout"><span class="bola">{i:bulb}</span><span>Antes de codificar, separe as três partes. <b>Quase todo exercício da lista 1 é assim.</b></span></div>
 </section>
 
-<section class="slide" data-n="17" data-rot="saída" data-titulo="Mostrando na tela">
+<section class="slide" data-n="18" data-rot="saída" data-titulo="Mostrando na tela">
   <div class="g64">
 <pre><code>System.out.println("Olá!");      // pula linha
 System.out.print("Nome: ");      // não pula
@@ -360,7 +378,7 @@ System.out.printf("Média: %.2f%n", media);</code></pre>
 <pre class="saida"><code>Média: 7.76</code></pre>
 </section>
 
-<section class="slide" data-n="18" data-rot="entrada" data-titulo="Lendo do teclado com Scanner">
+<section class="slide" data-n="19" data-rot="entrada" data-titulo="Lendo do teclado com Scanner">
   <div class="g64" style="grid-template-columns:1.6fr 1fr">
 <pre data-arq="Ola.java"><code>import java.util.Scanner;
 
@@ -385,7 +403,7 @@ public class Ola {
   </div>
 </section>
 
-<section class="slide" data-n="19" data-rot="pegadinhas" data-titulo="Dois cuidados com o Scanner">
+<section class="slide" data-n="20" data-rot="pegadinhas" data-titulo="Dois cuidados com o Scanner">
   <div class="g2">
     <div class="card az"><span class="bola">{i:repeat}</span><h3>O Enter que sobra</h3><p>Depois de <code>nextInt()</code> ou <code>nextDouble()</code>, o Enter fica esperando. Antes de um <code>nextLine()</code>, chame <code>sc.nextLine();</code> para descartá-lo.</p></div>
     <div class="card lj"><span class="bola">{i:hash}</span><h3>Vírgula ou ponto?</h3><p>No Windows em português, o Scanner espera <code>7,5</code>. Para aceitar <code>7.5</code>:</p>
@@ -394,7 +412,7 @@ public class Ola {
   </div>
 </section>
 
-<section class="slide" data-n="20" data-rot="mão na massa" data-titulo="Lab: média de duas notas">
+<section class="slide" data-n="21" data-rot="mão na massa" data-titulo="Lab: média de duas notas">
   <div class="g2">
     <div class="eps" style="grid-template-columns:1fr;gap:12px">
       <div><span class="rt">Entrada</span><p><code>nota1</code> e <code>nota2</code> (double)</p></div>

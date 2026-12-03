@@ -1,6 +1,6 @@
 /* Motor de slides em HTML puro · Prof. Rodrigo Lyra
    O slide tem sempre 1280 x 720 px e é ampliado ou reduzido por inteiro para caber na janela.
-   Teclas: → / espaço avançam · ← volta · F tela cheia · T cronômetro · N notas do professor · Home/End
+   Teclas: → / espaço avançam · ← volta · F tela cheia · T cronômetro · N notas do professor · Home/End · Esc fecha
    Para salvar em PDF: Ctrl+P (cada slide vira uma página). */
 (function () {
   var deck = document.querySelector(".deck");
@@ -96,7 +96,17 @@
     }
     else if (k === "t" || k === "T") alternarRelogio();
     else if (k === "n" || k === "N") document.body.classList.toggle("com-notas");
+    else if (k === "Escape") {
+      if (document.body.classList.contains("com-notas")) document.body.classList.remove("com-notas");
+      else if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
+      else fechar();
+    }
   });
+
+  function fechar() {
+    var b = document.querySelector("[data-s-fechar]");
+    location.href = b ? b.getAttribute("href") : "index.html";
+  }
 
   document.querySelectorAll("[data-s-avancar]").forEach(function (b) { b.addEventListener("click", function () { avancar(); b.blur(); }); });
   document.querySelectorAll("[data-s-voltar]").forEach(function (b) { b.addEventListener("click", function () { voltar(); b.blur(); }); });
