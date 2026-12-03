@@ -1,6 +1,6 @@
 # Lógica de Programação com Java
 
-Portal do curso **Lógica de Programação com Java** (Treina Recife · Do Zero ao Full Stack · Turma 2027), do Prof. Rodrigo Lyra.
+Portal do curso **Lógica de Programação com Java** (Treina Recife · Do Zero ao Full Stack), do Prof. Rodrigo Lyra.
 
 🌐 **Site:** https://rodrigolyragti.github.io/logica-java/
 

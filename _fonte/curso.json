@@ -1,7 +1,6 @@
 {
   "titulo": "Lógica de Programação com Java",
   "professor": "Prof. Rodrigo Lyra",
-  "turma": "2027",
   "url": "https://rodrigolyragti.github.io/logica-java",
   "descricao": "Portal do curso Lógica de Programação com Java da Treina Recife: slides, código de cada aula, exercícios e instalação do ambiente.",
   "aulas": [
@@ -53,7 +52,25 @@
         "ate": "EX044"
       },
       "frase": "Uma variável é uma caixa com etiqueta: o nome fica do lado de fora e o valor, dentro. O tipo diz que tamanho de coisa cabe nela.",
-      "status": "disponivel"
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "bulb",
+          "Lógica"
+        ],
+        [
+          "box",
+          "Variáveis"
+        ],
+        [
+          "calc",
+          "Operadores"
+        ],
+        [
+          "terminal",
+          "Entrada e saída"
+        ]
+      ]
     },
     {
       "num": "02",
@@ -102,7 +119,25 @@
         "ate": "EX091"
       },
       "frase": "O if é uma bifurcação na estrada: o programa olha a placa (a condição) e segue por um único caminho.",
-      "status": "disponivel"
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "branch",
+          "if / else"
+        ],
+        [
+          "swap",
+          "Comparações"
+        ],
+        [
+          "check",
+          "E · OU · NÃO"
+        ],
+        [
+          "list",
+          "switch"
+        ]
+      ]
     },
     {
       "num": "03",
@@ -150,7 +185,25 @@
         "ate": "EX178"
       },
       "frase": "Um laço é como dar voltas na pista: você repete o percurso até a bandeira (a condição) mandar parar.",
-      "status": "disponivel"
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "repeat",
+          "while"
+        ],
+        [
+          "repeat",
+          "for"
+        ],
+        [
+          "play",
+          "do-while"
+        ],
+        [
+          "calc",
+          "Acumuladores"
+        ]
+      ]
     },
     {
       "num": "04",
@@ -199,7 +252,25 @@
         "ate": "EX201"
       },
       "frase": "Uma String é um colar de contas numeradas a partir de 0: dá para contar, escolher uma conta ou recortar um pedaço do colar.",
-      "status": "disponivel"
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "text",
+          "Textos"
+        ],
+        [
+          "scissors",
+          "Recortar"
+        ],
+        [
+          "search",
+          "Procurar"
+        ],
+        [
+          "swap",
+          "Transformar"
+        ]
+      ]
     },
     {
       "num": "05",
@@ -247,7 +318,25 @@
         "ate": "EX222"
       },
       "frase": "Um array é uma cartela de ovos: tem um número fixo de espaços, todos do mesmo tipo, cada um com sua posição.",
-      "status": "disponivel"
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "grid",
+          "Arrays"
+        ],
+        [
+          "hash",
+          "Índices"
+        ],
+        [
+          "repeat",
+          "Percorrer"
+        ],
+        [
+          "search",
+          "Buscar"
+        ]
+      ]
     },
     {
       "num": "06",
@@ -291,7 +380,25 @@
         "ate": "EX236"
       },
       "frase": "O ArrayList é uma fila de pessoas: entra gente no fim, sai gente do meio, e a fila se reorganiza sozinha.",
-      "status": "disponivel"
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "list",
+          "ArrayList"
+        ],
+        [
+          "plus",
+          "Adicionar"
+        ],
+        [
+          "minus",
+          "Remover"
+        ],
+        [
+          "search",
+          "Pesquisar"
+        ]
+      ]
     }
   ],
   "carga_horaria": "36h"

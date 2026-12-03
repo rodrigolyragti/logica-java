@@ -23,8 +23,8 @@
   --code-bg: #0f1a33;
   --sombra: 0 1px 2px rgba(3, 42, 119, .06), 0 8px 24px rgba(3, 42, 119, .07);
   --raio: 16px;
-  --fonte: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --fonte: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
   color-scheme: light;
 }
 :root[data-tema="escuro"] {
@@ -253,3 +253,4 @@ dl.glossario dd em { color: var(--suave); }
   .cab-aula { background: none; color: #000; }
   .cab-aula p, .migalhas { color: #333; }
 }
+code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

@@ -1,112 +1,96 @@
-<section class="slide">
-  <div class="rotulo">objetivos de hoje</div>
-  <h2>Ao final desta aula, você vai…</h2>
-  <ul class="objetivos">
-    <li>Saber quando trocar o array pelo <code>ArrayList</code></li>
-    <li>Adicionar, ler, trocar e remover itens</li>
-    <li>Pesquisar com <code>contains</code> e <code>indexOf</code></li>
-    <li>Percorrer a lista</li>
-    <li>Trabalhar com listas paralelas</li>
-  </ul>
-  <div class="analogia"><span class="ic">🚶</span><div><b>pense numa fila</b>Entra gente no fim, sai gente do meio — e a fila se reorganiza sozinha. Não precisa saber o tamanho antes.</div></div>
+<section class="slide" data-rot="objetivos de hoje" data-titulo="Ao final desta aula, você vai…">
+  <div class="passos">
+    <div class="passo az"><span class="bola">{i:swap}</span><span>Saber quando trocar o array pelo <code>ArrayList</code></span><span class="num">01</span></div>
+    <div class="passo vd"><span class="bola">{i:plus}</span><span>Adicionar, ler, trocar e remover itens</span><span class="num">02</span></div>
+    <div class="passo lj"><span class="bola">{i:search}</span><span>Pesquisar com <code>contains</code> e <code>indexOf</code></span><span class="num">03</span></div>
+    <div class="passo rx"><span class="bola">{i:repeat}</span><span>Percorrer a lista</span><span class="num">04</span></div>
+    <div class="passo vm"><span class="bola">{i:layers}</span><span>Trabalhar com listas paralelas</span><span class="num">05</span></div>
+  </div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">array x lista</div>
-  <h2>O armário comum e o armário mágico</h2>
-  <div class="cols">
-    <div class="caixa"><h3>Array</h3><p>Número <strong>fixo</strong> de prateleiras. Encheu? Não cabe mais nada.</p>
+<section class="slide" data-rot="array x lista" data-titulo="A cartela e a fila">
+  <div class="g2">
+    <div class="card az"><span class="bola">{i:grid}</span><h3>Array</h3><p>Cartela de ovos: número <b>fixo</b> de espaços. Encheu? Não cabe mais nada.</p>
 <pre><code>String[] nomes = new String[5];</code></pre></div>
-    <div class="caixa laranja"><h3>ArrayList</h3><p>Ganha uma prateleira nova <strong>sempre que precisa</strong>, e encolhe quando você tira algo.</p>
+    <div class="card lj"><span class="bola">{i:users}</span><h3>ArrayList</h3><p>Fila de pessoas: entra gente no fim, sai gente do meio, e a fila <b>se reorganiza sozinha</b>.</p>
 <pre><code>ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();</code></pre></div>
   </div>
-  <p class="pequeno">Use ArrayList quando <strong>não sabe</strong> quantos itens virão: “leia até digitar FIM”.</p>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Use ArrayList quando <b>não sabe</b> quantos itens virão: “leia até digitar FIM”.</span></div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">criando</div>
-  <h2>Criando um ArrayList</h2>
+<section class="slide" data-n="01" data-rot="criando" data-titulo="Criando um ArrayList">
 <pre><code>import java.util.ArrayList;
 
 ArrayList&lt;String&gt;  nomes  = new ArrayList&lt;&gt;();
 ArrayList&lt;Integer&gt; idades = new ArrayList&lt;&gt;();
 ArrayList&lt;Double&gt;  notas  = new ArrayList&lt;&gt;();</code></pre>
-  <ul>
-    <li>O tipo vai entre <code>&lt; &gt;</code> (os <em>genéricos</em>): garante que só entra aquele tipo</li>
-    <li>Tipos primitivos usam a classe “embrulho”: <code>int</code> → <code>Integer</code>, <code>double</code> → <code>Double</code>, <code>char</code> → <code>Character</code></li>
-  </ul>
+  <div class="g2">
+    <div class="card az"><h3>O tipo vai entre &lt; &gt;</h3><p>Garante que só entra aquele tipo na lista.</p></div>
+    <div class="card lj"><h3>Primitivos viram classes</h3><p><code>int</code> → <code>Integer</code> · <code>double</code> → <code>Double</code> · <code>char</code> → <code>Character</code></p></div>
+  </div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">operações</div>
-  <h2>Os métodos do dia a dia</h2>
+<section class="slide" data-n="02" data-rot="operações" data-titulo="Os métodos do dia a dia">
   <table>
     <tr><th>Método</th><th>Faz</th></tr>
-    <tr><td><code>add(x)</code></td><td>adiciona no final</td></tr>
-    <tr><td><code>add(i, x)</code></td><td>insere na posição i (empurra os outros)</td></tr>
+    <tr><td><code>add(x)</code> · <code>add(i, x)</code></td><td>adiciona no fim · insere na posição i</td></tr>
     <tr><td><code>get(i)</code></td><td>lê o item da posição i</td></tr>
     <tr><td><code>set(i, x)</code></td><td>troca o item da posição i</td></tr>
-    <tr><td><code>remove(i)</code> / <code>remove(x)</code></td><td>remove pela posição / pelo valor</td></tr>
+    <tr><td><code>remove(i)</code> · <code>remove(x)</code></td><td>remove pela posição · pelo valor</td></tr>
     <tr><td><code>size()</code></td><td>quantidade de itens</td></tr>
-    <tr><td><code>contains(x)</code> / <code>indexOf(x)</code></td><td>existe? / em que posição (-1 se não achar)</td></tr>
-    <tr><td><code>isEmpty()</code> / <code>clear()</code></td><td>está vazia? / esvazia</td></tr>
+    <tr><td><code>contains(x)</code> · <code>indexOf(x)</code></td><td>existe? · em que posição (-1 se não achar)</td></tr>
   </table>
 </section>
 
-<section class="slide">
-  <div class="rotulo">passo a passo</div>
-  <h2>Acompanhe a lista mudando</h2>
-  <div class="cols c64">
+<section class="slide" data-n="03" data-rot="passo a passo" data-titulo="Acompanhe a lista mudando">
+  <div class="g2">
 <pre><code>nomes.add("Ana");
 nomes.add("Bruno");
 nomes.add("Carlos");
 nomes.add("Daniel");
 nomes.remove(0);
 nomes.set(2, "Duda");</code></pre>
-    <div class="pequeno">
-      <p class="fragmento"><code>[Ana, Bruno, Carlos, Daniel]</code></p>
-      <p class="fragmento">remove(0) → <code>[Bruno, Carlos, Daniel]</code><br><span class="pequeno">os índices se reorganizam!</span></p>
-      <p class="fragmento">set(2, "Duda") → <code>[Bruno, Carlos, Duda]</code></p>
-      <p class="fragmento"><code>nomes.size()</code> → 3 · <code>nomes.get(1)</code> → "Carlos"</p>
+    <div class="passos">
+      <div class="passo az fragmento"><span class="tx"><code>[Ana, Bruno, Carlos, Daniel]</code></span></div>
+      <div class="passo lj fragmento"><span class="tx">remove(0) → <code>[Bruno, Carlos, Daniel]</code></span></div>
+      <div class="passo vd fragmento"><span class="tx">set(2, "Duda") → <code>[Bruno, Carlos, Duda]</code></span></div>
+      <div class="passo rx fragmento"><span class="tx"><code>size()</code> → 3 · <code>get(1)</code> → "Carlos"</span></div>
     </div>
   </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Ao remover, os índices <b>se reorganizam</b>: quem vinha depois anda uma posição.</span></div>
 </section>
 
-<section class="slide quiz">
-  <div class="rotulo">quiz</div>
-  <h2>Depois de <code>lista.add(10); lista.add(20); lista.add(0, 5);</code> quanto vale <code>lista.get(1)</code>?</h2>
+<section class="slide quiz" data-rot="quiz" data-titulo="Depois de add(10), add(20) e add(0, 5), quanto vale get(1)?">
   <div class="ops">
     <button class="op" type="button">5</button>
     <button class="op" type="button" data-certa>10</button>
     <button class="op" type="button">20</button>
     <button class="op" type="button">erro</button>
   </div>
-  <p class="explica" hidden><code>add(0, 5)</code> insere o 5 no começo e empurra os outros: <code>[5, 10, 20]</code>. A posição 1 é o 10.</p>
+  <div class="callout explica" hidden><span class="bola">{i:check}</span><span><code>add(0, 5)</code> insere no começo e empurra os outros: <code>[5, 10, 20]</code>. A posição 1 é o <b>10</b>.</span></div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">percorrendo</div>
-  <h2>Igual ao array, com outros nomes</h2>
-  <div class="cols">
-    <div><h3>for com índice</h3>
-<pre><code>for (int i = 0; i < nomes.size(); i++) {
+<section class="slide" data-n="04" data-rot="percorrendo" data-titulo="Igual ao array, com outros nomes">
+  <div class="g2">
+<pre><code>for (int i = 0; i &lt; nomes.size(); i++) {
     System.out.println(nomes.get(i));
-}</code></pre></div>
-    <div><h3>for-each</h3>
-<pre><code>for (String nome : nomes) {
+}
+
+for (String nome : nomes) {
     System.out.println(nome);
-}</code></pre></div>
+}</code></pre>
+    <table>
+      <tr><th></th><th>Array</th><th>ArrayList</th></tr>
+      <tr><td>tamanho</td><td><code>v.length</code></td><td><code>l.size()</code></td></tr>
+      <tr><td>ler</td><td><code>v[i]</code></td><td><code>l.get(i)</code></td></tr>
+      <tr><td>trocar</td><td><code>v[i] = x</code></td><td><code>l.set(i, x)</code></td></tr>
+      <tr><td>mostrar</td><td><code>Arrays.toString(v)</code></td><td><code>println(l)</code></td></tr>
+    </table>
   </div>
-  <table class="pequeno"><tr><th></th><th>Array</th><th>ArrayList</th></tr>
-    <tr><td>tamanho</td><td><code>v.length</code></td><td><code>lista.size()</code></td></tr>
-    <tr><td>ler</td><td><code>v[i]</code></td><td><code>lista.get(i)</code></td></tr>
-    <tr><td>trocar</td><td><code>v[i] = x</code></td><td><code>lista.set(i, x)</code></td></tr>
-    <tr><td>mostrar</td><td><code>Arrays.toString(v)</code></td><td><code>println(lista)</code></td></tr></table>
 </section>
 
-<section class="slide">
-  <div class="rotulo">ao vivo</div>
-  <h2>Lab: lista de compras</h2>
+<section class="slide" data-n="05" data-rot="mão na massa" data-titulo="Lab: lista de compras">
+  <div class="g64">
 <pre><code>ArrayList&lt;String&gt; compras = new ArrayList&lt;&gt;();
 while (true) {
     System.out.print("Produto (ou FIM): ");
@@ -114,76 +98,61 @@ while (true) {
     if (produto.equalsIgnoreCase("FIM")) break;
     compras.add(produto);
 }
-System.out.println("Itens: " + compras.size());
+System.out.println(compras.size() + " itens");
 for (String item : compras) System.out.println("- " + item);</code></pre>
-  <div class="caixa laranja">Desafio: não deixe entrar produto repetido (dica: <code>contains</code>).</div>
+    <div class="card lj"><span class="bola">{i:star}</span><h3>Desafio</h3><p>Não deixe entrar produto repetido. Dica: <code>contains</code>.</p></div>
+  </div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">cuidado</div>
-  <h2>Remover dentro de um laço</h2>
-  <div class="cols">
-    <div class="atencao"><p>Ao remover, os itens seguintes “andam” uma posição. Num <code>for</code> para frente, você pula o próximo item.</p></div>
-<pre><code>// remover os negativos: percorra de trás para frente
-for (int i = numeros.size() - 1; i >= 0; i--) {
-    if (numeros.get(i) < 0) {
-        numeros.remove(i);
+<section class="slide" data-n="06" data-rot="cuidado" data-titulo="Remover dentro de um laço">
+  <div class="g2">
+    <div class="aviso" style="align-items:flex-start"><span class="bola">{i:alert}</span><span>Ao remover, os itens seguintes andam uma posição. Num <code>for</code> para frente, você <b>pula</b> o próximo item.</span></div>
+<pre><code>// remover os negativos:
+// percorra de trás para frente
+for (int i = lista.size() - 1; i &gt;= 0; i--) {
+    if (lista.get(i) &lt; 0) {
+        lista.remove(i);
     }
 }</code></pre>
   </div>
-  <p class="pequeno">Esse é o EX225 da lista.</p>
+  <p class="pq suave">Esse é o <b>EX225</b> da lista.</p>
 </section>
 
-<section class="slide">
-  <div class="rotulo">listas paralelas</div>
-  <h2>Nome e nota andando juntos</h2>
-  <div class="cols">
+<section class="slide" data-n="07" data-rot="listas paralelas" data-titulo="Nome e nota andando juntos">
+  <div class="g64">
 <pre><code>ArrayList&lt;String&gt; nomes = new ArrayList&lt;&gt;();
 ArrayList&lt;Double&gt; notas = new ArrayList&lt;&gt;();
 nomes.add("Ana");   notas.add(8.5);
 nomes.add("Bruno"); notas.add(6.0);
 
-for (int i = 0; i < nomes.size(); i++) {
-    if (notas.get(i) >= 7) {
+for (int i = 0; i &lt; nomes.size(); i++) {
+    if (notas.get(i) &gt;= 7) {
         System.out.println(nomes.get(i) + " aprovado(a)");
     }
 }</code></pre>
-    <div class="caixa"><p>A posição <strong>i</strong> de uma lista corresponde à posição <strong>i</strong> da outra.</p><p class="pequeno">Ao remover de uma, remova da outra na mesma posição. No módulo de POO vamos juntar os dois numa classe <code>Aluno</code>.</p></div>
+    <div class="card az"><span class="bola">{i:layers}</span><h3>Mesma posição, mesma pessoa</h3><p>A posição <b>i</b> de uma lista corresponde à posição <b>i</b> da outra. Em POO, isso vira uma classe <code>Aluno</code>.</p></div>
   </div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">resumo</div>
-  <h2>Array ou ArrayList?</h2>
-  <div class="cols">
-    <div class="card"><span class="ic">🥚</span><h3>Array</h3><ul class="pequeno"><li>Tamanho fixo e conhecido</li><li>Aceita tipos primitivos direto (<code>int[]</code>)</li><li>Ex.: 12 meses, 7 dias, 10 questões</li></ul></div>
-    <div class="card destaque"><span class="ic">🚶</span><h3>ArrayList</h3><ul class="pequeno"><li>Tamanho muda durante o programa</li><li>Métodos prontos: add, remove, contains…</li><li>Ex.: carrinho de compras, fila, cadastro</li></ul></div>
+<section class="slide" data-rot="resumo" data-titulo="Array ou ArrayList?">
+  <div class="g2">
+    <div class="card az"><span class="bola">{i:grid}</span><h3>Array</h3><p>Tamanho fixo e conhecido · aceita primitivos (<code>int[]</code>) · ex.: 12 meses, 10 questões.</p></div>
+    <div class="card lj"><span class="bola">{i:list}</span><h3>ArrayList</h3><p>Tamanho muda · métodos prontos (add, remove, contains) · ex.: carrinho, cadastro.</p></div>
   </div>
-  <div class="dica">Na dúvida no mundo real, o ArrayList costuma ser a escolha mais confortável.</div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Na dúvida, no mundo real o <b>ArrayList</b> costuma ser a escolha mais confortável.</span></div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">revisão</div>
-  <h2>Vire as cartas</h2>
-  <div class="cartas">
-    <div class="virar"><div><div class="frente">add</div><div class="verso">adiciona no final (ou na posição)</div></div></div>
-    <div class="virar"><div><div class="frente">get</div><div class="verso">lê pela posição</div></div></div>
-    <div class="virar"><div><div class="frente">set</div><div class="verso">troca o item da posição</div></div></div>
-    <div class="virar"><div><div class="frente">remove</div><div class="verso">tira pela posição ou pelo valor</div></div></div>
-    <div class="virar"><div><div class="frente">size</div><div class="verso">quantidade de itens</div></div></div>
-    <div class="virar"><div><div class="frente">contains</div><div class="verso">o item existe na lista?</div></div></div>
-    <div class="virar"><div><div class="frente">Integer</div><div class="verso">use no lugar de int dentro de &lt; &gt;</div></div></div>
-    <div class="virar"><div><div class="frente">array?</div><div class="verso">tamanho fixo e conhecido → array; variável → ArrayList</div></div></div>
-  </div>
+<section class="slide secao">
+  <div class="num">🏆</div><h1>Fim do módulo<br>de Lógica!</h1><p>a base de tudo o que vem pela frente</p><div class="mao">Pense · Analise · Resolva · Conquiste</div>
 </section>
 
-<section class="slide">
-  <div class="rotulo">fechamento</div>
-  <h2>Fim do módulo de Lógica! 🎉</h2>
-  <ul>
-    <li>Exercícios da aula 06: EX223, EX224, EX225, EX226, EX230 e EX231 · ★ EX233 e EX236</li>
-    <li>Revise as aulas pelo site e termine os cadernos</li>
-    <li>Próximas etapas da jornada: <strong>SQL</strong>, <strong>Git e GitHub</strong> e <strong>POO com Java</strong></li>
-  </ul>
-  <div class="caixa laranja" style="margin-top:.6em"><p>Tudo o que vem pela frente (POO, Spring Boot, React) usa variáveis, decisões, laços e listas. A base é esta.</p></div>
+<section class="slide" data-rot="para casa" data-titulo="Missão final">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:check}</span><span>Obrigatórios: <b>EX223, EX224, EX225, EX226, EX230, EX231</b></span></div>
+      <div class="passo lj"><span class="bola">{i:star}</span><span>Desafios ★: <b>EX233</b> e <b>EX236</b></span></div>
+      <div class="passo vd"><span class="bola">{i:book}</span><span>Revise as aulas pelo site e termine os cadernos</span></div>
+    </div>
+    <div class="card navy"><span class="tag">a seguir</span><h3>SQL · Git · POO</h3><p>Variáveis, decisões, laços e listas aparecem em tudo o que vem pela frente.</p></div>
+  </div>
 </section>

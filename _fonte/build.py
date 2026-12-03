@@ -67,6 +67,7 @@ def cabecalho(raiz, titulo, descricao, atual, caminho, corpo_attr=""):
 <meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{raiz}assets/img/favicon.png">
+<link rel="stylesheet" href="{raiz}assets/css/fontes.css">
 <link rel="stylesheet" href="{raiz}assets/css/site.css">
 <script src="{raiz}assets/js/tema.js"></script>
 </head>
@@ -75,7 +76,7 @@ def cabecalho(raiz, titulo, descricao, atual, caminho, corpo_attr=""):
 <header class="topo">
   <div class="container">
     <a class="marca" href="{raiz}index.html"><img src="{raiz}assets/img/treina-recife.png" alt="Treina Recife">
-      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Turma {turma}</small></span></a>
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
     <nav class="menu" id="menu" aria-label="Principal">{itens}</nav>
     <div class="tema" role="group" aria-label="Tema de cores">
@@ -87,14 +88,14 @@ def cabecalho(raiz, titulo, descricao, atual, caminho, corpo_attr=""):
 </header>
 <main id="conteudo">
 """.format(titulo=html.escape(titulo), desc=html.escape(descricao), prof=CURSO["professor"], url=URL,
-           caminho=caminho.replace("index.html", ""), raiz=raiz, attr=corpo_attr, itens=itens, turma=CURSO["turma"])
+           caminho=caminho.replace("index.html", ""), raiz=raiz, attr=corpo_attr, itens=itens)
 
 def rodape(raiz):
     return """</main>
 <footer class="rodape">
   <div class="container">
     <div class="esq"><img src="{raiz}assets/img/treina-recife.png" alt="">
-      <div><strong>Lógica de Programação com Java</strong><br>{prof} · Treina Recife · Turma {turma}</div></div>
+      <div><strong>Lógica de Programação com Java</strong><br>{prof} · Treina Recife</div></div>
     <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
       <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
       <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
@@ -105,7 +106,7 @@ def rodape(raiz):
 <script src="{raiz}assets/js/site.js"></script>
 </body>
 </html>
-""".format(raiz=raiz, prof=CURSO["professor"], turma=CURSO["turma"])
+""".format(raiz=raiz, prof=CURSO["professor"])
 
 def obrigatorios(aula):
     return [e for e in aula["exercicios"] if not e.endswith("*")]
@@ -136,7 +137,6 @@ def substituir(texto, raiz):
                  .replace("{{LISTA_AULAS}}", lista_aulas(raiz))
                  .replace("{{PROGRESSO_MODULO}}", progresso_modulo())
                  .replace("{{TOTAL_AULAS}}", str(len(AULAS)))
-                 .replace("{{TURMA}}", CURSO["turma"])
                  .replace("{{CARGA}}", CURSO["carga_horaria"]))
 
 # ---------- páginas simples ----------
@@ -172,6 +172,109 @@ def pagina_exercicios():
 </div>""")
     return cabecalho(raiz, "Exercícios · Lógica com Java", "Cadernos de exercícios do curso Lógica de Programação com Java em PDF.", "exercicios.html", "exercicios.html") + "\n".join(partes) + rodape(raiz)
 gravar("exercicios.html", pagina_exercicios())
+
+
+ICONES = ler("icones.svg")
+ICONE_RE = re.compile(r"\{i:([a-z]+)\}")
+
+def icone(m):
+    return '<svg class="ic"><use href="#i-%s"/></svg>' % m.group(1)
+
+PASSO_RE = re.compile(r'(<div class="passo(?: [^"]*)?"[^>]*>)(.*?)(</div>)', re.S)
+INICIO_RE = re.compile(r'^\s*(<span class="(?:bola[^"]*|num)"[^>]*>.*?</span>)', re.S)
+FIM_RE = re.compile(r'(<span class="num"[^>]*>[^<]*</span>)\s*$', re.S)
+
+def embrulhar_passo(m):
+    abre, miolo, fecha = m.group(1), m.group(2), m.group(3)
+    ini = INICIO_RE.match(miolo)
+    a = ini.group(1) if ini else ""
+    resto = miolo[ini.end():] if ini else miolo
+    fim = FIM_RE.search(resto)
+    z = fim.group(1) if fim else ""
+    meio = resto[:fim.start()] if fim else resto
+    if not meio.strip():
+        return m.group(0)
+    return abre + a + '<span class="tx">' + meio.strip() + '</span>' + z + fecha
+
+def montar_slides(a, raiz):
+    n = a["num"]
+    fonte = ler("slides/aula-%s.html" % n).replace("{{RAIZ}}", raiz)
+    rodape = ('<img class="s-logo" src="%sassets/img/treina-recife.png" alt="">' % raiz +
+              '<footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>')
+    partes = []
+    for m in re.finditer(r'<section class="slide([^"]*)"([^>]*)>(.*?)</section>', fonte, re.S):
+        classes, attrs, miolo = m.group(1), m.group(2), m.group(3)
+        at = dict(re.findall(r'data-(\w+)="([^"]*)"', attrs))
+        extra = re.sub(r'\s*data-\w+="[^"]*"', "", attrs)
+        if "secao" in classes:
+            partes.append('<section class="slide%s"%s>%s%s</section>' % (classes, extra, miolo, rodape))
+            continue
+        cab = '<div class="s-cab">'
+        if at.get("n"):
+            cab += '<span class="n">%s</span>' % at["n"]
+        cab += '<div><span class="rot">%s</span><h2>%s</h2></div></div>' % (at.get("rot", ""), at.get("titulo", ""))
+        corpo = '<div class="corpo%s">%s</div>' % ((" " + at["corpo"]) if at.get("corpo") else "", miolo)
+        partes.append('<section class="slide%s"%s>%s%s%s</section>' % (classes, extra, cab, corpo, rodape))
+    corpo = ICONE_RE.sub(icone, "\n".join(partes))
+    corpo = PASSO_RE.sub(embrulhar_passo, corpo)
+    temas = a.get("temas_capa", [])
+    capa = """<section class="slide capa">
+  <div class="capa-cod">while (sonho) {{
+    aprender();
+    evoluir();
+}}</div>
+  <div class="capa-esq">
+    <img class="marca" src="{raiz}assets/img/marca-treina-branca.png" alt="Treina Recife">
+    <div class="chip"><i>&lt;/&gt;</i> Aula {n} · Lógica com Java</div>
+    <h1>Lógica de<br><span>Programação</span><br>com Java</h1>
+    <p class="sub">{titulo}</p>
+  </div>
+  <div class="capa-mao">Pense<br>Analise<br>Resolva<br>Conquiste</div>
+  <div class="capa-dir">
+    <img class="foto" src="{raiz}assets/img/rodrigo.png" alt="Prof. Rodrigo Lyra">
+    <div class="nome">Prof. Rodrigo Lyra</div>
+    <div class="cargo">Professor e Mentor de Programação</div>
+  </div>
+  <div class="capa-temas">{temas}</div>
+  <footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+</section>
+""".format(raiz=raiz, n=n, titulo=html.escape(a["titulo"]),
+           temas="".join('<span>{i:%s} %s</span>' % (ic, html.escape(t)) for ic, t in temas))
+    capa = ICONE_RE.sub(icone, capa)
+    return """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula {n} · {titulo}</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+{icones}
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco"><div class="deck">
+{capa}{slides}
+</div></main>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  {tema_html}
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>
+""".format(n=n, titulo=html.escape(a["titulo"]), icones=ICONES, capa=capa, slides=corpo, tema_html=TEMA_HTML)
 
 # ---------- aulas ----------
 def bloco_exercicio(eid):
@@ -253,53 +356,5 @@ for i, a in enumerate(AULAS):
                               ' data-aula="aula-%s"' % n) + corpo + rodape(raiz))
 
     # slides
-    corpo_slides = ler("slides/aula-%s.html" % n).replace("{{RAIZ}}", raiz)
-    capa = """<section class="slide capa">
-  <div class="capa-topo"><img src="{raiz}assets/img/marca-treina.png" alt="Treina Recife · Desenvolvimento Gerencial e Profissional"></div>
-  <div class="capa-faixa"><h1><small>Aula {n} · {tema}</small>Lógica de Programação<br>com Java</h1>
-    <img class="java" src="{raiz}assets/img/java.png" alt="">
-    <span class="prof">Prof. Rodrigo Lyra</span></div>
-  <div class="capa-base">
-    <div class="tema-aula"><span>hoje</span>{titulo}</div>
-    <img src="{raiz}assets/img/mascote.png" alt="">
-    <div class="data-aula">Do Zero ao Full Stack<br>Turma {turma}</div>
-  </div>
-  <div class="capa-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></div>
-</section>
-""".format(raiz=raiz, n=n, tema=html.escape(a["lista"]["tema"]), titulo=html.escape(a["titulo"]), turma=CURSO["turma"])
-    decor = ('<img class="s-logo" src="%sassets/img/treina-recife.png" alt="">' % raiz +
-             '<footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>')
-    corpo_slides = re.sub(r'(<section class="slide(?! capa)[^"]*"[^>]*>)', lambda m: m.group(1) + decor, corpo_slides)
-    gravar("logica-java/aula-%s/slides.html" % n, """<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slides · Aula {n} · {titulo}</title>
-<link rel="icon" href="../../assets/img/favicon.png">
-<link rel="stylesheet" href="../../assets/css/slides.css">
-<script src="../../assets/js/tema.js"></script>
-</head>
-<body>
-<div class="s-barra"><i></i></div>
-<div class="s-relogio" hidden></div>
-<main class="palco">
-{capa}{slides}
-</main>
-<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
-<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
-<div class="s-ui">
-  <a href="index.html">✕ <span class="rotulo-bt">voltar para a aula</span></a>
-  <span class="esp"></span>
-  <span class="atalhos">← → · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
-  {tema_html}
-  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
-  <span class="s-contador"></span>
-  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
-</div>
-<script src="../../assets/js/realce.js"></script>
-<script src="../../assets/js/slides.js"></script>
-</body>
-</html>
-""".format(n=n, titulo=html.escape(a["titulo"]), capa=capa, slides=corpo_slides, tema_html=TEMA_HTML))
+    gravar("logica-java/aula-%s/slides.html" % n, montar_slides(a, raiz))
 print("pronto.")

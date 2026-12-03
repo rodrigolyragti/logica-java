@@ -1,16 +1,51 @@
-/* Motor de slides em HTML puro.
+/* Motor de slides em HTML puro · Prof. Rodrigo Lyra
+   O slide tem sempre 1280 x 720 px e é ampliado ou reduzido por inteiro para caber na janela.
    Teclas: → / espaço avançam · ← volta · F tela cheia · T cronômetro · N notas do professor · Home/End
    Para salvar em PDF: Ctrl+P (cada slide vira uma página). */
 (function () {
+  var deck = document.querySelector(".deck");
+  var palco = document.querySelector(".palco");
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-  if (!slides.length) return;
+  if (!slides.length || !deck) return;
   var atual = 0;
   var barra = document.querySelector(".s-barra i");
   var contador = document.querySelector(".s-contador");
   var relogio = document.querySelector(".s-relogio");
 
+  // Escala: cabe inteiro na área disponível, deixando espaço para as setas laterais
+  function escalar() {
+    var largura = window.innerWidth, altura = palco.clientHeight;
+    var margem = largura > 640 ? 140 : 16;
+    var s = Math.min((largura - margem) / 1280, (altura - 24) / 720);
+    deck.style.transform = "translate(-50%, -50%) scale(" + Math.max(s, 0.1) + ")";
+  }
+  window.addEventListener("resize", escalar);
+  escalar();
+
+  // Segurança: se o conteúdo de um slide passar da área útil, reduz só o corpo daquele slide
+  function caber(s) {
+    var corpo = s.querySelector(".corpo");
+    if (!corpo) return;
+    corpo.style.transform = ""; corpo.style.transformOrigin = "top center";
+    var limite = s.clientHeight - 74; // acima do rodapé
+    var r = corpo.getBoundingClientRect(), rs = s.getBoundingClientRect();
+    var escala = rs.height / 720 || 1;
+    var fundo = (r.bottom - rs.top) / escala;
+    if (fundo > limite) {
+      var topo = (r.top - rs.top) / escala;
+      var f = Math.max(0.72, (limite - topo) / (fundo - topo));
+      corpo.style.transform = "scale(" + f + ")";
+    }
+  }
+
   function fragmentos(s) { return s.querySelectorAll(".fragmento"); }
   function ocultos(s) { return s.querySelectorAll(".fragmento:not(.visivel)"); }
+
+  function estadoBotoes() {
+    var fimFrag = !ocultos(slides[atual]).length;
+    document.querySelectorAll(".s-nav.prox").forEach(function (b) { b.disabled = atual === slides.length - 1 && fimFrag; });
+    document.querySelectorAll(".s-nav.ant").forEach(function (b) { b.disabled = atual === 0 && !slides[0].querySelector(".fragmento.visivel"); });
+  }
 
   function mostrar(i, doFim) {
     if (i < 0 || i >= slides.length) return;
@@ -19,33 +54,20 @@
     var s = slides[atual];
     s.classList.add("ativo");
     fragmentos(s).forEach(function (f) { f.classList.toggle("visivel", !!doFim); });
-    ajustar(s);
+    caber(s);
     if (barra) barra.style.width = (100 * (atual + 1) / slides.length) + "%";
     if (contador) contador.textContent = (atual + 1) + " / " + slides.length;
     if (history.replaceState) history.replaceState(null, "", "#" + (atual + 1));
-    if (typeof estadoBotoes === "function") estadoBotoes();
+    estadoBotoes();
   }
-  // Reduz a fonte de códigos largos e de slides cheios para caber na tela
-  function ajustar(s) {
-    s.querySelectorAll("pre").forEach(function (p) {
-      p.style.fontSize = "";
-      var t = 0.74;
-      while (p.scrollWidth > p.clientWidth + 1 && t > 0.45) { t -= 0.03; p.style.fontSize = t + "em"; }
-    });
-    s.style.fontSize = "";
-    var base = parseFloat(getComputedStyle(s).fontSize), f = base, i = 0;
-    while (s.scrollHeight > s.clientHeight + 1 && i < 12) { f *= 0.95; s.style.fontSize = f + "px"; i++; }
-  }
-  window.addEventListener("resize", function () { ajustar(slides[atual]); });
-
   function avancar() {
     var f = ocultos(slides[atual]);
-    if (f.length) { f[0].classList.add("visivel"); return; }
+    if (f.length) { f[0].classList.add("visivel"); estadoBotoes(); return; }
     mostrar(atual + 1);
   }
   function voltar() {
     var vis = slides[atual].querySelectorAll(".fragmento.visivel");
-    if (vis.length) { vis[vis.length - 1].classList.remove("visivel"); return; }
+    if (vis.length) { vis[vis.length - 1].classList.remove("visivel"); estadoBotoes(); return; }
     mostrar(atual - 1, true);
   }
 
@@ -76,16 +98,8 @@
     else if (k === "n" || k === "N") document.body.classList.toggle("com-notas");
   });
 
-  // Botões na tela
   document.querySelectorAll("[data-s-avancar]").forEach(function (b) { b.addEventListener("click", function () { avancar(); b.blur(); }); });
   document.querySelectorAll("[data-s-voltar]").forEach(function (b) { b.addEventListener("click", function () { voltar(); b.blur(); }); });
-  function estadoBotoes() {
-    var fimFrag = !ocultos(slides[atual]).length;
-    document.querySelectorAll(".s-nav.prox").forEach(function (b) { b.disabled = atual === slides.length - 1 && fimFrag; });
-    document.querySelectorAll(".s-nav.ant").forEach(function (b) { b.disabled = atual === 0 && !slides[0].querySelector(".fragmento.visivel"); });
-  }
-  document.addEventListener("click", estadoBotoes);
-  document.addEventListener("keyup", estadoBotoes);
 
   // Toque (celular): deslizar
   var x0 = null;
@@ -97,7 +111,7 @@
     x0 = null;
   });
 
-  // Quiz: clique na alternativa
+  // Quiz
   document.querySelectorAll(".quiz").forEach(function (q) {
     q.querySelectorAll(".op").forEach(function (op, i) {
       op.setAttribute("data-l", "ABCDEF".charAt(i));
@@ -119,6 +133,9 @@
     c.addEventListener("click", function () { c.classList.toggle("virada"); });
     c.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.stopPropagation(); e.preventDefault(); c.classList.toggle("virada"); } });
   });
+
+  // Fontes carregadas mudam medidas: reavalia o slide atual
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { caber(slides[atual]); });
 
   var n = parseInt((location.hash || "#1").slice(1), 10);
   slides.forEach(function (s) { s.classList.remove("ativo"); });
