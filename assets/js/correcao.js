@@ -63,8 +63,10 @@
     var codigo = campoCodigo.value.replace(/\s+$/, "");
     var erro = campoErro.value.trim();
     var linhas = [
+      "LINGUAGEM: JAVA (não é C, nem C++, nem C#).",
+      "",
       "Você é monitor de um curso de Lógica de Programação com Java para adultos iniciantes (Treina Recife). " +
-      "Avalie o código que eu, aluno, escrevi para o exercício abaixo.",
+      "Avalie o código Java que eu, aluno, escrevi para o exercício abaixo.",
       "",
       "Regras para a sua resposta:",
       "- Na primeira linha, diga só: \"Correto\", \"Quase lá\" ou \"Ainda não\".",
@@ -74,12 +76,13 @@
       "- Use só o que a turma já estudou: " + AULA.vistos + ". Não sugira recursos mais avançados.",
       "- Se estiver correto, diga o que ficou bom em uma frase e sugira um teste extra para eu fazer.",
       "- Termine com uma pergunta curta que me ajude a pensar.",
-      "- Responda em português do Brasil. Ambiente: JDK 25 e VS Code.",
+      "- O exercício deve ser resolvido em Java. Todo trecho de código, exemplo ou dica que você mostrar deve ser em Java, nunca em C ou em outra linguagem.",
+      "- Responda em português do Brasil. Ambiente: Java (JDK 25) no VS Code.",
       "",
       "Exercício " + atual.cod + " – " + atual.titulo + " (" + AULA.aula + ")",
       "Enunciado: " + atual.enunciado,
       "",
-      "Meu código:",
+      "Meu código em Java:",
       "```java",
       codigo,
       "```"
