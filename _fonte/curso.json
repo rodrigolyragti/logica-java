@@ -2,7 +2,7 @@
   "titulo": "Lógica de Programação com Java",
   "professor": "Prof. Rodrigo Lyra",
   "url": "https://rodrigolyragti.github.io/logica-java",
-  "descricao": "Portal do curso Lógica de Programação com Java da Treina Recife: slides, código de cada aula, exercícios e instalação do ambiente.",
+  "descricao": "Página de apoio às aulas de Lógica de Programação com Java na Treina Recife: slides, código de cada aula, exercícios e instalação do ambiente.",
   "aulas": [
     {
       "num": "01",
