@@ -25,6 +25,12 @@ def ler(caminho):
     with open(os.path.join(AQUI, caminho), encoding="utf-8") as f:
         return f.read()
 
+def ler_icones():
+    """Lê icones.svg sem o bloco <metadata> (não precisa ir para cada página)."""
+    svg = ler("icones.svg")
+    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    return svg.replace(' xmlns:c2pa="http://c2pa.org/manifest"', "")
+
 def gravar(rel, texto):
     destino = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
@@ -96,7 +102,7 @@ def rodape(raiz):
     return """</main>
 <footer class="rodape">
   <div class="container">
-    <div class="esq"><img src="{raiz}assets/img/treina-recife.png" alt="">
+    <div class="esq"><img src="{raiz}assets/img/treina-recife.png" alt="Treina Recife">
       <div><strong>Lógica de Programação com Java</strong><br>{prof} · Treina Recife</div></div>
     <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
       <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
@@ -152,7 +158,7 @@ for destino, fonte, titulo, desc in PAGINAS:
     raiz = "../" * destino.count("/")
     conteudo = substituir(ler("paginas/" + fonte), raiz)
     if "{i:" in conteudo:
-        conteudo = ler("icones.svg") + re.sub(r"\{i:([a-z]+)\}", lambda m: '<svg class="ic"><use href="#i-%s"/></svg>' % m.group(1), conteudo)
+        conteudo = ler_icones() + re.sub(r"\{i:([a-z]+)\}", lambda m: '<svg class="ic"><use href="#i-%s"/></svg>' % m.group(1), conteudo)
     gravar(destino, cabecalho(raiz, titulo, desc, destino, destino) + conteudo + rodape(raiz))
 
 # ---------- página com todos os exercícios ----------
@@ -201,7 +207,7 @@ def pagina_quiz():
 gravar("quiz.html", pagina_quiz())
 
 
-ICONES = ler("icones.svg")
+ICONES = ler_icones()
 ICONE_RE = re.compile(r"\{i:([a-z]+)\}")
 
 def icone(m):
@@ -226,7 +232,7 @@ def embrulhar_passo(m):
 def montar_slides(a, raiz):
     n = a["num"]
     fonte = ler("slides/aula-%s.html" % n).replace("{{RAIZ}}", raiz)
-    rodape = ('<img class="s-logo" src="%sassets/img/treina-recife.png" alt="">' % raiz +
+    rodape = ('<img class="s-logo" src="%sassets/img/treina-recife.png" alt="Treina Recife">' % raiz +
               '<footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>')
     partes = []
     for m in re.finditer(r'<section class="slide([^"]*)"([^>]*)>(.*?)</section>', fonte, re.S):

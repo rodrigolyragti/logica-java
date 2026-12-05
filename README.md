@@ -4,6 +4,8 @@ Portal do curso **Lógica de Programação com Java** (Treina Recife · Formaç�
 
 🌐 **Site:** https://rodrigolyragti.github.io/logica-java/
 
+☕ **Código das aulas em Java:** [logica-java-exemplos](https://github.com/rodrigolyragti/logica-java-exemplos)
+
 ## O que tem no site
 
 - Página de cada aula com resumo, código e exercícios (com marcação de progresso)
@@ -28,3 +30,9 @@ Depois de editar, gere as páginas de novo (precisa do Python 3):
 ```
 python _fonte/build.py
 ```
+
+## Licença
+
+- Conteúdo didático (textos, slides, exercícios e PDFs): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br)
+- Código do site (`build.py`, JS e CSS): [MIT](LICENSE-MIT)
+- Marcas da Treina Recife, foto do professor e fontes não estão incluídas nessas licenças. Detalhes em [LICENSE.md](LICENSE.md).
