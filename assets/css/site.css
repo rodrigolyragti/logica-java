@@ -169,6 +169,7 @@ a.aula-item:hover { transform: translateY(-2px); border-color: var(--laranja); c
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .layout-aula { display: grid; grid-template-columns: 1fr 300px; gap: 28px; padding: 36px 0 60px; align-items: start; }
 .layout-aula aside { position: sticky; top: 86px; }
+.layout-aula > * { min-width: 0; }
 @media (max-width: 900px) { .layout-aula { grid-template-columns: 1fr; } .layout-aula aside { position: static; } }
 .conteudo > section { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--sombra); scroll-margin-top: 86px; }
 .conteudo h2 { font-size: 24px; margin-top: 0; }
@@ -248,7 +249,7 @@ dl.glossario dd em { color: var(--suave); }
 .rodape .esq { display: flex; align-items: center; gap: 14px; }
 
 @media print {
-  .topo, .rodape, .acoes, aside, .marcar, .copiar, .nav-aulas, .tema { display: none !important; }
+  .topo, .rodape, .acoes, aside, .marcar, .copiar, .nav-aulas, .tema, .corrigir, .dica-ia, .correcao { display: none !important; }
   body { background: #fff; color: #000; }
   .cab-aula { background: none; color: #000; }
   .cab-aula p, .migalhas { color: #333; }
@@ -316,3 +317,27 @@ code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt
 .qz-fim h3 { margin: 28px 0 12px; }
 .qz-revisar .qz-codigo { margin: 6px 0; font-size: 14px; }
 @media (max-width: 560px) { .qz-cartao { padding: 18px; } .qz-opcoes.vf { grid-template-columns: 1fr; } .qz-pergunta { font-size: 18px !important; } .qz-nota b { font-size: 42px; } }
+
+/* Pedir correção à IA */
+.ex-acoes { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.corrigir { border: 2px solid var(--laranja-borda); background: var(--laranja-claro); border-radius: 10px; padding: 6px 11px; font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; color: var(--laranja-esc); white-space: nowrap; }
+.corrigir:hover { border-color: var(--laranja); color: var(--laranja); }
+.dica-ia { background: var(--laranja-claro); border-left: 4px solid var(--laranja); padding: 10px 14px; border-radius: 10px; font-size: 15.5px; }
+.correcao { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie); color: var(--texto); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.correcao::backdrop { background: rgba(10,15,30,.55); }
+.correcao-caixa { padding: 22px 24px; display: grid; gap: 10px; }
+.correcao-topo { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.correcao-topo h2 { margin: 6px 0 0; font-size: 21px; color: var(--titulo); }
+.correcao-fechar { border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; color: var(--suave); padding: 0 4px; }
+.correcao-fechar:hover { color: var(--laranja); }
+.correcao-enunciado { margin: 0; padding: 10px 14px; background: var(--fundo); border-radius: 10px; font-size: 15.5px; }
+.correcao label { font-size: 15px; }
+.correcao textarea { width: 100%; box-sizing: border-box; min-height: 210px; resize: vertical; font-family: var(--mono); font-size: 14px; line-height: 1.5; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--linha); background: var(--code-bg); color: #e7ecf7; tab-size: 4; }
+.correcao textarea.baixo { min-height: 64px; font-family: var(--fonte); }
+.correcao textarea:focus { outline: 3px solid var(--laranja); outline-offset: 1px; }
+.correcao-aviso { margin: 0; color: #c62828; font-weight: 600; }
+.correcao-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.correcao-ver summary { cursor: pointer; color: var(--link); font-size: 15px; }
+.correcao-ver pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 13px; margin: 8px 0 0; }
+.correcao-rodape { margin: 0; font-size: 13.5px; color: var(--suave); }
+@media (max-width: 600px) { .ex { grid-template-columns: 1fr; } .ex-acoes { flex-direction: row; flex-wrap: wrap; } .correcao-caixa { padding: 16px; } }

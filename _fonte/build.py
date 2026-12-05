@@ -317,7 +317,7 @@ def bloco_exercicio(eid):
     ex = EXS[cod]
     return """<li class="ex" data-ex="{id}"{opc}>
   <div><span class="cod">{cod}</span><strong>{t}</strong>{estrela}<p>{corpo}</p></div>
-  <button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
 </li>""".format(id=eid, opc=" data-opcional" if opcional else "", cod=cod, t=html.escape(ex["t"]),
                  estrela='<span class="opc">★ opcional</span>' if opcional else "", corpo=html.escape(ex["body"]))
 
@@ -332,6 +332,11 @@ for i, a in enumerate(AULAS):
     vimos = "".join("<li>%s</li>" % t for t in a["vimos"])
     codigos = "".join('<h3>%s</h3>\n<pre><code>%s</code></pre>\n' % (html.escape(c["titulo"]), html.escape(c["codigo"])) for c in a["codigos"])
     exs = "\n".join(bloco_exercicio(e) for e in a["exercicios"])
+    vistos = AULAS[:i + 1]
+    correcao = json.dumps({
+        "aula": "Aula %s: %s" % (n, a["titulo"]),
+        "vistos": ("aulas 01 a %s (%s)" % (n, "; ".join(x["titulo"] for x in vistos))) if i else "aula 01 (%s)" % a["titulo"],
+    }, ensure_ascii=False).replace("</", "<\\/")
     nav_ant = '<a class="botao secundario" href="../aula-%s/index.html">← Aula %s</a>' % (ant["num"], ant["num"]) if ant else '<a class="botao secundario" href="../index.html">← Todas as aulas</a>'
     nav_prox = '<a class="botao primario" href="../aula-%s/index.html">Aula %s →</a>' % (prox["num"], prox["num"]) if prox else '<a class="botao primario" href="../../recursos.html">Recursos do curso →</a>'
     corpo = """
@@ -359,7 +364,10 @@ for i, a in enumerate(AULAS):
     {codigos}</section>
   <section id="exercicios"><h2>Exercícios da aula</h2>
     <p>Resolva pelo menos os {nobr} obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/{pdf}" download>caderno em PDF</a>.</p>
+    <p class="dica-ia">🤖 <strong>Novo:</strong> terminou um exercício? Use <em>pedir correção à IA</em>: cole seu código e o site monta um pedido para você colar no Claude, ChatGPT ou Gemini. A IA diz se está certo e, se não estiver, onde e por que errou, sem entregar a resposta.</p>
     <ul class="ex-lista">{exs}</ul>
+    <script type="application/json" id="correcao-dados">{correcao}</script>
+    <script src="../../assets/js/correcao.js" defer></script>
   </section>
   <section id="quiz"><h2>Quiz da aula</h2>
     <p>Teste o que ficou da aula com {nquiz} perguntas de múltipla escolha, verdadeiro ou falso e leitura de código. Cada resposta vem com a explicação.</p>
@@ -390,7 +398,7 @@ for i, a in enumerate(AULAS):
 </div>
 """.format(n=n, tot=len(AULAS), titulo=html.escape(a["titulo"]), desc=html.escape(a["descricao"]), nobr=len(obr),
            nopc=(" + %d opcionais" % opc) if opc else "", lista_tema=html.escape(a["lista"]["tema"]), pdf=a["lista"]["pdf"],
-           nquiz=sum(1 for q in QUIZ if q["aula"] == n), vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs, nav_ant=nav_ant, nav_prox=nav_prox)
+           nquiz=sum(1 for q in QUIZ if q["aula"] == n), vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs, correcao=correcao, nav_ant=nav_ant, nav_prox=nav_prox)
     gravar(caminho, cabecalho(raiz, "Aula %s · %s · Lógica com Java" % (n, a["titulo"]), a["descricao"], "logica-java/index.html", caminho,
                               ' data-aula="aula-%s"' % n) + corpo + rodape(raiz))
 

@@ -9,6 +9,7 @@ Portal do curso **Lógica de Programação com Java** (Treina Recife · Formaç�
 ## O que tem no site
 
 - Página de cada aula com resumo, código e exercícios (com marcação de progresso)
+- Botão "pedir correção à IA" em cada exercício: monta um pedido com o enunciado e o código do aluno para colar no Claude, ChatGPT ou Gemini (o site não envia nada)
 - Slides em HTML: ← → para navegar, F tela cheia, Ctrl+P para salvar em PDF
 - Instalação do ambiente (JDK 25 + VS Code)
 - Cadernos de exercícios em PDF, glossário e resumo da sintaxe
