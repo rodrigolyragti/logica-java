@@ -311,6 +311,11 @@ def montar_slides(a, raiz):
 """.format(n=n, titulo=html.escape(a["titulo"]), icones=ICONES, capa=capa, slides=corpo, tema_html=TEMA_HTML)
 
 # ---------- aulas ----------
+# Botão "pedir correção à IA" nos exercícios. Desligado até o professor decidir;
+# para reativar, troque para True e rode o build de novo.
+CORRECAO_IA = False
+DICA_IA = """    <p class="dica-ia">🤖 <strong>Novo:</strong> terminou um exercício? Use <em>pedir correção à IA</em>: cole seu código e o site monta um pedido para você colar no Claude, ChatGPT ou Gemini. A IA diz se está certo e, se não estiver, onde e por que errou, sem entregar a resposta.</p>
+    """
 def bloco_exercicio(eid):
     opcional = eid.endswith("*")
     cod = eid.rstrip("*")
@@ -364,11 +369,8 @@ for i, a in enumerate(AULAS):
     {codigos}</section>
   <section id="exercicios"><h2>Exercícios da aula</h2>
     <p>Resolva pelo menos os {nobr} obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/{pdf}" download>caderno em PDF</a>.</p>
-    <p class="dica-ia">🤖 <strong>Novo:</strong> terminou um exercício? Use <em>pedir correção à IA</em>: cole seu código e o site monta um pedido para você colar no Claude, ChatGPT ou Gemini. A IA diz se está certo e, se não estiver, onde e por que errou, sem entregar a resposta.</p>
-    <ul class="ex-lista">{exs}</ul>
-    <script type="application/json" id="correcao-dados">{correcao}</script>
-    <script src="../../assets/js/correcao.js" defer></script>
-  </section>
+{dica_ia}<ul class="ex-lista">{exs}</ul>
+{correcao_js}  </section>
   <section id="quiz"><h2>Quiz da aula</h2>
     <p>Teste o que ficou da aula com {nquiz} perguntas de múltipla escolha, verdadeiro ou falso e leitura de código. Cada resposta vem com a explicação.</p>
     <p><a class="botao primario" href="../../quiz.html#aula-{n}">Fazer o quiz da aula {n} →</a></p>
@@ -398,7 +400,10 @@ for i, a in enumerate(AULAS):
 </div>
 """.format(n=n, tot=len(AULAS), titulo=html.escape(a["titulo"]), desc=html.escape(a["descricao"]), nobr=len(obr),
            nopc=(" + %d opcionais" % opc) if opc else "", lista_tema=html.escape(a["lista"]["tema"]), pdf=a["lista"]["pdf"],
-           nquiz=sum(1 for q in QUIZ if q["aula"] == n), vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs, correcao=correcao, nav_ant=nav_ant, nav_prox=nav_prox)
+           nquiz=sum(1 for q in QUIZ if q["aula"] == n), vimos=vimos, frase=html.escape(a["frase"]), codigos=codigos, exs=exs,
+           dica_ia=DICA_IA if CORRECAO_IA else "",
+           correcao_js=('    <script type="application/json" id="correcao-dados">%s</script>\n    <script src="../../assets/js/correcao.js" defer></script>\n' % correcao) if CORRECAO_IA else "",
+           nav_ant=nav_ant, nav_prox=nav_prox)
     gravar(caminho, cabecalho(raiz, "Aula %s · %s · Lógica com Java" % (n, a["titulo"]), a["descricao"], "logica-java/index.html", caminho,
                               ' data-aula="aula-%s"' % n) + corpo + rodape(raiz))
 
