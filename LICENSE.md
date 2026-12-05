@@ -4,7 +4,7 @@ Este repositório usa duas licenças, conforme o tipo de material.
 
 ## Conteúdo didático: CC BY-NC-SA 4.0
 
-Textos, slides, exercícios, quiz, cadernos em PDF e imagens criadas para o curso
+Textos, slides, exercícios, quiz, cadernos de exercícios e tutorial de instalação em PDF (todos de autoria de Rodrigo Lyra) e imagens criadas para o curso
 estão licenciados sob a **Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)**.
 
 Você pode copiar, adaptar e compartilhar o material, desde que:
