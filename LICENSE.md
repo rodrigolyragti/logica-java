@@ -18,12 +18,13 @@ Texto completo da licença: https://creativecommons.org/licenses/by-nc-sa/4.0/le
 ## Código: MIT
 
 O código-fonte do site (`_fonte/build.py`, `assets/js/` e `assets/css/`) está
-licenciado sob a licença MIT. Veja o arquivo [LICENSE-MIT](LICENSE-MIT).
+licenciado sob a licença MIT. Veja o arquivo [CODIGO-MIT.txt](CODIGO-MIT.txt).
 
 ## O que não está coberto por estas licenças
 
 - **Marcas da Treina Recife** (logotipos em `assets/img/`) pertencem à Treina Recife
-  e só podem ser usadas com autorização dela.
+  e são usadas aqui com autorização da instituição. Quem reutilizar este material
+  precisa de autorização própria da Treina Recife para usar as marcas.
 - **Foto do professor** (`assets/img/rodrigo.png`): todos os direitos reservados.
 - **Fontes** (Poppins, Caveat e JetBrains Mono, em `assets/fonts/`) seguem as
   licenças próprias de cada fonte (SIL Open Font License 1.1).

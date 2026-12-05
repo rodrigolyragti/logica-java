@@ -34,5 +34,5 @@ python _fonte/build.py
 ## Licença
 
 - Conteúdo didático (textos, slides, exercícios e PDFs): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br)
-- Código do site (`build.py`, JS e CSS): [MIT](LICENSE-MIT)
+- Código do site (`build.py`, JS e CSS): [MIT](CODIGO-MIT.txt)
 - Marcas da Treina Recife, foto do professor e fontes não estão incluídas nessas licenças. Detalhes em [LICENSE.md](LICENSE.md).
