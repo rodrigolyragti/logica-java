@@ -25,6 +25,10 @@ licenciado sob a licença MIT. Veja o arquivo [CODIGO-MIT.txt](CODIGO-MIT.txt).
 - **Marcas da Treina Recife** (logotipos em `assets/img/`) pertencem à Treina Recife
   e são usadas aqui com autorização da instituição. Quem reutilizar este material
   precisa de autorização própria da Treina Recife para usar as marcas.
+- **Frase de abertura dos cadernos em PDF** ("Cada exercício de lógica é um degrau
+  na escada do conhecimento…"): é de autoria do Prof. Rogério Aguiar e aparece
+  citada com crédito. Os cadernos são de autoria de Rodrigo Lyra; a frase não
+  entra na licença CC BY-NC-SA.
 - **Foto do professor** (`assets/img/rodrigo.png`): todos os direitos reservados.
 - **Fontes** (Poppins, Caveat e JetBrains Mono, em `assets/fonts/`) seguem as
   licenças próprias de cada fonte (SIL Open Font License 1.1).
