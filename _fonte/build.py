@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gera o site do curso Lógica de Programação com Java.
+"""Gera a página de apoio às aulas de Lógica de Programação com Java.
 
 Como usar (precisa do Python 3 instalado):
     python _fonte/build.py
