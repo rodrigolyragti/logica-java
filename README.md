@@ -10,6 +10,7 @@ Página de apoio às aulas de **Lógica de Programação com Java** que o Prof. 
 
 - Página de cada aula com resumo, código e exercícios (com marcação de progresso)
 - Slides em HTML: ← → para navegar, F tela cheia, Ctrl+P para salvar em PDF
+- Quiz com perguntas de cada aula, com correção e explicação
 - Instalação do ambiente (JDK 25 + VS Code)
 - Cadernos de exercícios em PDF, glossário e resumo da sintaxe
 - Tema claro, escuro ou igual ao do sistema

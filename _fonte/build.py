@@ -366,7 +366,8 @@ for i, a in enumerate(AULAS):
     <ul class="vimos">{vimos}</ul></section>
   <section id="codigo"><h2>Código da aula</h2>
     <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
-    {codigos}</section>
+    {codigos}
+    <p><a class="botao secundario" href="https://github.com/rodrigolyragti/logica-java-exemplos/tree/main/src/main/java/aula{n}" rel="noopener">Ver o código da aula {n} no GitHub</a></p></section>
   <section id="exercicios"><h2>Exercícios da aula</h2>
     <p>Resolva pelo menos os {nobr} obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/{pdf}" download>caderno em PDF</a>.</p>
 {dica_ia}<ul class="ex-lista">{exs}</ul>
@@ -374,6 +375,12 @@ for i, a in enumerate(AULAS):
   <section id="quiz"><h2>Quiz da aula</h2>
     <p>Teste o que ficou da aula com {nquiz} perguntas de múltipla escolha, verdadeiro ou falso e leitura de código. Cada resposta vem com a explicação.</p>
     <p><a class="botao primario" href="../../quiz.html#aula-{n}">Fazer o quiz da aula {n} →</a></p>
+  </section>
+  <section id="roteiro"><h2>Roteiro para resolver um exercício</h2>
+    <p>Use os três passos em todo exercício. Eles evitam começar a programar sem saber aonde chegar.</p>
+    <ol><li><strong>Análise: entenda o problema.</strong> O que entra (dados)? O que sai (resultado)? Quais são as regras? Use a tabela de teste do caderno como exemplo.</li>
+    <li><strong>Construção: planeje e programe.</strong> Escreva os passos em português, depois decida: vai precisar de decisão (<code>if</code>, <code>switch</code>)? De repetição (<code>for</code>, <code>while</code>)? Quais variáveis?</li>
+    <li><strong>Teste: confira e corrija.</strong> Rode com os valores da tabela, depois com casos limite (0, negativos, o maior valor) e com entradas estranhas. Corrigiu? Teste de novo.</li></ol>
   </section>
   <section id="travou"><h2>Travou? Faça nesta ordem</h2>
     <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
@@ -395,7 +402,7 @@ for i, a in enumerate(AULAS):
   </div>
   <div class="painel"><h3>Nesta página</h3><ol>
     <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
-    <li><a href="#exercicios">Exercícios</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#roteiro">Roteiro</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
 </aside>
 </div>
 """.format(n=n, tot=len(AULAS), titulo=html.escape(a["titulo"]), desc=html.escape(a["descricao"]), nobr=len(obr),
@@ -409,4 +416,23 @@ for i, a in enumerate(AULAS):
 
     # slides
     gravar("logica-java/aula-%s/slides.html" % n, montar_slides(a, raiz))
+
+# ---------- página 404, sitemap e robots ----------
+# A 404 pode aparecer em qualquer endereço do site, por isso usa caminhos absolutos.
+RAIZ_ABS = "/" + URL.split("/", 3)[3].strip("/") + "/" if URL.count("/") >= 3 else "/"
+corpo_404 = """<section class="cab-aula"><div class="container"><div>
+<span class="etiqueta">página não encontrada</span>
+<h1>Ops! Esta página não existe</h1>
+<p>O endereço pode ter mudado ou ter sido digitado com algum erro. Use os botões abaixo para voltar.</p>
+<div class="acoes">
+  <a class="botao primario" href="{r}index.html">Ir para o início</a>
+  <a class="botao secundario" href="{r}logica-java/index.html">Ver as aulas</a>
+  <a class="botao secundario" href="{r}exercicios.html">Exercícios</a>
+</div></div></div></section>
+""".format(r=RAIZ_ABS)
+gravar("404.html", cabecalho(RAIZ_ABS, "Página não encontrada · Lógica com Java", "Página não encontrada.", "", "404.html").replace('<link rel="canonical" href="%s/404.html">\n' % URL, '<meta name="robots" content="noindex">\n') + corpo_404 + rodape(RAIZ_ABS))
+
+paginas_mapa = ["", "instalacao.html", "logica-java/", "exercicios.html", "quiz.html", "recursos.html"] + ["logica-java/aula-%s/" % a["num"] for a in AULAS]
+gravar("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+       "".join("  <url><loc>%s/%s</loc></url>\n" % (URL, c) for c in paginas_mapa) + "</urlset>\n")
 print("pronto.")

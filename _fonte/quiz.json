@@ -1430,6 +1430,127 @@
   "why": "O acumulador soma 1 + 2 + 3 + 4 = 10."
  },
  {
+  "aula": "03",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "O laço começa em 10 e diminui 3 a cada volta: 10, 7, 4, 1. Com i = -2 a condição i > 0 é falsa e o laço para.",
+  "code": "for (int i = 10; i > 0; i -= 3) {\n    System.out.print(i + \" \");\n}",
+  "opts": [
+   "10 7 4 1 ",
+   "10 7 4 ",
+   "10 7 4 1 -2 ",
+   "9 6 3 "
+  ],
+  "a": 0
+ },
+ {
+  "aula": "03",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "cont é um contador: soma 1 para cada número par entre 1 e 10 (2, 4, 6, 8 e 10).",
+  "code": "int cont = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) {\n        cont++;\n    }\n}\nSystem.out.println(cont);",
+  "opts": [
+   "10",
+   "5",
+   "4",
+   "6"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Qual é a principal diferença entre while e do-while?",
+  "why": "O do-while testa a condição no fim, então o bloco roda pelo menos uma vez. O while testa antes e pode não rodar nenhuma vez.",
+  "opts": [
+   "O do-while executa o bloco pelo menos uma vez",
+   "O while executa o bloco pelo menos uma vez",
+   "O do-while não aceita condição",
+   "Não há diferença"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "03",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "continue pula o restante da volta em que i vale 3, mas o laço segue com 4 e 5.",
+  "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        continue;\n    }\n    System.out.print(i);\n}",
+  "opts": [
+   "12",
+   "1245",
+   "12345",
+   "345"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "break encerra o laço inteiro quando i vale 3, antes de imprimir.",
+  "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        break;\n    }\n    System.out.print(i);\n}",
+  "opts": [
+   "12",
+   "1245",
+   "123",
+   "12345"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "03",
+  "tipo": "vf",
+  "q": "Um acumulador de soma deve começar com 0, e um acumulador de multiplicação (como no fatorial) deve começar com 1.",
+  "why": "Verdadeiro. 0 é o elemento neutro da soma e 1 é o da multiplicação. Começar o fatorial em 0 daria sempre 0.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "03",
+  "tipo": "code",
+  "q": "Quantas vezes \"*\" é impresso?",
+  "why": "Para cada uma das 3 voltas do laço externo, o interno roda 4 vezes: 3 × 4 = 12.",
+  "code": "for (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 4; j++) {\n        System.out.print(\"*\");\n    }\n}",
+  "opts": [
+   "7",
+   "3",
+   "4",
+   "12"
+  ],
+  "a": 3
+ },
+ {
+  "aula": "03",
+  "tipo": "mc",
+  "q": "Qual laço é mais indicado para pedir uma nota até o usuário digitar um valor entre 0 e 10?",
+  "why": "A leitura precisa acontecer pelo menos uma vez antes de testar, que é exatamente o que o do-while faz.",
+  "opts": [
+   "for",
+   "do-while",
+   "for-each",
+   "switch"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "03",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "fat acumula a multiplicação: 1 × 2 × 3 × 4 = 24, que é o fatorial de 4.",
+  "code": "int fat = 1;\nfor (int i = 2; i <= 4; i++) {\n    fat *= i;\n}\nSystem.out.println(fat);",
+  "opts": [
+   "10",
+   "8",
+   "24",
+   "4"
+  ],
+  "a": 2
+ },
+ {
   "aula": "04",
   "tipo": "mc",
   "q": "Como converter a String \"42\" para int?",
@@ -1837,6 +1958,151 @@
   "why": "Arrays numéricos criados com new começam com 0 em todas as posições."
  },
  {
+  "aula": "05",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "length é a quantidade de posições do array: 4. O último índice é length - 1, ou seja, 3.",
+  "code": "int[] v = {4, 8, 15, 16};\nSystem.out.println(v.length);",
+  "opts": [
+   "3",
+   "4",
+   "16",
+   "5"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "05",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "v.length - 1 é o último índice válido (3), que guarda o 16.",
+  "code": "int[] v = {4, 8, 15, 16};\nSystem.out.println(v[v.length - 1]);",
+  "opts": [
+   "4",
+   "15",
+   "16",
+   "erro"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "05",
+  "tipo": "mc",
+  "q": "Qual valor um array de String recém-criado com new String[3] guarda em cada posição?",
+  "why": "Arrays de objetos, como String, começam com null em todas as posições. Arrays de int começam com 0.",
+  "opts": [
+   "\"\" (texto vazio)",
+   "0",
+   "null",
+   "\" \""
+  ],
+  "a": 2
+ },
+ {
+  "aula": "05",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "maior começa com o primeiro valor e é trocado sempre que aparece um número maior. O resultado é 9.",
+  "code": "int[] v = {5, 3, 9, 1};\nint maior = v[0];\nfor (int n : v) {\n    if (n > maior) {\n        maior = n;\n    }\n}\nSystem.out.println(maior);",
+  "opts": [
+   "5",
+   "9",
+   "1",
+   "18"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "05",
+  "tipo": "vf",
+  "q": "No for-each (for (int n : v)), a variável n guarda o índice de cada posição.",
+  "why": "Falso. No for-each, n recebe o VALOR de cada posição. Quando precisar do índice, use o for com contador.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "05",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "O laço começa no último índice (2) e vai até o 0, mostrando o array de trás para frente.",
+  "code": "int[] v = {1, 2, 3};\nfor (int i = v.length - 1; i >= 0; i--) {\n    System.out.print(v[i]);\n}",
+  "opts": [
+   "123",
+   "321",
+   "32",
+   "21"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "05",
+  "tipo": "mc",
+  "q": "Qual linha cria um array já preenchido com as notas 7.5, 8.0 e 6.5?",
+  "why": "Com valores conhecidos, basta listá-los entre chaves. O tamanho (3) é calculado automaticamente.",
+  "opts": [
+   "double[] notas = {7.5, 8.0, 6.5};",
+   "double notas = [7.5, 8.0, 6.5];",
+   "double[] notas = new double(7.5, 8.0, 6.5);",
+   "double[3] notas = {7.5, 8.0, 6.5};"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "05",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "As posições não preenchidas de um array int valem 0. A soma é 0 + 5 + 0 = 5.",
+  "code": "int[] v = new int[3];\nv[1] = 5;\nSystem.out.println(v[0] + v[1] + v[2]);",
+  "opts": [
+   "5",
+   "erro",
+   "0",
+   "515"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "05",
+  "tipo": "mc",
+  "q": "Qual método mostra o conteúdo de um array int no formato [1, 2, 3]?",
+  "why": "Arrays.toString (de java.util.Arrays) monta o texto com os valores. println(v) mostra só um código interno, como [I@1b6d3586.",
+  "opts": [
+   "System.out.println(v)",
+   "Arrays.toString(v)",
+   "v.toString()",
+   "v.show()"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "05",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "É a troca com variável auxiliar: o primeiro e o último elementos trocam de lugar.",
+  "code": "int[] v = {3, 8, 2};\nint aux = v[0];\nv[0] = v[2];\nv[2] = aux;\nSystem.out.println(v[0] + \" \" + v[2]);",
+  "opts": [
+   "3 2",
+   "2 3",
+   "2 2",
+   "3 3"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "05",
+  "tipo": "vf",
+  "q": "Para contar quantos elementos de um array são maiores que a média, é preciso percorrer o array duas vezes: uma para calcular a média e outra para contar.",
+  "why": "Verdadeiro. A média só fica pronta depois de somar todos os valores; só então dá para comparar cada um com ela.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
   "aula": "06",
   "tipo": "mc",
   "q": "Qual declaração cria corretamente uma lista de números inteiros?",
@@ -1940,6 +2206,165 @@
   ],
   "a": 0,
   "why": "contains() responde true ou false. Quem retorna -1 quando não encontra é indexOf()."
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "add(0, \"C\") insere na posição 0 e empurra os outros elementos uma posição para a direita.",
+  "code": "ArrayList<String> l = new ArrayList<>();\nl.add(\"A\");\nl.add(\"B\");\nl.add(0, \"C\");\nSystem.out.println(l);",
+  "opts": [
+   "[A, B, C]",
+   "[C, A, B]",
+   "[C, B]",
+   "[A, C, B]"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "remove(1) remove pela POSIÇÃO: sai o elemento do índice 1, a \"Bia\".",
+  "code": "ArrayList<String> l = new ArrayList<>();\nl.add(\"Ana\");\nl.add(\"Bia\");\nl.add(\"Caio\");\nl.remove(1);\nSystem.out.println(l);",
+  "opts": [
+   "[Ana, Caio]",
+   "[Bia, Caio]",
+   "[Ana, Bia]",
+   "[Caio]"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "indexOf devolve -1 quando o elemento não está na lista.",
+  "code": "ArrayList<String> l = new ArrayList<>();\nl.add(\"Ana\");\nl.add(\"Bia\");\nSystem.out.println(l.indexOf(\"Caio\"));",
+  "opts": [
+   "0",
+   "2",
+   "-1",
+   "null"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "06",
+  "tipo": "mc",
+  "q": "Qual tipo deve ir entre < > para criar uma lista de números com casas decimais?",
+  "why": "ArrayList só guarda objetos, então usamos a classe wrapper Double em vez do primitivo double.",
+  "opts": [
+   "double",
+   "Double",
+   "float",
+   "decimal"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "06",
+  "tipo": "vf",
+  "q": "Ao remover um elemento do meio de um ArrayList, os elementos seguintes mudam de índice.",
+  "why": "Verdadeiro. A lista se reorganiza: quem estava depois anda uma posição para a esquerda.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "O for-each percorre a lista somando 10 + 20 + 30.",
+  "code": "ArrayList<Integer> l = new ArrayList<>();\nl.add(10);\nl.add(20);\nl.add(30);\nint soma = 0;\nfor (int n : l) {\n    soma += n;\n}\nSystem.out.println(soma);",
+  "opts": [
+   "60",
+   "3",
+   "30",
+   "102030"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "06",
+  "tipo": "mc",
+  "q": "Qual método troca o elemento da posição 2 por \"Duda\"?",
+  "why": "set substitui o elemento da posição. add(2, ...) inseriria um novo elemento e empurraria os outros.",
+  "opts": [
+   "lista.add(2, \"Duda\")",
+   "lista.set(2, \"Duda\")",
+   "lista.put(2, \"Duda\")",
+   "lista[2] = \"Duda\""
+  ],
+  "a": 1
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "Uma lista recém-criada tem tamanho 0, então isEmpty() devolve true.",
+  "code": "ArrayList<String> l = new ArrayList<>();\nSystem.out.println(l.size() + \" \" + l.isEmpty());",
+  "opts": [
+   "0 true",
+   "0 false",
+   "null true",
+   "erro"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "06",
+  "tipo": "mc",
+  "q": "Em qual situação um array é melhor que um ArrayList?",
+  "why": "Com tamanho fixo e conhecido, o array é simples e direto. Quando a quantidade muda, o ArrayList é mais prático.",
+  "opts": [
+   "Quando não se sabe quantos itens virão",
+   "Quando o número de itens é fixo e conhecido, como os 12 meses do ano",
+   "Quando é preciso remover itens",
+   "Quando é preciso usar contains"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual erro acontece ao executar este código?",
+  "why": "A lista só tem o índice 0. Pedir get(1) gera IndexOutOfBoundsException ao executar.",
+  "code": "ArrayList<String> l = new ArrayList<>();\nl.add(\"Ana\");\nSystem.out.println(l.get(1));",
+  "opts": [
+   "Imprime null",
+   "Imprime \"Ana\"",
+   "IndexOutOfBoundsException",
+   "Erro de compilação"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "06",
+  "tipo": "vf",
+  "q": "Para remover vários elementos de um ArrayList dentro de um for, é mais seguro percorrer a lista de trás para frente.",
+  "why": "Verdadeiro. Percorrendo de trás para frente, a remoção não desloca os elementos que ainda vão ser verificados.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "06",
+  "tipo": "code",
+  "q": "Qual é a saída?",
+  "why": "remove(\"Ana\") remove pelo valor. Depois disso, \"Bia\" passa a ocupar a posição 0.",
+  "code": "ArrayList<String> l = new ArrayList<>();\nl.add(\"Ana\");\nl.add(\"Bia\");\nl.remove(\"Ana\");\nSystem.out.println(l.get(0));",
+  "opts": [
+   "Ana",
+   "Bia",
+   "null",
+   "erro"
+  ],
+  "a": 1
  },
  {
   "aula": "07",
@@ -2092,6 +2517,112 @@
   "opts": [
    "Verdadeiro",
    "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "quadrado(3) devolve 9 e quadrado(2) devolve 4. A soma é 13.",
+  "code": "public static void main(String[] args) {\n    System.out.println(quadrado(3) + quadrado(2));\n}\n\nstatic int quadrado(int n) {\n    return n * n;\n}",
+  "opts": [
+   "13",
+   "10",
+   "32",
+   "25"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "Qual cabeçalho declara um método que recebe um nome e uma idade e não devolve nada?",
+  "why": "void indica que não há retorno. Cada parâmetro tem tipo e nome, separados por vírgula.",
+  "opts": [
+   "static void cadastrar(String nome, int idade)",
+   "static cadastrar(String nome, int idade)",
+   "static String cadastrar(nome, idade)",
+   "void static cadastrar(String nome; int idade)"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "O método recebe uma CÓPIA do valor. Mudar o parâmetro x não muda a variável x do main. Para usar o dobro, o método precisaria de return.",
+  "code": "public static void main(String[] args) {\n    int x = 5;\n    dobrar(x);\n    System.out.println(x);\n}\n\nstatic void dobrar(int x) {\n    x = x * 2;\n}",
+  "opts": [
+   "10",
+   "5",
+   "0",
+   "erro de compilação"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "07",
+  "tipo": "vf",
+  "q": "Um método void pode usar return; (sem valor) para encerrar antes do fim.",
+  "why": "Verdadeiro. Em um método void, return; sem valor encerra o método naquele ponto.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "Qual é a vantagem principal de colocar um cálculo em um método?",
+  "why": "Reaproveitamento e manutenção: a regra fica num lugar só e pode ser chamada quantas vezes for preciso.",
+  "opts": [
+   "O programa fica mais rápido",
+   "O cálculo é escrito uma vez e reaproveitado; se a regra mudar, muda num lugar só",
+   "O método dispensa o main",
+   "O código fica mais longo e detalhado"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "m começa com 4, troca para 9 porque b é maior e continua 9, porque c (2) é menor.",
+  "code": "public static void main(String[] args) {\n    System.out.println(maior(4, 9, 2));\n}\n\nstatic int maior(int a, int b, int c) {\n    int m = a;\n    if (b > m) m = b;\n    if (c > m) m = c;\n    return m;\n}",
+  "opts": [
+   "4",
+   "2",
+   "9",
+   "15"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "Na chamada media(notas), em que notas é um double[], como deve ser o parâmetro do método?",
+  "why": "O parâmetro precisa ser do mesmo tipo do argumento: double[]. O nome do parâmetro pode ser outro.",
+  "opts": [
+   "static double media(double notas)",
+   "static double media(double[] v)",
+   "static double media(notas[])",
+   "static double media(double v[3])"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "A própria comparação n > 0 já é o valor boolean devolvido: false para -3 e true para 8.",
+  "code": "public static void main(String[] args) {\n    System.out.println(ehPositivo(-3) + \" \" + ehPositivo(8));\n}\n\nstatic boolean ehPositivo(int n) {\n    return n > 0;\n}",
+  "opts": [
+   "false true",
+   "true false",
+   "-3 8",
+   "false false"
   ],
   "a": 0
  }
