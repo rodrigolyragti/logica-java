@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 07 · Métodos (funções) · Lógica com Java</title>
+<meta name="description" content="Quando o mesmo trecho aparece várias vezes, ele ganha um nome. Criar métodos com e sem parâmetros, devolver resultados com return e organizar o programa em partes pequenas e reaproveitáveis.">
+<meta name="author" content="Prof. Rodrigo Lyra">
+<meta name="theme-color" content="#032a77">
+<link rel="canonical" href="https://rodrigolyragti.github.io/logica-java/logica-java/aula-07/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula 07 · Métodos (funções) · Lógica com Java">
+<meta property="og:description" content="Quando o mesmo trecho aparece várias vezes, ele ganha um nome. Criar métodos com e sem parâmetros, devolver resultados com return e organizar o programa em partes pequenas e reaproveitáveis.">
+<meta property="og:image" content="https://rodrigolyragti.github.io/logica-java/assets/img/og.png">
+<meta property="og:image:alt" content="Lógica de Programação com Java · Prof. Rodrigo Lyra · Treina Recife">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body data-aula="aula-07">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="../../index.html"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <span>Lógica com Java<small>Prof. Rodrigo Lyra · Treina Recife</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Principal"><a href="../../index.html">Início</a><a href="../../instalacao.html">Instalação</a><a href="../../logica-java/index.html" aria-current="page">Aulas</a><a href="../../exercicios.html">Exercícios</a><a href="../../quiz.html">Quiz</a><a href="../../recursos.html">Recursos</a></nav>
+    <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="cab-aula"><div class="container"><div>
+  <div class="migalhas"><a href="../index.html">Lógica com Java</a> · aula 07 de 7</div>
+  <h1>Métodos (funções)</h1>
+  <p>Quando o mesmo trecho aparece várias vezes, ele ganha um nome. Criar métodos com e sem parâmetros, devolver resultados com return e organizar o programa em partes pequenas e reaproveitáveis.</p>
+  <div class="meta"><span>6 exercícios + 2 opcionais</span><span>slides em HTML</span><span>Métodos</span></div>
+  <div class="acoes">
+    <a class="botao primario" href="slides.html">▶ Abrir os slides</a>
+    <a class="botao secundario" href="#exercicios">Exercícios da aula</a>
+    <a class="botao secundario" href="../../quiz.html#aula-07">Quiz da aula</a>
+    <a class="botao secundario" href="#codigo">Código da aula</a>
+    <a class="botao secundario" href="../../downloads/07_Metodos.pdf" download>Caderno completo (PDF)</a>
+  </div></div>
+  <div class="ilustra"><img src="../../assets/img/aulas/aula-07.svg" alt=""></div>
+</div></section>
+<div class="container layout-aula">
+<div class="conteudo">
+  <section id="vimos"><h2>O que vimos na aula</h2>
+    <div class="frase"><span class="lamp">💡</span><div><strong>Em uma frase</strong><p>Um método é o botão “pipoca” do micro-ondas: alguém programou os passos uma vez, e você só aperta o botão quando precisa.</p></div></div>
+    <ul class="vimos"><li>Método é um bloco de código com nome: escrevemos uma vez e chamamos quantas vezes quiser</li><li>Fica dentro da classe e fora do <code>main</code>; por enquanto, sempre com <code>static</code></li><li><code>void</code>: o método executa uma tarefa e não devolve nada</li><li><b>Parâmetros</b> recebem os valores enviados na chamada (os <b>argumentos</b>), na mesma ordem e tipo</li><li>Com retorno: o tipo antes do nome (<code>int</code>, <code>double</code>, <code>boolean</code>, <code>String</code>) e o <code>return</code> devolvem o resultado</li><li>O <code>return</code> encerra o método na hora; cada caminho de um <code>if</code> precisa do seu</li><li>Escopo: o método não enxerga as variáveis do <code>main</code>; tudo passa por parâmetros e retorno</li><li>Arrays, <code>ArrayList</code>, <code>String</code> e até o <code>Scanner</code> podem ser parâmetros</li></ul></section>
+  <section id="codigo"><h2>Código da aula</h2>
+    <p>Os exemplos feitos em sala. Clique em <em>copiar</em>, cole no VS Code e rode. O nome do arquivo precisa ser igual ao nome da classe (ex.: <code>Main.java</code>).</p>
+    <h3>Primeiros métodos: void, com e sem parâmetros</h3>
+<pre><code>public class Moldura {
+    public static void main(String[] args) {
+        linha();
+        saudar(&quot;Ana&quot;);
+        linha();
+    }
+
+    // void sem parâmetros: faz sempre a mesma coisa
+    static void linha() {
+        for (int i = 0; i &lt; 30; i++) {
+            System.out.print(&quot;-&quot;);
+        }
+        System.out.println();
+    }
+
+    // void com parâmetro: usa o valor recebido
+    static void saudar(String nome) {
+        System.out.println(&quot;Olá, &quot; + nome + &quot;!&quot;);
+    }
+}</code></pre>
+<h3>Métodos com retorno</h3>
+<pre><code>import java.util.Scanner;
+
+public class Notas {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Nota 1: &quot;);
+        double n1 = sc.nextDouble();
+        System.out.print(&quot;Nota 2: &quot;);
+        double n2 = sc.nextDouble();
+
+        double m = media(n1, n2);
+        System.out.println(&quot;Média: &quot; + m + &quot; - &quot; + situacao(m));
+        sc.close();
+    }
+
+    static double media(double n1, double n2) {
+        return (n1 + n2) / 2;
+    }
+
+    static String situacao(double media) {
+        if (media &gt;= 7) {
+            return &quot;Aprovado&quot;;
+        } else if (media &gt;= 5) {
+            return &quot;Recuperação&quot;;
+        }
+        return &quot;Reprovado&quot;;
+    }
+}</code></pre>
+<h3>Calculadora organizada em métodos</h3>
+<pre><code>import java.util.Scanner;
+
+public class Calculadora {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int opcao;
+        do {
+            System.out.println(&quot;1 Somar | 2 Subtrair | 3 Multiplicar | 4 Dividir | 0 Sair&quot;);
+            opcao = sc.nextInt();
+            if (opcao &gt;= 1 &amp;&amp; opcao &lt;= 4) {
+                System.out.print(&quot;Dois números: &quot;);
+                double a = sc.nextDouble();
+                double b = sc.nextDouble();
+                double r;
+                switch (opcao) {
+                    case 1: r = somar(a, b); break;
+                    case 2: r = subtrair(a, b); break;
+                    case 3: r = multiplicar(a, b); break;
+                    default: r = dividir(a, b);
+                }
+                if (Double.isNaN(r)) {
+                    System.out.println(&quot;Divisão por zero não permitida&quot;);
+                } else {
+                    System.out.println(&quot;Resultado: &quot; + r);
+                }
+            }
+        } while (opcao != 0);
+        sc.close();
+    }
+
+    static double somar(double a, double b) { return a + b; }
+    static double subtrair(double a, double b) { return a - b; }
+    static double multiplicar(double a, double b) { return a * b; }
+
+    static double dividir(double a, double b) {
+        if (b == 0) {
+            return Double.NaN; // &quot;não é um número&quot;: sinaliza o erro
+        }
+        return a / b;
+    }
+}</code></pre>
+</section>
+  <section id="exercicios"><h2>Exercícios da aula</h2>
+    <p>Resolva pelo menos os 6 obrigatórios. Os marcados com ★ são desafios opcionais. Não vale nota: a marcação serve só para você acompanhar seu progresso. Os testes de entrada e saída de cada exercício estão no <a href="../../downloads/07_Metodos.pdf" download>caderno em PDF</a>.</p>
+<ul class="ex-lista"><li class="ex" data-ex="EX238">
+  <div><span class="cod">EX238</span><strong>Saudação Personalizada</strong><p>Crie um método void saudar(String nome) que mostre a mensagem &quot;Olá, &lt;nome&gt;! Bem-vindo(a) à Treina Recife.&quot;. No main, leia o nome do usuário e chame o método passando o nome lido.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX240">
+  <div><span class="cod">EX240</span><strong>Dobro e Triplo</strong><p>Crie dois métodos que retornam um valor: int dobro(int n) e int triplo(int n). No main, leia um número inteiro e mostre o dobro e o triplo usando os métodos. Os métodos não devem imprimir nada, apenas retornar o resultado.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX242">
+  <div><span class="cod">EX242</span><strong>Maior de Dois Números</strong><p>Crie o método int maior(int a, int b) que retorne o maior entre os dois valores (se forem iguais, retorne qualquer um deles). No main, leia dois números inteiros e mostre o maior usando o método.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX244">
+  <div><span class="cod">EX244</span><strong>Situação do Aluno</strong><p>Crie o método String situacao(double media) que retorne &quot;Aprovado&quot; para média maior ou igual a 7, &quot;Recuperação&quot; para média maior ou igual a 5 e &quot;Reprovado&quot; nos demais casos. No main, leia a média do aluno e mostre a situação.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX246">
+  <div><span class="cod">EX246</span><strong>Área de Figuras</strong><p>Crie três métodos que retornam a área: areaQuadrado(double lado), areaRetangulo(double base, double altura) e areaCirculo(double raio) (use Math.PI). No main, leia o lado do quadrado, a base e a altura do retângulo e o raio do círculo, e mostre as três áreas com duas casas decimais.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX250">
+  <div><span class="cod">EX250</span><strong>Calculadora com Métodos</strong><p>Crie os métodos somar, subtrair, multiplicar e dividir, todos recebendo dois valores double e retornando o resultado. O método dividir deve retornar Double.NaN quando o divisor for zero. No main, repita um menu (1 – Somar, 2 – Subtrair, 3 – Multiplicar, 4 – Dividir, 0 – Sair) até que a opção 0 seja escolhida. Para as opções de 1 a 4, leia os dois números, chame o método e mostre o resultado ou a mensagem &quot;Divisão por zero não permitida&quot;.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX249*" data-opcional>
+  <div><span class="cod">EX249</span><strong>Primos até N</strong><span class="opc">★ opcional</span><p>Crie o método boolean ehPrimo(int n) que retorne true se n for primo (número maior que 1 divisível apenas por 1 e por ele mesmo). No main, leia um número N e mostre todos os números primos de 1 até N na mesma linha, separados por espaço.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li>
+<li class="ex" data-ex="EX256*" data-opcional>
+  <div><span class="cod">EX256</span><strong>Relatório da Turma</strong><span class="opc">★ opcional</span><p>Leia o nome e a média de alunos até que o nome seja &quot;FIM&quot;, guardando-os em dois ArrayLists paralelos. Reaproveite o método situacao do EX244 e crie também o método double mediaDaTurma(ArrayList&lt;Double&gt; medias). Ao final, mostre cada aluno com sua média e situação, e a média geral da turma com duas casas decimais.</p></div>
+  <div class="ex-acoes"><button class="marcar" type="button" aria-pressed="false">marcar como resolvido</button></div>
+</li></ul>
+  </section>
+  <section id="quiz"><h2>Quiz da aula</h2>
+    <p>Teste o que ficou da aula com 12 perguntas de múltipla escolha, verdadeiro ou falso e leitura de código. Cada resposta vem com a explicação.</p>
+    <p><a class="botao primario" href="../../quiz.html#aula-07">Fazer o quiz da aula 07 →</a></p>
+  </section>
+  <section id="travou"><h2>Travou? Faça nesta ordem</h2>
+    <ol><li><strong>Leia a primeira linha do erro.</strong> Ela diz o arquivo, a linha e o motivo (ex.: <code>';' expected</code> = faltou ponto e vírgula).</li>
+    <li><strong>Compare com o código da aula e com os slides.</strong> Quase sempre é uma chave, um ponto e vírgula ou uma letra maiúscula fora do lugar.</li>
+    <li><strong>Pergunte no grupo da turma.</strong> Mande o print do erro <em>e</em> do código. Explicar a dúvida já ajuda a resolver.</li></ol>
+  </section>
+  <section id="revisar"><h2>Slides para revisão</h2>
+    <p>Os slides são uma página web: use <kbd>→</kbd> e <kbd>←</kbd> para navegar, <kbd>F</kbd> para tela cheia. Para guardar em PDF, abra os slides e use <kbd>Ctrl</kbd> + <kbd>P</kbd> → “Salvar como PDF”.</p>
+    <p><a class="botao secundario" href="slides.html">Abrir os slides da aula 07</a></p>
+  </section>
+  <div class="nav-aulas"><a class="botao secundario" href="../aula-06/index.html">← Aula 06</a><a class="botao primario" href="../../recursos.html">Recursos do curso →</a></div>
+</div>
+<aside>
+  <div class="painel"><h3>Seu progresso</h3>
+    <p class="sem-js aviso-js">Ative o JavaScript para marcar seu progresso.</p>
+    <div class="com-js" hidden><div class="grande" data-contador>0 / 6</div>
+    <div class="progresso"><i data-barra></i></div>
+    <div class="status" data-status>Ainda não começou</div></div>
+  </div>
+  <div class="painel"><h3>Nesta página</h3><ol>
+    <li><a href="#vimos">O que vimos</a></li><li><a href="#codigo">Código da aula</a></li>
+    <li><a href="#exercicios">Exercícios</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#travou">Travou?</a></li><li><a href="#revisar">Slides</a></li></ol></div>
+</aside>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="esq"><img src="../../assets/img/treina-recife.png" alt="Treina Recife">
+      <div><strong>Lógica de Programação com Java</strong><br>Prof. Rodrigo Lyra · Treina Recife</div></div>
+    <div>Dúvidas? Pergunte no grupo da turma no WhatsApp.<br>
+      <a href="https://github.com/rodrigolyragti" rel="noopener">GitHub do professor</a> ·
+      <a href="https://www.instagram.com/treina_recife/" rel="noopener">@treina_recife</a> ·
+      <a href="https://treinarecife.com.br" rel="noopener">treinarecife.com.br</a></div>
+  </div>
+</footer>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

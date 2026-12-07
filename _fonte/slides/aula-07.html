@@ -1,0 +1,279 @@
+<section class="slide" data-rot="objetivos de hoje" data-titulo="Ao final desta aula, você vai…">
+  <div class="passos">
+    <div class="passo az"><span class="bola">{i:puzzle}</span><span>Entender por que dividir o programa em <b>métodos</b></span><span class="num">01</span></div>
+    <div class="passo vd"><span class="bola">{i:code}</span><span>Criar e chamar métodos <code>void</code></span><span class="num">02</span></div>
+    <div class="passo lj"><span class="bola">{i:in}</span><span>Enviar valores com <b>parâmetros</b></span><span class="num">03</span></div>
+    <div class="passo rx"><span class="bola">{i:out}</span><span>Devolver resultados com <code>return</code></span><span class="num">04</span></div>
+    <div class="passo vm"><span class="bola">{i:layers}</span><span>Organizar um programa inteiro em métodos</span><span class="num">05</span></div>
+  </div>
+</section>
+
+<section class="slide" data-rot="o problema" data-titulo="Copiar e colar não escala">
+  <div class="vs">
+    <div class="ruim"><h3>{i:x} Código repetido</h3>
+<pre><code>for (int i = 0; i &lt; 30; i++)
+    System.out.print("-");
+System.out.println();
+System.out.println("Relatório");
+for (int i = 0; i &lt; 30; i++)
+    System.out.print("-");
+System.out.println();</code></pre>
+      <p style="margin-top:14px">Mudou o tamanho da linha? Corrija em <b>todos</b> os lugares.</p></div>
+    <div class="bom"><h3>{i:check} Com um método</h3>
+<pre><code>linha();
+System.out.println("Relatório");
+linha();</code></pre>
+      <p style="margin-top:14px">A regra fica em <b>um lugar só</b>. Muda ali, muda em tudo.</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Você já usa métodos desde a aula 01: <code>println()</code>, <code>nextInt()</code>, <code>Math.pow()</code>, <code>length()</code>. Hoje vamos <b>criar os nossos</b>.</span></div>
+</section>
+
+<section class="slide" data-rot="analogia" data-titulo="O botão “pipoca” do micro-ondas">
+  <div class="g2">
+    <div class="card az"><span class="bola">{i:gear}</span><h3>Alguém programou uma vez</h3><p>Potência, tempo, pausa… os passos ficam guardados com um <b>nome</b>: “pipoca”.</p></div>
+    <div class="card lj"><span class="bola">{i:play}</span><h3>Você só aperta o botão</h3><p>Não precisa saber os passos. Chama pelo nome, <b>quantas vezes quiser</b>.</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:puzzle}</span><span><b>Método</b> = um bloco de código com nome, que executa uma tarefa. Em outras linguagens: <b>função</b>.</span></div>
+</section>
+
+<section class="slide" data-n="01" data-rot="anatomia" data-titulo="As partes de um método">
+  <div class="g64">
+<pre><code>static double media(double n1, double n2) {
+    return (n1 + n2) / 2;
+}</code></pre>
+    <table>
+      <tr><th>Parte</th><th>Significa</th></tr>
+      <tr><td><code>static</code></td><td>por enquanto, todo método nosso terá</td></tr>
+      <tr><td><code>double</code></td><td>tipo do que ele <b>devolve</b></td></tr>
+      <tr><td><code>media</code></td><td>nome (camelCase)</td></tr>
+      <tr><td><code>(double n1, …)</code></td><td><b>parâmetros</b>: o que ele recebe</td></tr>
+      <tr><td><code>return</code></td><td>devolve o resultado</td></tr>
+    </table>
+  </div>
+  <p class="pq suave">O <code>static</code> será explicado em POO. Aqui ele só permite chamar o método direto do <code>main</code>.</p>
+</section>
+
+<section class="slide" data-n="02" data-rot="void" data-titulo="Método que só executa uma tarefa">
+  <div class="g64">
+<pre><code>public class Moldura {
+    public static void main(String[] args) {
+        linha();                       // chamada
+        System.out.println("Lógica com Java");
+        linha();                       // de novo!
+    }
+
+    static void linha() {              // criação
+        for (int i = 0; i &lt; 30; i++) {
+            System.out.print("-");
+        }
+        System.out.println();
+    }
+}</code></pre>
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:box}</span><span><code>void</code> = “vazio”: não devolve nada</span></div>
+      <div class="passo lj"><span class="bola">{i:home}</span><span>Fica <b>dentro da classe</b> e <b>fora do</b> <code>main</code></span></div>
+      <div class="passo vd"><span class="bola">{i:play}</span><span>Para usar, escreva o nome com <code>()</code></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="03" data-rot="parâmetros" data-titulo="Enviando valores para o método">
+  <div class="g64">
+<pre><code>static void saudar(String nome) {   // parâmetro
+    System.out.println("Olá, " + nome + "!");
+}
+
+static void linha(char simbolo, int tamanho) {
+    for (int i = 0; i &lt; tamanho; i++) {
+        System.out.print(simbolo);
+    }
+    System.out.println();
+}
+
+// no main:
+saudar("Ana");          // argumento
+linha('*', 10);         // **********</code></pre>
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:in}</span><span><b>Parâmetro</b>: variável declarada no método</span></div>
+      <div class="passo lj"><span class="bola">{i:mail}</span><span><b>Argumento</b>: valor enviado na chamada</span></div>
+      <div class="passo vd"><span class="bola">{i:list}</span><span>Mesma <b>ordem</b> e mesmo <b>tipo</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide quiz" data-rot="quiz" data-titulo="O método é static void linha(char simbolo, int tamanho). Qual chamada compila?">
+  <div class="ops">
+    <button class="op" type="button">linha(10, '*');</button>
+    <button class="op" type="button" data-certa>linha('#', 5);</button>
+    <button class="op" type="button">linha("#", 5);</button>
+    <button class="op" type="button">linha('#');</button>
+  </div>
+  <div class="callout explica" hidden><span class="bola">{i:check}</span><span>Os argumentos seguem a ordem e o tipo dos parâmetros: primeiro um <code>char</code> (aspas simples), depois um <code>int</code>. Faltar argumento também não compila.</span></div>
+</section>
+
+<section class="slide" data-n="04" data-rot="return" data-titulo="Método que devolve um resultado">
+  <div class="vs">
+    <div class="ruim"><h3>{i:out} void: mostra</h3>
+<pre><code>static void mostrarDobro(int n) {
+    System.out.println(n * 2);
+}</code></pre>
+      <p style="margin-top:14px">Só serve para <b>imprimir</b>.</p></div>
+    <div class="bom"><h3>{i:check} return: devolve</h3>
+<pre><code>static int dobro(int n) {
+    return n * 2;
+}
+
+int d = dobro(7);            // 14
+if (dobro(x) &gt; 100) { … }   // serve para tudo</code></pre>
+      <p style="margin-top:14px">Quem chama decide o que fazer com o valor.</p></div>
+  </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>O tipo antes do nome (<code>int</code>, <code>double</code>, <code>boolean</code>, <code>String</code>) é o tipo do valor do <code>return</code>.</span></div>
+</section>
+
+<section class="slide" data-n="05" data-rot="passo a passo" data-titulo="Por onde o programa passa">
+  <div class="g2">
+<pre><code>public static void main(String[] args) {
+    double m = media(7, 8);
+    System.out.println(m);
+}
+
+static double media(double n1, double n2) {
+    return (n1 + n2) / 2;
+}</code></pre>
+    <div class="passos">
+      <div class="passo az fragmento"><span class="tx">O <code>main</code> chega em <code>media(7, 8)</code> e <b>pausa</b></span></div>
+      <div class="passo lj fragmento"><span class="tx">7 vai para <code>n1</code>, 8 vai para <code>n2</code></span></div>
+      <div class="passo vd fragmento"><span class="tx"><code>return</code> devolve 7.5 e o método termina</span></div>
+      <div class="passo rx fragmento"><span class="tx">O <code>main</code> continua: <code>m</code> recebe 7.5</span></div>
+    </div>
+  </div>
+  <div class="callout"><span class="bola">{i:alert}</span><span>O <code>return</code> encerra o método <b>na hora</b>: nada depois dele é executado.</span></div>
+</section>
+
+<section class="slide" data-n="06" data-rot="vários returns" data-titulo="Decisões dentro do método">
+  <div class="g2">
+<pre><code>static String situacao(double media) {
+    if (media &gt;= 7) {
+        return "Aprovado";
+    } else if (media &gt;= 5) {
+        return "Recuperação";
+    }
+    return "Reprovado";
+}
+
+static boolean ehPar(int n) {
+    return n % 2 == 0;
+}</code></pre>
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:branch}</span><span>Cada caminho precisa terminar em <code>return</code></span></div>
+      <div class="passo lj"><span class="bola">{i:alert}</span><span>Faltou um? Erro <code>missing return statement</code></span></div>
+      <div class="passo vd"><span class="bola">{i:check}</span><span><code>if (ehPar(x))</code>: o boolean vai direto no <code>if</code></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="07" data-rot="escopo" data-titulo="Cada variável vive no seu bloco">
+  <div class="g2">
+<pre><code>public static void main(String[] args) {
+    int x = 5;
+    dobrar();
+}
+
+static void dobrar() {
+    System.out.println(x * 2);   // ERRO!
+}</code></pre>
+    <div class="aviso" style="align-items:flex-start"><span class="bola">{i:lock}</span><span>O método <b>não enxerga</b> as variáveis do <code>main</code> (e vice-versa). O que precisa passar de um para o outro vai pelos <b>parâmetros</b> e volta pelo <b>return</b>.</span></div>
+  </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Correção: <code>static int dobro(int x) { return x * 2; }</code> e, no main, <code>dobro(x)</code>.</span></div>
+</section>
+
+<section class="slide quiz" data-rot="quiz" data-titulo="O que o código imprime?">
+<pre><code>static int soma(int a, int b) {
+    return a + b;
+    System.out.println("fim");
+}</code></pre>
+  <div class="ops">
+    <button class="op" type="button">a soma e depois “fim”</button>
+    <button class="op" type="button">só “fim”</button>
+    <button class="op" type="button">só a soma</button>
+    <button class="op" type="button" data-certa>nada: não compila</button>
+  </div>
+  <div class="callout explica" hidden><span class="bola">{i:check}</span><span>O <code>return</code> encerra o método, então a linha depois dele nunca roda. O Java acusa <code>unreachable statement</code> e não compila.</span></div>
+</section>
+
+<section class="slide" data-n="08" data-rot="coleções" data-titulo="Arrays e listas também viajam">
+  <div class="g64">
+<pre><code>static double media(double[] v) {
+    double soma = 0;
+    for (double x : v) {
+        soma += x;
+    }
+    return soma / v.length;
+}
+
+static int quantos(ArrayList&lt;String&gt; l) {
+    return l.size();
+}
+
+// no main:
+double m = media(notas);   // sem colchetes</code></pre>
+    <div class="card az"><span class="bola">{i:grid}</span><h3>Qualquer tipo serve</h3><p>Arrays, <code>ArrayList</code>, <code>String</code> e até o <code>Scanner</code> podem ser parâmetros. Na chamada vai só o <b>nome</b> da variável.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-n="09" data-rot="mão na massa" data-titulo="Lab: calculadora organizada">
+  <div class="g64">
+<pre><code>static double somar(double a, double b) {
+    return a + b;
+}
+static double dividir(double a, double b) {
+    if (b == 0) return Double.NaN; // erro
+    return a / b;
+}
+
+// no main, dentro do menu:
+double r = dividir(a, b);
+if (Double.isNaN(r)) {
+    System.out.println("Divisão por zero!");
+} else {
+    System.out.println("Resultado: " + r);
+}</code></pre>
+    <div class="card lj"><span class="bola">{i:star}</span><h3>Desafio</h3><p>Monte o menu com <code>do-while</code> e <code>switch</code> chamando os quatro métodos. É o <b>EX250</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-rot="boas práticas" data-titulo="Métodos bem escritos">
+  <div class="vs">
+    <div class="ruim"><h3>{i:x} Evite</h3><ul class="lista pq"><li>Nome vago: <code>fazer()</code>, <code>m1()</code></li><li>Um método que lê, calcula <b>e</b> imprime tudo</li><li>Método com retorno que também imprime o resultado</li></ul></div>
+    <div class="bom"><h3>{i:check} Prefira</h3><ul class="lista pq"><li>Verbo ou pergunta: <code>calcularMedia</code>, <code>ehPrimo</code></li><li><b>Um método, uma tarefa</b></li><li>Métodos pequenos que chamam outros métodos</li></ul></div>
+  </div>
+  <div class="callout"><span class="bola">{i:bulb}</span><span>Se o nome do método precisa de “e” (<code>lerECalcular</code>), provavelmente são dois métodos.</span></div>
+</section>
+
+<section class="slide" data-rot="revisão" data-titulo="Vire as cartas">
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">método</div><div class="verso">bloco de código com nome, chamado quando precisar</div></div></div>
+    <div class="virar"><div><div class="frente">void</div><div class="verso">o método não devolve nada</div></div></div>
+    <div class="virar"><div><div class="frente">parâmetro</div><div class="verso">variável que recebe um valor na chamada</div></div></div>
+    <div class="virar"><div><div class="frente">argumento</div><div class="verso">valor enviado na chamada</div></div></div>
+    <div class="virar"><div><div class="frente">return</div><div class="verso">devolve o resultado e encerra o método</div></div></div>
+    <div class="virar"><div><div class="frente">escopo</div><div class="verso">a variável só existe no bloco onde foi criada</div></div></div>
+    <div class="virar"><div><div class="frente">Double.NaN</div><div class="verso">“não é um número”: sinaliza erro</div></div></div>
+    <div class="virar"><div><div class="frente">static</div><div class="verso">por enquanto, em todo método nosso; POO explica</div></div></div>
+  </div>
+</section>
+
+<section class="slide secao">
+  <div class="num">🏆</div><h1>Fim do módulo<br>de Lógica!</h1><p>a base de tudo o que vem pela frente</p><div class="mao">Pense · Analise · Resolva · Conquiste</div>
+</section>
+
+<section class="slide" data-rot="para casa" data-titulo="Missão final">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola">{i:check}</span><span>Obrigatórios: <b>EX238, EX240, EX242, EX244, EX246, EX250</b></span></div>
+      <div class="passo lj"><span class="bola">{i:star}</span><span>Desafios ★: <b>EX249</b> (primos) e <b>EX256</b> (relatório da turma)</span></div>
+      <div class="passo vd"><span class="bola">{i:book}</span><span>Revise as aulas pelo site e termine os cadernos</span></div>
+    </div>
+    <div class="card navy"><span class="tag">a seguir</span><h3>SQL · Git · POO</h3><p>Em POO, os métodos ganham uma casa: as classes. Tudo o que vimos aqui continua valendo.</p></div>
+  </div>
+</section>

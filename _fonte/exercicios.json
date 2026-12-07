@@ -942,5 +942,85 @@
 "EX236": {
 "t": "Ranking de Pontuação",
 "body": "Leia o nome e a pontuação de jogadores até que o nome seja \"FIM\", guardando-os em dois ArrayLists paralelos. Ao final, mostre o ranking completo em ordem decrescente de pontuação (ao trocar duas pontuações de lugar, troque também os nomes) e destaque os 3 primeiros colocados."
+},
+"EX237": {
+"t": "Linha Separadora",
+"body": "Crie um método void chamado linha(), sem parâmetros, que imprima uma linha com 30 hífens. No main, chame o método antes e depois de mostrar o texto \"Lógica de Programação com Java\", formando uma moldura."
+},
+"EX238": {
+"t": "Saudação Personalizada",
+"body": "Crie um método void saudar(String nome) que mostre a mensagem \"Olá, <nome>! Bem-vindo(a) à Treina Recife.\". No main, leia o nome do usuário e chame o método passando o nome lido."
+},
+"EX239": {
+"t": "Linha Personalizada",
+"body": "Crie um método void linha(char simbolo, int tamanho) que imprima o símbolo recebido repetido a quantidade de vezes informada. No main, leia o símbolo e o tamanho e chame o método."
+},
+"EX240": {
+"t": "Dobro e Triplo",
+"body": "Crie dois métodos que retornam um valor: int dobro(int n) e int triplo(int n). No main, leia um número inteiro e mostre o dobro e o triplo usando os métodos. Os métodos não devem imprimir nada, apenas retornar o resultado."
+},
+"EX241": {
+"t": "Média de Três Notas",
+"body": "Crie o método double media(double n1, double n2, double n3) que retorne a média aritmética das três notas. No main, leia as três notas, chame o método e mostre a média com uma casa decimal."
+},
+"EX242": {
+"t": "Maior de Dois Números",
+"body": "Crie o método int maior(int a, int b) que retorne o maior entre os dois valores (se forem iguais, retorne qualquer um deles). No main, leia dois números inteiros e mostre o maior usando o método."
+},
+"EX243": {
+"t": "Par ou Ímpar",
+"body": "Crie o método boolean ehPar(int n) que retorne true se o número for par e false se for ímpar. No main, leia um número inteiro e, usando o retorno do método em um if, mostre se ele é par ou ímpar."
+},
+"EX244": {
+"t": "Situação do Aluno",
+"body": "Crie o método String situacao(double media) que retorne \"Aprovado\" para média maior ou igual a 7, \"Recuperação\" para média maior ou igual a 5 e \"Reprovado\" nos demais casos. No main, leia a média do aluno e mostre a situação."
+},
+"EX245": {
+"t": "Conversor de Temperatura",
+"body": "Crie os métodos double celsiusParaFahrenheit(double c) e double fahrenheitParaCelsius(double f). Fórmulas: F = C × 9 / 5 + 32 e C = (F − 32) × 5 / 9. No main, mostre o menu \"1 – Celsius para Fahrenheit\" e \"2 – Fahrenheit para Celsius\", leia a opção e a temperatura e mostre o resultado com uma casa decimal."
+},
+"EX246": {
+"t": "Área de Figuras",
+"body": "Crie três métodos que retornam a área: areaQuadrado(double lado), areaRetangulo(double base, double altura) e areaCirculo(double raio) (use Math.PI). No main, leia o lado do quadrado, a base e a altura do retângulo e o raio do círculo, e mostre as três áreas com duas casas decimais."
+},
+"EX247": {
+"t": "Leitura com Validação",
+"body": "Crie o método double lerNota(Scanner sc) que peça uma nota e repita a leitura, mostrando \"Nota inválida!\", enquanto o valor não estiver entre 0 e 10. Quando a nota for válida, o método deve retorná-la. No main, use o método para ler duas notas e mostre a média."
+},
+"EX248": {
+"t": "Fatorial com Método",
+"body": "Crie o método long fatorial(int n) que calcule e retorne o fatorial de n (lembre que 0! = 1). No main, leia um número N e mostre o fatorial de todos os números de 1 até N, um por linha."
+},
+"EX249": {
+"t": "Primos até N",
+"body": "Crie o método boolean ehPrimo(int n) que retorne true se n for primo (número maior que 1 divisível apenas por 1 e por ele mesmo). No main, leia um número N e mostre todos os números primos de 1 até N na mesma linha, separados por espaço."
+},
+"EX250": {
+"t": "Calculadora com Métodos",
+"body": "Crie os métodos somar, subtrair, multiplicar e dividir, todos recebendo dois valores double e retornando o resultado. O método dividir deve retornar Double.NaN quando o divisor for zero. No main, repita um menu (1 – Somar, 2 – Subtrair, 3 – Multiplicar, 4 – Dividir, 0 – Sair) até que a opção 0 seja escolhida. Para as opções de 1 a 4, leia os dois números, chame o método e mostre o resultado ou a mensagem \"Divisão por zero não permitida\"."
+},
+"EX251": {
+"t": "Média do Array",
+"body": "Crie os métodos double media(double[] v), que retorna a média dos valores do array, e int acimaDaMedia(double[] v, double m), que retorna quantos valores do array são maiores que m. No main, leia 4 notas em um array, chame os dois métodos e mostre os resultados."
+},
+"EX252": {
+"t": "Maior Valor e Sua Posição",
+"body": "Crie os métodos int maior(int[] v), que retorna o maior valor do array, e int posicaoDoMaior(int[] v), que retorna o índice da primeira ocorrência desse maior valor. No main, leia 5 números inteiros em um array e mostre o maior valor e a sua posição."
+},
+"EX253": {
+"t": "Contar Vogais",
+"body": "Crie o método int contarVogais(String texto) que retorne quantas vogais (a, e, i, o, u, maiúsculas ou minúsculas, sem acento) existem no texto. No main, leia uma frase e mostre a quantidade de vogais."
+},
+"EX254": {
+"t": "Texto Invertido e Palíndromo",
+"body": "Crie o método String inverter(String texto), que retorna o texto de trás para frente, e o método boolean ehPalindromo(String texto), que usa o método inverter para verificar se o texto é igual ao seu inverso, ignorando espaços e maiúsculas/minúsculas. No main, leia um texto e mostre o texto invertido e se ele é ou não um palíndromo."
+},
+"EX255": {
+"t": "Total da Compra",
+"body": "Leia preços de produtos e guarde-os em um ArrayList<Double> até que seja digitado 0 (que não entra na lista). Crie os métodos double total(ArrayList<Double> precos) e double maisCaro(ArrayList<Double> precos). Ao final, mostre a quantidade de itens, o total da compra e o produto mais caro, com duas casas decimais."
+},
+"EX256": {
+"t": "Relatório da Turma",
+"body": "Leia o nome e a média de alunos até que o nome seja \"FIM\", guardando-os em dois ArrayLists paralelos. Reaproveite o método situacao do EX244 e crie também o método double mediaDaTurma(ArrayList<Double> medias). Ao final, mostre cada aluno com sua média e situação, e a média geral da turma com duas casas decimais."
 }
 }

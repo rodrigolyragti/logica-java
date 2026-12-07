@@ -5,7 +5,7 @@ Como usar (precisa do Python 3 instalado):
     python _fonte/build.py
 O script lê:
   - _fonte/curso.json        -> dados do curso e das aulas
-  - _fonte/exercicios.json   -> enunciados dos exercícios (EX001...EX236)
+  - _fonte/exercicios.json   -> enunciados dos exercícios (EX001...EX256)
   - _fonte/slides/aula-NN.html -> os slides de cada aula (só as <section>)
   - _fonte/paginas/*.html    -> conteúdo das páginas Início, Instalação e Recursos
 e grava os arquivos .html na pasta do site.
@@ -137,7 +137,7 @@ def lista_aulas(raiz):
   <span><h3>{titulo}</h3><p>{resumo}</p></span>
   <span class="selo breve">🔒 em breve</span></div></li>""".format(**dados))
     itens.append("""<li><div class="aula-item fim"><span class="mini">🏆</span>
-  <span><h3>Módulo concluído</h3><p>Terminou as seis aulas? Você tem a base para SQL, POO e todo o resto da jornada.</p></span></div></li>""")
+  <span><h3>Módulo concluído</h3><p>Terminou as sete aulas? Você tem a base para SQL, POO e todo o resto da jornada.</p></span></div></li>""")
     return '<ol class="aulas">' + "\n".join(itens) + "</ol>"
 
 def substituir(texto, raiz):
@@ -152,7 +152,7 @@ PAGINAS = [
     ("index.html", "inicio.html", CURSO["titulo"] + " · " + CURSO["professor"], CURSO["descricao"]),
     ("instalacao.html", "instalacao.html", "Instalação: prepare seu computador · Lógica com Java", "Passo a passo para instalar o JDK 25 e o VS Code e rodar seu primeiro programa Java."),
     ("recursos.html", "recursos.html", "Recursos e glossário · Lógica com Java", "Listas de exercícios em PDF, sites recomendados, glossário e material de apoio do curso."),
-    ("logica-java/index.html", "modulo.html", "Aulas do módulo · Lógica com Java", "As seis aulas do módulo de Lógica de Programação com Java, com slides, código e exercícios."),
+    ("logica-java/index.html", "modulo.html", "Aulas do módulo · Lógica com Java", "As sete aulas do módulo de Lógica de Programação com Java, com slides, código e exercícios."),
 ]
 for destino, fonte, titulo, desc in PAGINAS:
     raiz = "../" * destino.count("/")
@@ -167,7 +167,7 @@ def pagina_exercicios():
     partes = ["""<section class="cab-aula"><div class="container"><div>
 <span class="etiqueta" style="background:rgba(255,255,255,.12);color:#ffd2b5">cadernos de exercícios</span>
 <h1>Exercícios do curso</h1>
-<p>São 236 exercícios em seis cadernos, um por tema. Em cada aula há uma seleção mínima para marcar como resolvida; aqui estão os cadernos completos para baixar e treinar mais.</p>
+<p>São 256 exercícios em sete cadernos, um por tema. Em cada aula há uma seleção mínima para marcar como resolvida; aqui estão os cadernos completos para baixar e treinar mais.</p>
 </div></div></section>
 <div class="container" style="padding:34px 22px 60px">
 <div class="grade g3">"""]

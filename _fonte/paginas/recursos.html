@@ -8,7 +8,7 @@
   <section style="margin-bottom:36px">
     <h2>Materiais para baixar</h2>
     <div class="grade g3">
-      <div class="cartao"><h3>Cadernos de exercícios</h3><p>236 exercícios em 6 cadernos, com tabelas de teste.</p><p><a href="{{RAIZ}}exercicios.html">Ver os cadernos →</a></p></div>
+      <div class="cartao"><h3>Cadernos de exercícios</h3><p>256 exercícios em 7 cadernos, com tabelas de teste.</p><p><a href="{{RAIZ}}exercicios.html">Ver os cadernos →</a></p></div>
       <div class="cartao"><h3>Tutorial de instalação</h3><p>JDK, VS Code e Maven, com prints de cada tela.</p><p><a href="{{RAIZ}}downloads/tutorial-ambiente.pdf" download>Baixar PDF</a></p></div>
       <div class="cartao"><h3>Slides em PDF</h3><p>Abra os slides de qualquer aula e use <kbd>Ctrl</kbd>+<kbd>P</kbd> → “Salvar como PDF”.</p><p><a href="{{RAIZ}}logica-java/index.html">Ir para as aulas →</a></p></div>
     </div>
@@ -51,7 +51,12 @@ switch (op) {
 while (cond) { ... }
 do { ... } while (cond);
 for (int i = 0; i < n; i++) { ... }
-for (String s : lista) { ... }</code></pre>
+for (String s : lista) { ... }
+
+// métodos
+static void linha() { ... }
+static int dobro(int n) { return n * 2; }
+int d = dobro(7);</code></pre>
 <pre><code>// coleções
 int[] v = new int[5];        v.length
 ArrayList&lt;String&gt; l = new ArrayList&lt;&gt;();
@@ -72,10 +77,12 @@ s.equals(t) s.toUpperCase() s.split(" ")</code></pre>
       <dt>Array (vetor)</dt><dd>Coleção de tamanho fixo de valores do mesmo tipo, acessados por índice a partir de 0. <em>Como uma cartela de ovos.</em></dd>
       <dt>ArrayList</dt><dd>Lista que cresce e diminui conforme a necessidade. Fica em <code>java.util</code>. <em>Como uma fila que cresce e diminui.</em></dd>
       <dt>Acumulador</dt><dd>Variável que soma valores a cada volta de um laço: <code>soma += valor</code>.</dd>
+      <dt>Argumento</dt><dd>Valor enviado na chamada de um método: em <code>dobro(7)</code>, o 7 é o argumento.</dd>
       <dt>boolean</dt><dd>Tipo que guarda apenas <code>true</code> (verdadeiro) ou <code>false</code> (falso).</dd>
       <dt>Casting</dt><dd>Conversão explícita de tipo: <code>(int) 19.9</code> vale 19. <em>Como despejar um balde num copo: pode derramar.</em></dd>
       <dt>Compilador (javac)</dt><dd>Programa que traduz o código <code>.java</code> para bytecode <code>.class</code>, que a JVM executa.</dd>
       <dt>Contador</dt><dd>Variável que soma 1 a cada ocorrência: <code>cont++</code>.</dd>
+      <dt>Escopo</dt><dd>Região do código onde uma variável existe. Uma variável criada dentro de um método ou bloco só vale ali dentro.</dd>
       <dt>Exceção</dt><dd>Erro que acontece durante a execução, como <code>ArrayIndexOutOfBoundsException</code> ou <code>InputMismatchException</code>.</dd>
       <dt>IDE / editor</dt><dd>Programa onde escrevemos o código. No curso usamos o VS Code. <em>A bancada da cozinha.</em></dd>
       <dt>Índice</dt><dd>Posição de um item em uma String, array ou lista. Começa em 0.</dd>
@@ -83,11 +90,15 @@ s.equals(t) s.toUpperCase() s.split(" ")</code></pre>
       <dt>JVM</dt><dd>Java Virtual Machine: a máquina virtual que executa o bytecode Java.</dd>
       <dt>Laço (loop)</dt><dd>Estrutura que repete um bloco: <code>while</code>, <code>do-while</code>, <code>for</code>. <em>Como dar voltas na pista até a bandeira.</em></dd>
       <dt>main</dt><dd>Método por onde a execução de um programa Java começa.</dd>
+      <dt>Método</dt><dd>Bloco de código com nome que executa uma tarefa e pode ser chamado quantas vezes for preciso. Em outras linguagens, <em>função</em>. <em>Como o botão “pipoca” do micro-ondas.</em></dd>
       <dt>Palavra reservada</dt><dd>Palavra da linguagem que não pode ser nome de variável: <code>int</code>, <code>class</code>, <code>if</code>...</dd>
+      <dt>Parâmetro</dt><dd>Variável declarada entre os parênteses de um método, que recebe o valor enviado na chamada: em <code>static int dobro(int n)</code>, o parâmetro é <code>n</code>.</dd>
+      <dt>return</dt><dd>Devolve o resultado de um método para quem o chamou e encerra o método na hora.</dd>
       <dt>Scanner</dt><dd>Classe usada para ler dados do teclado.</dd>
       <dt>String</dt><dd>Classe que representa texto. É imutável: seus métodos devolvem uma nova String. <em>Como um colar de contas numeradas.</em></dd>
       <dt>Tabela verdade</dt><dd>Tabela com todos os resultados possíveis de uma expressão com E, OU e NÃO.</dd>
       <dt>Variável</dt><dd>Espaço na memória, com nome e tipo, que guarda um valor. <em>Como uma caixa com etiqueta.</em></dd>
+      <dt>void</dt><dd>Indica que o método não devolve nenhum valor: ele só executa a tarefa.</dd>
     </dl>
   </section>
 </div>

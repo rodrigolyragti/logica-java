@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Aula 07 · Métodos (funções)</title>
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/fontes.css">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script src="../../assets/js/tema.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4ZM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3ZM12 10v4M12 17v.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1.5-4.5 5.5-9 12-9 0 6.5-4.5 10.5-9 12ZM14.5 9.5h.01"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V6h4V4Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h6l3.5 7M9 9 12 16h3M14 6h2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></symbol>
+</defs>
+<symbol id="i-github" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2Zm1.8 7.6v8.6h2.7V9.6H6.3Zm1.35-4.3a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Zm3.5 4.3v8.6h2.7v-4.5c0-1.2.6-2 1.6-2s1.4.8 1.4 2v4.5h2.7v-5.1c0-2.5-1.3-3.7-3.2-3.7-1.2 0-2.1.6-2.5 1.3V9.6h-2.7Z"/></symbol>
+</svg>
+
+<div class="s-barra"><i></i></div>
+<div class="s-relogio" hidden></div>
+<main class="palco"><div class="deck">
+<section class="slide capa">
+  <div class="capa-cod">while (sonho) {
+    aprender();
+    evoluir();
+}</div>
+  <div class="capa-esq">
+    <img class="marca" src="../../assets/img/marca-treina-branca.png" alt="Treina Recife">
+    <div class="chip"><i>&lt;/&gt;</i> Aula 07 · Lógica com Java</div>
+    <h1>Lógica de<br><span>Programação</span><br>com Java</h1>
+    <p class="sub">Métodos (funções)</p>
+  </div>
+  <div class="capa-mao">Pense<br>Analise<br>Resolva<br>Conquiste</div>
+  <div class="capa-dir">
+    <img class="foto" src="../../assets/img/rodrigo.png" alt="Prof. Rodrigo Lyra">
+    <div class="nome">Prof. Rodrigo Lyra</div>
+    <div class="cargo">Professor e Mentor de Programação</div>
+  </div>
+  <div class="capa-temas"><span><svg class="ic"><use href="#i-puzzle"/></svg> Métodos</span><span><svg class="ic"><use href="#i-in"/></svg> Parâmetros</span><span><svg class="ic"><use href="#i-out"/></svg> Retorno</span><span><svg class="ic"><use href="#i-layers"/></svg> Reaproveitar</span></div>
+  <footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer>
+</section>
+<section class="slide"><div class="s-cab"><div><span class="rot">objetivos de hoje</span><h2>Ao final desta aula, você vai…</h2></div></div><div class="corpo">
+  <div class="passos">
+    <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-puzzle"/></svg></span><span class="tx"><span>Entender por que dividir o programa em <b>métodos</b></span></span><span class="num">01</span></div>
+    <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-code"/></svg></span><span class="tx"><span>Criar e chamar métodos <code>void</code></span></span><span class="num">02</span></div>
+    <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-in"/></svg></span><span class="tx"><span>Enviar valores com <b>parâmetros</b></span></span><span class="num">03</span></div>
+    <div class="passo rx"><span class="bola"><svg class="ic"><use href="#i-out"/></svg></span><span class="tx"><span>Devolver resultados com <code>return</code></span></span><span class="num">04</span></div>
+    <div class="passo vm"><span class="bola"><svg class="ic"><use href="#i-layers"/></svg></span><span class="tx"><span>Organizar um programa inteiro em métodos</span></span><span class="num">05</span></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">o problema</span><h2>Copiar e colar não escala</h2></div></div><div class="corpo">
+  <div class="vs">
+    <div class="ruim"><h3><svg class="ic"><use href="#i-x"/></svg> Código repetido</h3>
+<pre><code>for (int i = 0; i &lt; 30; i++)
+    System.out.print("-");
+System.out.println();
+System.out.println("Relatório");
+for (int i = 0; i &lt; 30; i++)
+    System.out.print("-");
+System.out.println();</code></pre>
+      <p style="margin-top:14px">Mudou o tamanho da linha? Corrija em <b>todos</b> os lugares.</p></div>
+    <div class="bom"><h3><svg class="ic"><use href="#i-check"/></svg> Com um método</h3>
+<pre><code>linha();
+System.out.println("Relatório");
+linha();</code></pre>
+      <p style="margin-top:14px">A regra fica em <b>um lugar só</b>. Muda ali, muda em tudo.</p></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><span>Você já usa métodos desde a aula 01: <code>println()</code>, <code>nextInt()</code>, <code>Math.pow()</code>, <code>length()</code>. Hoje vamos <b>criar os nossos</b>.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">analogia</span><h2>O botão “pipoca” do micro-ondas</h2></div></div><div class="corpo">
+  <div class="g2">
+    <div class="card az"><span class="bola"><svg class="ic"><use href="#i-gear"/></svg></span><h3>Alguém programou uma vez</h3><p>Potência, tempo, pausa… os passos ficam guardados com um <b>nome</b>: “pipoca”.</p></div>
+    <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-play"/></svg></span><h3>Você só aperta o botão</h3><p>Não precisa saber os passos. Chama pelo nome, <b>quantas vezes quiser</b>.</p></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-puzzle"/></svg></span><span><b>Método</b> = um bloco de código com nome, que executa uma tarefa. Em outras linguagens: <b>função</b>.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">01</span><div><span class="rot">anatomia</span><h2>As partes de um método</h2></div></div><div class="corpo">
+  <div class="g64">
+<pre><code>static double media(double n1, double n2) {
+    return (n1 + n2) / 2;
+}</code></pre>
+    <table>
+      <tr><th>Parte</th><th>Significa</th></tr>
+      <tr><td><code>static</code></td><td>por enquanto, todo método nosso terá</td></tr>
+      <tr><td><code>double</code></td><td>tipo do que ele <b>devolve</b></td></tr>
+      <tr><td><code>media</code></td><td>nome (camelCase)</td></tr>
+      <tr><td><code>(double n1, …)</code></td><td><b>parâmetros</b>: o que ele recebe</td></tr>
+      <tr><td><code>return</code></td><td>devolve o resultado</td></tr>
+    </table>
+  </div>
+  <p class="pq suave">O <code>static</code> será explicado em POO. Aqui ele só permite chamar o método direto do <code>main</code>.</p>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">02</span><div><span class="rot">void</span><h2>Método que só executa uma tarefa</h2></div></div><div class="corpo">
+  <div class="g64">
+<pre><code>public class Moldura {
+    public static void main(String[] args) {
+        linha();                       // chamada
+        System.out.println("Lógica com Java");
+        linha();                       // de novo!
+    }
+
+    static void linha() {              // criação
+        for (int i = 0; i &lt; 30; i++) {
+            System.out.print("-");
+        }
+        System.out.println();
+    }
+}</code></pre>
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-box"/></svg></span><span class="tx"><span><code>void</code> = “vazio”: não devolve nada</span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-home"/></svg></span><span class="tx"><span>Fica <b>dentro da classe</b> e <b>fora do</b> <code>main</code></span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-play"/></svg></span><span class="tx"><span>Para usar, escreva o nome com <code>()</code></span></span></div>
+    </div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">03</span><div><span class="rot">parâmetros</span><h2>Enviando valores para o método</h2></div></div><div class="corpo">
+  <div class="g64">
+<pre><code>static void saudar(String nome) {   // parâmetro
+    System.out.println("Olá, " + nome + "!");
+}
+
+static void linha(char simbolo, int tamanho) {
+    for (int i = 0; i &lt; tamanho; i++) {
+        System.out.print(simbolo);
+    }
+    System.out.println();
+}
+
+// no main:
+saudar("Ana");          // argumento
+linha('*', 10);         // **********</code></pre>
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-in"/></svg></span><span class="tx"><span><b>Parâmetro</b>: variável declarada no método</span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-mail"/></svg></span><span class="tx"><span><b>Argumento</b>: valor enviado na chamada</span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-list"/></svg></span><span class="tx"><span>Mesma <b>ordem</b> e mesmo <b>tipo</b></span></span></div>
+    </div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide quiz"><div class="s-cab"><div><span class="rot">quiz</span><h2>O método é static void linha(char simbolo, int tamanho). Qual chamada compila?</h2></div></div><div class="corpo">
+  <div class="ops">
+    <button class="op" type="button">linha(10, '*');</button>
+    <button class="op" type="button" data-certa>linha('#', 5);</button>
+    <button class="op" type="button">linha("#", 5);</button>
+    <button class="op" type="button">linha('#');</button>
+  </div>
+  <div class="callout explica" hidden><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span>Os argumentos seguem a ordem e o tipo dos parâmetros: primeiro um <code>char</code> (aspas simples), depois um <code>int</code>. Faltar argumento também não compila.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">04</span><div><span class="rot">return</span><h2>Método que devolve um resultado</h2></div></div><div class="corpo">
+  <div class="vs">
+    <div class="ruim"><h3><svg class="ic"><use href="#i-out"/></svg> void: mostra</h3>
+<pre><code>static void mostrarDobro(int n) {
+    System.out.println(n * 2);
+}</code></pre>
+      <p style="margin-top:14px">Só serve para <b>imprimir</b>.</p></div>
+    <div class="bom"><h3><svg class="ic"><use href="#i-check"/></svg> return: devolve</h3>
+<pre><code>static int dobro(int n) {
+    return n * 2;
+}
+
+int d = dobro(7);            // 14
+if (dobro(x) &gt; 100) { … }   // serve para tudo</code></pre>
+      <p style="margin-top:14px">Quem chama decide o que fazer com o valor.</p></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><span>O tipo antes do nome (<code>int</code>, <code>double</code>, <code>boolean</code>, <code>String</code>) é o tipo do valor do <code>return</code>.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">05</span><div><span class="rot">passo a passo</span><h2>Por onde o programa passa</h2></div></div><div class="corpo">
+  <div class="g2">
+<pre><code>public static void main(String[] args) {
+    double m = media(7, 8);
+    System.out.println(m);
+}
+
+static double media(double n1, double n2) {
+    return (n1 + n2) / 2;
+}</code></pre>
+    <div class="passos">
+      <div class="passo az fragmento"><span class="tx"><span class="tx">O <code>main</code> chega em <code>media(7, 8)</code> e <b>pausa</b></span></span></div>
+      <div class="passo lj fragmento"><span class="tx"><span class="tx">7 vai para <code>n1</code>, 8 vai para <code>n2</code></span></span></div>
+      <div class="passo vd fragmento"><span class="tx"><span class="tx"><code>return</code> devolve 7.5 e o método termina</span></span></div>
+      <div class="passo rx fragmento"><span class="tx"><span class="tx">O <code>main</code> continua: <code>m</code> recebe 7.5</span></span></div>
+    </div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><span>O <code>return</code> encerra o método <b>na hora</b>: nada depois dele é executado.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">06</span><div><span class="rot">vários returns</span><h2>Decisões dentro do método</h2></div></div><div class="corpo">
+  <div class="g2">
+<pre><code>static String situacao(double media) {
+    if (media &gt;= 7) {
+        return "Aprovado";
+    } else if (media &gt;= 5) {
+        return "Recuperação";
+    }
+    return "Reprovado";
+}
+
+static boolean ehPar(int n) {
+    return n % 2 == 0;
+}</code></pre>
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-branch"/></svg></span><span class="tx"><span>Cada caminho precisa terminar em <code>return</code></span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-alert"/></svg></span><span class="tx"><span>Faltou um? Erro <code>missing return statement</code></span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx"><span><code>if (ehPar(x))</code>: o boolean vai direto no <code>if</code></span></span></div>
+    </div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">07</span><div><span class="rot">escopo</span><h2>Cada variável vive no seu bloco</h2></div></div><div class="corpo">
+  <div class="g2">
+<pre><code>public static void main(String[] args) {
+    int x = 5;
+    dobrar();
+}
+
+static void dobrar() {
+    System.out.println(x * 2);   // ERRO!
+}</code></pre>
+    <div class="aviso" style="align-items:flex-start"><span class="bola"><svg class="ic"><use href="#i-lock"/></svg></span><span>O método <b>não enxerga</b> as variáveis do <code>main</code> (e vice-versa). O que precisa passar de um para o outro vai pelos <b>parâmetros</b> e volta pelo <b>return</b>.</span></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><span>Correção: <code>static int dobro(int x) { return x * 2; }</code> e, no main, <code>dobro(x)</code>.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide quiz"><div class="s-cab"><div><span class="rot">quiz</span><h2>O que o código imprime?</h2></div></div><div class="corpo">
+<pre><code>static int soma(int a, int b) {
+    return a + b;
+    System.out.println("fim");
+}</code></pre>
+  <div class="ops">
+    <button class="op" type="button">a soma e depois “fim”</button>
+    <button class="op" type="button">só “fim”</button>
+    <button class="op" type="button">só a soma</button>
+    <button class="op" type="button" data-certa>nada: não compila</button>
+  </div>
+  <div class="callout explica" hidden><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span>O <code>return</code> encerra o método, então a linha depois dele nunca roda. O Java acusa <code>unreachable statement</code> e não compila.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">08</span><div><span class="rot">coleções</span><h2>Arrays e listas também viajam</h2></div></div><div class="corpo">
+  <div class="g64">
+<pre><code>static double media(double[] v) {
+    double soma = 0;
+    for (double x : v) {
+        soma += x;
+    }
+    return soma / v.length;
+}
+
+static int quantos(ArrayList&lt;String&gt; l) {
+    return l.size();
+}
+
+// no main:
+double m = media(notas);   // sem colchetes</code></pre>
+    <div class="card az"><span class="bola"><svg class="ic"><use href="#i-grid"/></svg></span><h3>Qualquer tipo serve</h3><p>Arrays, <code>ArrayList</code>, <code>String</code> e até o <code>Scanner</code> podem ser parâmetros. Na chamada vai só o <b>nome</b> da variável.</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><span class="n">09</span><div><span class="rot">mão na massa</span><h2>Lab: calculadora organizada</h2></div></div><div class="corpo">
+  <div class="g64">
+<pre><code>static double somar(double a, double b) {
+    return a + b;
+}
+static double dividir(double a, double b) {
+    if (b == 0) return Double.NaN; // erro
+    return a / b;
+}
+
+// no main, dentro do menu:
+double r = dividir(a, b);
+if (Double.isNaN(r)) {
+    System.out.println("Divisão por zero!");
+} else {
+    System.out.println("Resultado: " + r);
+}</code></pre>
+    <div class="card lj"><span class="bola"><svg class="ic"><use href="#i-star"/></svg></span><h3>Desafio</h3><p>Monte o menu com <code>do-while</code> e <code>switch</code> chamando os quatro métodos. É o <b>EX250</b>.</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">boas práticas</span><h2>Métodos bem escritos</h2></div></div><div class="corpo">
+  <div class="vs">
+    <div class="ruim"><h3><svg class="ic"><use href="#i-x"/></svg> Evite</h3><ul class="lista pq"><li>Nome vago: <code>fazer()</code>, <code>m1()</code></li><li>Um método que lê, calcula <b>e</b> imprime tudo</li><li>Método com retorno que também imprime o resultado</li></ul></div>
+    <div class="bom"><h3><svg class="ic"><use href="#i-check"/></svg> Prefira</h3><ul class="lista pq"><li>Verbo ou pergunta: <code>calcularMedia</code>, <code>ehPrimo</code></li><li><b>Um método, uma tarefa</b></li><li>Métodos pequenos que chamam outros métodos</li></ul></div>
+  </div>
+  <div class="callout"><span class="bola"><svg class="ic"><use href="#i-bulb"/></svg></span><span>Se o nome do método precisa de “e” (<code>lerECalcular</code>), provavelmente são dois métodos.</span></div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">revisão</span><h2>Vire as cartas</h2></div></div><div class="corpo">
+  <div class="cartas">
+    <div class="virar"><div><div class="frente">método</div><div class="verso">bloco de código com nome, chamado quando precisar</div></div></div>
+    <div class="virar"><div><div class="frente">void</div><div class="verso">o método não devolve nada</div></div></div>
+    <div class="virar"><div><div class="frente">parâmetro</div><div class="verso">variável que recebe um valor na chamada</div></div></div>
+    <div class="virar"><div><div class="frente">argumento</div><div class="verso">valor enviado na chamada</div></div></div>
+    <div class="virar"><div><div class="frente">return</div><div class="verso">devolve o resultado e encerra o método</div></div></div>
+    <div class="virar"><div><div class="frente">escopo</div><div class="verso">a variável só existe no bloco onde foi criada</div></div></div>
+    <div class="virar"><div><div class="frente">Double.NaN</div><div class="verso">“não é um número”: sinaliza erro</div></div></div>
+    <div class="virar"><div><div class="frente">static</div><div class="verso">por enquanto, em todo método nosso; POO explica</div></div></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide secao">
+  <div class="num">🏆</div><h1>Fim do módulo<br>de Lógica!</h1><p>a base de tudo o que vem pela frente</p><div class="mao">Pense · Analise · Resolva · Conquiste</div>
+<img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+<section class="slide"><div class="s-cab"><div><span class="rot">para casa</span><h2>Missão final</h2></div></div><div class="corpo">
+  <div class="g64">
+    <div class="passos">
+      <div class="passo az"><span class="bola"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx"><span>Obrigatórios: <b>EX238, EX240, EX242, EX244, EX246, EX250</b></span></span></div>
+      <div class="passo lj"><span class="bola"><svg class="ic"><use href="#i-star"/></svg></span><span class="tx"><span>Desafios ★: <b>EX249</b> (primos) e <b>EX256</b> (relatório da turma)</span></span></div>
+      <div class="passo vd"><span class="bola"><svg class="ic"><use href="#i-book"/></svg></span><span class="tx"><span>Revise as aulas pelo site e termine os cadernos</span></span></div>
+    </div>
+    <div class="card navy"><span class="tag">a seguir</span><h3>SQL · Git · POO</h3><p>Em POO, os métodos ganham uma casa: as classes. Tudo o que vimos aqui continua valendo.</p></div>
+  </div>
+</div><img class="s-logo" src="../../assets/img/treina-recife.png" alt="Treina Recife"><footer class="s-rodape"><span>Prof. Rodrigo Lyra ©</span><span>@treina_recife</span><span>treinarecife.com.br</span></footer></section>
+</div></main>
+<a class="s-fechar" href="index.html" data-s-fechar aria-label="Fechar os slides e voltar para a aula" title="Fechar (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<button class="s-nav ant" type="button" data-s-voltar aria-label="Slide anterior">‹</button>
+<button class="s-nav prox" type="button" data-s-avancar aria-label="Próximo slide">›</button>
+<div class="s-ui">
+  <a href="index.html">← <span class="rotulo-bt">voltar para a aula</span></a>
+  <span class="esp"></span>
+  <span class="atalhos">← → · Esc fechar · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <div class="tema" role="group" aria-label="Tema de cores">
+      <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button type="button" data-tema="escuro" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+      <button type="button" data-tema="sistema" aria-pressed="false" title="Igual ao sistema" aria-label="Tema igual ao do sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    </div>
+  <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
+  <span class="s-contador"></span>
+  <button class="bt" type="button" data-s-avancar aria-label="Próximo slide"><span class="rotulo-bt">Próximo</span> ›</button>
+</div>
+<script src="../../assets/js/realce.js"></script>
+<script src="../../assets/js/slides.js"></script>
+</body>
+</html>

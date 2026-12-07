@@ -1940,5 +1940,159 @@
   ],
   "a": 0,
   "why": "contains() responde true ou false. Quem retorna -1 quando não encontra é indexOf()."
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "O que significa void na declaração de um método?",
+  "why": "void quer dizer \"vazio\": o método executa a tarefa e não devolve nada para quem chamou. Ele pode receber parâmetros normalmente.",
+  "opts": [
+   "O método não recebe parâmetros",
+   "O método não devolve nenhum valor",
+   "O método não pode ser chamado pelo main",
+   "O método está vazio"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "dobro(4) devolve 8, e 8 + 1 = 9. O valor retornado pode ser usado direto numa expressão.",
+  "code": "public static void main(String[] args) {\n    System.out.println(dobro(4) + 1);\n}\n\nstatic int dobro(int n) {\n    return n * 2;\n}",
+  "opts": [
+   "9",
+   "8",
+   "10",
+   "41"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "Na chamada saudar(\"Ana\"), o que é \"Ana\"?",
+  "why": "Argumento é o valor enviado na chamada. Parâmetro é a variável declarada no método que recebe esse valor.",
+  "opts": [
+   "Um parâmetro",
+   "O retorno do método",
+   "Um argumento",
+   "O nome do método"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "07",
+  "tipo": "vf",
+  "q": "Um método com retorno double precisa ter um return em todos os caminhos possíveis.",
+  "why": "Verdadeiro. Se algum caminho (por exemplo, um else) terminar sem return, o Java acusa \"missing return statement\".",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "Este código compila?",
+  "why": "Escopo: x foi criada dentro do main e só existe lá. Para o método usar o valor, ele precisa receber x como parâmetro.",
+  "code": "public static void main(String[] args) {\n    int x = 5;\n    mostrar();\n}\n\nstatic void mostrar() {\n    System.out.println(x);\n}",
+  "opts": [
+   "Sim, imprime 5",
+   "Sim, imprime 0",
+   "Não: o método não enxerga a variável x do main",
+   "Não: falta return"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "O método é static double media(double a, double b). Qual chamada está correta?",
+  "why": "São dois argumentos numéricos, e o resultado é double. Guardar o retorno double em int não compila sem casting.",
+  "opts": [
+   "double m = media(7.5, 8);",
+   "media m = double(7.5, 8);",
+   "double m = media(7.5);",
+   "int m = media(7.5, 8);"
+  ],
+  "a": 0
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "Para 15, o if é verdadeiro e o return \"menor\" encerra o método. Para 30, o if é falso e chega ao return \"maior\".",
+  "code": "static String faixa(int idade) {\n    if (idade < 18) {\n        return \"menor\";\n    }\n    return \"maior\";\n}\n\n// no main:\nSystem.out.println(faixa(15) + \" e \" + faixa(30));",
+  "opts": [
+   "menor e menor",
+   "maior e maior",
+   "menor e maior",
+   "erro de compilação"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "07",
+  "tipo": "vf",
+  "q": "A linha escrita logo depois de um return, no mesmo bloco, é executada normalmente.",
+  "why": "Falso. O return encerra o método na hora. Uma linha logo depois dele nem compila: o Java acusa \"unreachable statement\".",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "Qual é o melhor tipo de retorno para um método ehPar(int n)?",
+  "why": "A resposta é sim ou não, então boolean. Assim o método pode ir direto num if: if (ehPar(x)).",
+  "opts": [
+   "int",
+   "String",
+   "void",
+   "boolean"
+  ],
+  "a": 3
+ },
+ {
+  "aula": "07",
+  "tipo": "code",
+  "q": "O que o código imprime?",
+  "why": "O array inteiro é enviado pelo nome, sem colchetes. O método soma 2 + 4 + 6 = 12.",
+  "code": "static int soma(int[] v) {\n    int s = 0;\n    for (int x : v) {\n        s += x;\n    }\n    return s;\n}\n\n// no main:\nint[] nums = {2, 4, 6};\nSystem.out.println(soma(nums));",
+  "opts": [
+   "3",
+   "12",
+   "246",
+   "erro: arrays não podem ser parâmetros"
+  ],
+  "a": 1
+ },
+ {
+  "aula": "07",
+  "tipo": "mc",
+  "q": "Onde um método deve ser escrito?",
+  "why": "Métodos ficam dentro da classe, no mesmo nível do main. Escrever um método dentro do main não compila.",
+  "opts": [
+   "Dentro do main",
+   "Antes do import",
+   "Dentro da classe e fora do main",
+   "Em qualquer lugar do arquivo"
+  ],
+  "a": 2
+ },
+ {
+  "aula": "07",
+  "tipo": "vf",
+  "q": "Um método pode chamar outro método.",
+  "why": "Verdadeiro. É assim que programas são organizados: ehPalindromo pode chamar inverter, e o main chama os dois.",
+  "opts": [
+   "Verdadeiro",
+   "Falso"
+  ],
+  "a": 0
  }
 ]

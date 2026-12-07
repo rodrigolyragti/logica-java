@@ -399,6 +399,73 @@
           "Pesquisar"
         ]
       ]
+    },
+    {
+      "num": "07",
+      "titulo": "Métodos (funções)",
+      "resumo": "Criar e chamar métodos: void, parâmetros, return, escopo e reaproveitamento de código.",
+      "descricao": "Quando o mesmo trecho aparece várias vezes, ele ganha um nome. Criar métodos com e sem parâmetros, devolver resultados com return e organizar o programa em partes pequenas e reaproveitáveis.",
+      "vimos": [
+        "Método é um bloco de código com nome: escrevemos uma vez e chamamos quantas vezes quiser",
+        "Fica dentro da classe e fora do <code>main</code>; por enquanto, sempre com <code>static</code>",
+        "<code>void</code>: o método executa uma tarefa e não devolve nada",
+        "<b>Parâmetros</b> recebem os valores enviados na chamada (os <b>argumentos</b>), na mesma ordem e tipo",
+        "Com retorno: o tipo antes do nome (<code>int</code>, <code>double</code>, <code>boolean</code>, <code>String</code>) e o <code>return</code> devolvem o resultado",
+        "O <code>return</code> encerra o método na hora; cada caminho de um <code>if</code> precisa do seu",
+        "Escopo: o método não enxerga as variáveis do <code>main</code>; tudo passa por parâmetros e retorno",
+        "Arrays, <code>ArrayList</code>, <code>String</code> e até o <code>Scanner</code> podem ser parâmetros"
+      ],
+      "codigos": [
+        {
+          "titulo": "Primeiros métodos: void, com e sem parâmetros",
+          "codigo": "public class Moldura {\n    public static void main(String[] args) {\n        linha();\n        saudar(\"Ana\");\n        linha();\n    }\n\n    // void sem parâmetros: faz sempre a mesma coisa\n    static void linha() {\n        for (int i = 0; i < 30; i++) {\n            System.out.print(\"-\");\n        }\n        System.out.println();\n    }\n\n    // void com parâmetro: usa o valor recebido\n    static void saudar(String nome) {\n        System.out.println(\"Olá, \" + nome + \"!\");\n    }\n}"
+        },
+        {
+          "titulo": "Métodos com retorno",
+          "codigo": "import java.util.Scanner;\n\npublic class Notas {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Nota 1: \");\n        double n1 = sc.nextDouble();\n        System.out.print(\"Nota 2: \");\n        double n2 = sc.nextDouble();\n\n        double m = media(n1, n2);\n        System.out.println(\"Média: \" + m + \" - \" + situacao(m));\n        sc.close();\n    }\n\n    static double media(double n1, double n2) {\n        return (n1 + n2) / 2;\n    }\n\n    static String situacao(double media) {\n        if (media >= 7) {\n            return \"Aprovado\";\n        } else if (media >= 5) {\n            return \"Recuperação\";\n        }\n        return \"Reprovado\";\n    }\n}"
+        },
+        {
+          "titulo": "Calculadora organizada em métodos",
+          "codigo": "import java.util.Scanner;\n\npublic class Calculadora {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int opcao;\n        do {\n            System.out.println(\"1 Somar | 2 Subtrair | 3 Multiplicar | 4 Dividir | 0 Sair\");\n            opcao = sc.nextInt();\n            if (opcao >= 1 && opcao <= 4) {\n                System.out.print(\"Dois números: \");\n                double a = sc.nextDouble();\n                double b = sc.nextDouble();\n                double r;\n                switch (opcao) {\n                    case 1: r = somar(a, b); break;\n                    case 2: r = subtrair(a, b); break;\n                    case 3: r = multiplicar(a, b); break;\n                    default: r = dividir(a, b);\n                }\n                if (Double.isNaN(r)) {\n                    System.out.println(\"Divisão por zero não permitida\");\n                } else {\n                    System.out.println(\"Resultado: \" + r);\n                }\n            }\n        } while (opcao != 0);\n        sc.close();\n    }\n\n    static double somar(double a, double b) { return a + b; }\n    static double subtrair(double a, double b) { return a - b; }\n    static double multiplicar(double a, double b) { return a * b; }\n\n    static double dividir(double a, double b) {\n        if (b == 0) {\n            return Double.NaN; // \"não é um número\": sinaliza o erro\n        }\n        return a / b;\n    }\n}"
+        }
+      ],
+      "exercicios": [
+        "EX238",
+        "EX240",
+        "EX242",
+        "EX244",
+        "EX246",
+        "EX250",
+        "EX249*",
+        "EX256*"
+      ],
+      "lista": {
+        "tema": "Métodos",
+        "pdf": "07_Metodos.pdf",
+        "qtd": 20,
+        "de": "EX237",
+        "ate": "EX256"
+      },
+      "frase": "Um método é o botão “pipoca” do micro-ondas: alguém programou os passos uma vez, e você só aperta o botão quando precisa.",
+      "status": "disponivel",
+      "temas_capa": [
+        [
+          "puzzle",
+          "Métodos"
+        ],
+        [
+          "in",
+          "Parâmetros"
+        ],
+        [
+          "out",
+          "Retorno"
+        ],
+        [
+          "layers",
+          "Reaproveitar"
+        ]
+      ]
     }
   ],
   "carga_horaria": "36h"
