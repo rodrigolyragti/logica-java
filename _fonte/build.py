@@ -298,7 +298,10 @@ def montar_slides(a, raiz):
 <div class="s-ui">
   <a href="index.html">← <span class="rotulo-bt">voltar para a aula</span></a>
   <span class="esp"></span>
-  <span class="atalhos">← → · Esc fechar · F tela cheia · T cronômetro · N notas · Ctrl+P PDF</span>
+  <span class="atalhos">← → · Esc fechar · N notas</span>
+  <button class="bt ferr" type="button" data-s-tela aria-label="Tela cheia" title="Tela cheia (F)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="rotulo-ferr" data-rotulo>Tela cheia</span></button>
+  <button class="bt ferr" type="button" data-s-crono aria-pressed="false" aria-label="Cronômetro" title="Cronômetro (T)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></svg><span class="rotulo-ferr" data-crono-txt>Cronômetro</span></button>
+  <a class="bt ferr" href="../../downloads/slides/aula-{n}.pdf" download="Slides - Aula {n} - {titulo_arq}.pdf" aria-label="Baixar os slides em PDF" title="Baixar os slides em PDF"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="rotulo-ferr">Baixar PDF</span></a>
   {tema_html}
   <button class="bt" type="button" data-s-voltar aria-label="Slide anterior">‹ <span class="rotulo-bt">Anterior</span></button>
   <span class="s-contador"></span>
@@ -308,7 +311,7 @@ def montar_slides(a, raiz):
 <script src="../../assets/js/slides.js"></script>
 </body>
 </html>
-""".format(n=n, titulo=html.escape(a["titulo"]), icones=ICONES, capa=capa, slides=corpo, tema_html=TEMA_HTML)
+""".format(n=n, titulo=html.escape(a["titulo"]), titulo_arq=html.escape(re.sub(r'[\\/:*?"<>|]+', "-", a["titulo"]).strip()), icones=ICONES, capa=capa, slides=corpo, tema_html=TEMA_HTML)
 
 # ---------- aulas ----------
 # Botão "pedir correção à IA" nos exercícios. Desligado até o professor decidir;

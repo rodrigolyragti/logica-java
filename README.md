@@ -30,7 +30,10 @@ Depois de editar, gere as páginas de novo (precisa do Python 3):
 
 ```
 python _fonte/build.py
+python _fonte/gerar_pdfs.py
 ```
+
+O segundo comando refaz os PDFs dos slides (`downloads/slides/aula-NN.pdf`), que os alunos baixam pelo botão **Baixar PDF** da barra dos slides. Ele precisa do Playwright (`pip install playwright` e `python -m playwright install chromium`). Só é preciso rodá-lo quando algum slide mudar.
 
 ## Licença
 

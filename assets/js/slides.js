@@ -72,16 +72,55 @@
     mostrar(atual - 1, true);
   }
 
-  // Cronômetro (tecla T)
+  // Cronômetro (tecla T ou botão da barra)
   var inicio = null, timer = null;
+  var btCrono = document.querySelector("[data-s-crono]"), txtCrono = document.querySelector("[data-crono-txt]");
+  function tempo() {
+    var s = Math.floor((Date.now() - inicio) / 1000);
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
   function alternarRelogio() {
-    if (!relogio) return;
-    if (timer) { clearInterval(timer); timer = null; relogio.hidden = true; return; }
-    inicio = Date.now(); relogio.hidden = false;
+    if (timer) {
+      clearInterval(timer); timer = null;
+      if (relogio) relogio.hidden = true;
+      if (btCrono) btCrono.setAttribute("aria-pressed", "false");
+      if (txtCrono) txtCrono.textContent = "Cronômetro";
+      return;
+    }
+    inicio = Date.now();
+    if (relogio) { relogio.hidden = false; relogio.textContent = "⏱ 00:00"; }
+    if (btCrono) btCrono.setAttribute("aria-pressed", "true");
+    if (txtCrono) txtCrono.textContent = "00:00";
     timer = setInterval(function () {
-      var s = Math.floor((Date.now() - inicio) / 1000);
-      relogio.textContent = "⏱ " + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      var t = tempo();
+      if (relogio) relogio.textContent = "⏱ " + t;
+      if (txtCrono) txtCrono.textContent = t;
     }, 250);
+  }
+  if (btCrono) btCrono.addEventListener("click", function () { alternarRelogio(); btCrono.blur(); });
+
+  // Tela cheia (tecla F ou botão da barra); some onde o navegador não permite (ex.: iPhone)
+  var raizDoc = document.documentElement, btTela = document.querySelector("[data-s-tela]");
+  function emTelaCheia() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function alternarTela() {
+    if (!emTelaCheia()) {
+      var pedir = raizDoc.requestFullscreen || raizDoc.webkitRequestFullscreen;
+      if (pedir) pedir.call(raizDoc);
+    } else {
+      var sair = document.exitFullscreen || document.webkitExitFullscreen;
+      if (sair) sair.call(document);
+    }
+  }
+  if (btTela) {
+    if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) btTela.hidden = true;
+    btTela.addEventListener("click", function () { alternarTela(); btTela.blur(); });
+    var atualizarTela = function () {
+      var r = btTela.querySelector("[data-rotulo]"), on = !!emTelaCheia();
+      if (r) r.textContent = on ? "Sair da tela cheia" : "Tela cheia";
+      btTela.setAttribute("aria-label", on ? "Sair da tela cheia" : "Tela cheia");
+    };
+    document.addEventListener("fullscreenchange", atualizarTela);
+    document.addEventListener("webkitfullscreenchange", atualizarTela);
   }
 
   document.addEventListener("keydown", function (e) {
@@ -91,15 +130,12 @@
     else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); voltar(); }
     else if (k === "Home") mostrar(0);
     else if (k === "End") mostrar(slides.length - 1, true);
-    else if (k === "f" || k === "F") {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
-      else document.exitFullscreen && document.exitFullscreen();
-    }
+    else if (k === "f" || k === "F") alternarTela();
     else if (k === "t" || k === "T") alternarRelogio();
     else if (k === "n" || k === "N") document.body.classList.toggle("com-notas");
     else if (k === "Escape") {
       if (document.body.classList.contains("com-notas")) document.body.classList.remove("com-notas");
-      else if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
+      else if (emTelaCheia()) alternarTela();
       else fechar();
     }
   });
