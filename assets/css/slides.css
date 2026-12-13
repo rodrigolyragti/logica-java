@@ -242,6 +242,8 @@ body.com-notas .notas { display: block; }
 .s-relogio { position: fixed; top: 12px; right: 16px; background: rgba(0,0,0,.55); color: #fff; padding: 4px 10px; border-radius: 6px; font-family: var(--mono); z-index: 6; }
 @media (max-width: 900px) { .s-ui .atalhos { display: none; } }
 @media (max-width: 640px) { .s-ui .rotulo-bt { display: none; } .s-nav { display: none; } }
+/* Tablet e celular: navega pelo toque (deslizar) e pela barra de baixo; o slide usa a largura toda */
+@media (pointer: coarse) { .s-nav { display: none; } .s-ui .atalhos { display: none; } }
 :focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
 
 /* ---------- impressão / PDF: um slide por página ---------- */

@@ -15,7 +15,8 @@
   // Escala: cabe inteiro na área disponível, deixando espaço para as setas laterais
   function escalar() {
     var largura = window.innerWidth, altura = palco.clientHeight;
-    var margem = largura > 640 ? 140 : 16;
+    var toque = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var margem = (largura > 640 && !toque) ? 140 : 16;
     var s = Math.min((largura - margem) / 1280, (altura - 24) / 720);
     deck.style.transform = "translate(-50%, -50%) scale(" + Math.max(s, 0.1) + ")";
   }

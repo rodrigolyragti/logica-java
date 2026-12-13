@@ -341,3 +341,14 @@ code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt
 .correcao-ver pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 13px; margin: 8px 0 0; }
 .correcao-rodape { margin: 0; font-size: 13.5px; color: var(--suave); }
 @media (max-width: 600px) { .ex { grid-template-columns: 1fr; } .ex-acoes { flex-direction: row; flex-wrap: wrap; } .correcao-caixa { padding: 16px; } }
+/* Cabeçalho de página: o conteúdo fica sempre na 1ª coluna; a ilustração, quando existe, na 2ª */
+.cab-aula .container > * { grid-column: 1; min-width: 0; }
+.cab-aula .container > .ilustra { grid-column: 2; grid-row: 1 / span 8; }
+@media (max-width: 760px) { .cab-aula .container > .ilustra { grid-column: 1; } }
+/* Telas de toque (tablet e celular): alvos maiores para o dedo */
+@media (pointer: coarse) {
+  .tema button { width: 40px; height: 38px; }
+  .menu-botao { min-height: 42px; }
+  .migalhas a { display: inline-block; padding: 6px 0; }
+}
+@media (pointer: coarse) and (max-width: 940px) { .menu a { padding: 12px 14px; } }
