@@ -1,6 +1,6 @@
 # Lógica de Programação com Java
 
-Página de apoio às aulas de **Lógica de Programação com Java** que o Prof. Rodrigo Lyra ministra na Treina Recife (Formação da base ao Full Stack com IA). Ela complementa o material do curso.
+Página de apoio às aulas de **Lógica de Programação com Java** que o Prof. Rodrigo Lyra ministra na Treina Recife (Full Stack com IA). Ela complementa o material do curso.
 
 🌐 **Site:** https://rodrigolyragti.github.io/logica-java/
 

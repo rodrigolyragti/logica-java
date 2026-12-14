@@ -137,7 +137,7 @@ def lista_aulas(raiz):
   <span><h3>{titulo}</h3><p>{resumo}</p></span>
   <span class="selo breve">🔒 em breve</span></div></li>""".format(**dados))
     itens.append("""<li><div class="aula-item fim"><span class="mini">🏆</span>
-  <span><h3>Módulo concluído</h3><p>Terminou as sete aulas? Você tem a base para SQL, POO e todo o resto da jornada.</p></span></div></li>""")
+  <span><h3>Módulo concluído</h3><p>Terminou as sete aulas? Você tem a base para SQL, POO e todo o resto da formação.</p></span></div></li>""")
     return '<ol class="aulas">' + "\n".join(itens) + "</ol>"
 
 def substituir(texto, raiz):
