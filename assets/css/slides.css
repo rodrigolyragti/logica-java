@@ -44,7 +44,7 @@ body { font-family: var(--fonte); background: radial-gradient(1100px 700px at 50
 
 /* faixas no canto (como nos e-books) */
 .slide::before { content: ""; position: absolute; left: -40px; top: -40px; width: 150px; height: 150px;
-  background: linear-gradient(135deg, var(--laranja) 0 26%, transparent 26% 38%, var(--amarelo) 38% 50%, transparent 50%); }
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cpath fill='%23fa6c16' d='M0 0H78L0 78Z'/%3E%3Cpath fill='%23ffb020' d='M114 0H150L0 150V114Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 .s-logo { position: absolute; right: 40px; top: 32px; width: 50px; height: 50px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .s-rodape { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: var(--azul); border-top: 4px solid var(--laranja);
   color: #d9e3fa; display: flex; justify-content: space-between; align-items: center; padding: 0 34px; font-size: 13px; letter-spacing: .02em; }
@@ -306,3 +306,17 @@ body { font-family: var(--fonte); background: radial-gradient(1100px 700px at 50
 .reservadas { display: flex; flex-wrap: wrap; gap: 8px; }
 .reservadas span { font-family: var(--mono); font-size: 17px; padding: 4px 12px; border-radius: 10px; background: var(--fundo-2); border: 1px solid var(--linha); color: var(--suave); }
 .reservadas span.lj { background: var(--p-laranja); border-color: var(--laranja); color: var(--titulo); font-weight: 600; }
+
+/* PDF: sem degradês com transparência (alguns leitores de PDF mostram essas áreas em rosa) */
+@media print {
+  .slide.capa { background: linear-gradient(135deg, #050f2c, #071a46 55%, #0a2a6e); }
+  .slide.capa .s-rodape { background: #040a1f; }
+  .capa-cod { color: #56658c; }
+  .capa-dir .foto { box-shadow: 0 0 0 10px #3a3358; }
+  .slide .grande mark, .slide .lead mark { background: linear-gradient(var(--fundo-slide) 58%, #fdc7a6 58%); }
+  .card .tag { background: #fff; }
+  .slide pre { box-shadow: none; }
+  .s-logo { box-shadow: 0 0 0 1px #e2e7f0; }
+  .slide.secao .s-logo { box-shadow: none; }
+  .passo .num { opacity: 1; }
+}
