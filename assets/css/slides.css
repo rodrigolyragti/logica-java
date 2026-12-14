@@ -240,10 +240,9 @@ body.com-notas .notas { display: block; }
 .s-barra { position: fixed; left: 0; right: 0; top: 0; height: 4px; background: rgba(255,255,255,.06); z-index: 6; }
 .s-barra i { display: block; height: 100%; width: 0; background: var(--laranja); transition: width .3s; }
 .s-relogio { position: fixed; top: 12px; right: 16px; background: rgba(0,0,0,.55); color: #fff; padding: 4px 10px; border-radius: 6px; font-family: var(--mono); z-index: 6; }
-@media (max-width: 900px) { .s-ui .atalhos { display: none; } }
 @media (max-width: 640px) { .s-ui .rotulo-bt { display: none; } .s-nav { display: none; } }
 /* Tablet e celular: navega pelo toque (deslizar) e pela barra de baixo; o slide usa a largura toda */
-@media (pointer: coarse) { .s-nav { display: none; } .s-ui .atalhos { display: none; } }
+@media (pointer: coarse) { .s-nav { display: none; } }
 :focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
 
 /* ---------- impressão / PDF: um slide por página ---------- */
@@ -291,7 +290,6 @@ body.com-notas .notas { display: block; }
 .s-ui .ferr[aria-pressed="true"] { background: var(--laranja); border-color: var(--laranja); font-variant-numeric: tabular-nums; }
 .s-ui [data-s-crono][aria-pressed="true"] .rotulo-ferr { display: inline !important; min-width: 40px; }
 @media (max-width: 1180px) { .s-ui .rotulo-ferr { display: none; } }
-@media (max-width: 1180px) and (min-width: 1px) { .s-ui .atalhos { display: none; } }
 @media (max-width: 420px) { .s-ui { gap: 6px; padding: 0 8px; } .s-ui .ferr { padding: 7px 8px; } .s-contador { min-width: 40px; } }
 .s-relogio { right: 68px; }
 @media (max-width: 520px) { .s-ui .tema { display: none; } }
