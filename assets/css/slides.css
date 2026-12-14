@@ -218,9 +218,6 @@ body { font-family: var(--fonte); background: radial-gradient(1100px 700px at 50
 /* foto do professor */
 .foto-prof { width: 230px; height: 230px; border-radius: 50%; object-fit: cover; border: 6px solid var(--laranja); display: block; margin: 0 auto 14px; background: #dbe6f5; }
 
-/* notas do professor (tecla N) */
-.notas { display: none; position: absolute; left: 60px; right: 60px; bottom: 54px; background: #fffbe6; border: 1px solid #f0d97a; border-radius: 10px; padding: 10px 16px; font-size: 16px; color: #5c4b00; z-index: 3; }
-body.com-notas .notas { display: block; }
 
 /* ---------- navegação ---------- */
 .s-nav { position: fixed; top: calc(50% - 26px); transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22);
@@ -253,7 +250,7 @@ body.com-notas .notas { display: block; }
   .deck { position: static; transform: none !important; width: 1280px; height: auto; }
   .slide { position: relative; display: flex !important; flex-direction: column; width: 1280px; height: 720px; border-radius: 0; box-shadow: none; break-after: page; animation: none; }
   .fragmento { opacity: 1 !important; transform: none !important; }
-  .s-ui, .s-barra, .s-relogio, .notas, .s-nav { display: none !important; }
+  .s-ui, .s-barra, .s-relogio, .s-nav { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* cartas: no PDF aparecem a pergunta e a resposta, sem efeito 3D */
   .virar { height: auto; perspective: none; }
