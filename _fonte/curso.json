@@ -11,13 +11,13 @@
       "descricao": "Da ideia ao programa: o que é lógica e algoritmo, como um programa Java é organizado, como guardar dados em variáveis, fazer contas e conversar com o usuário pelo teclado.",
       "vimos": [
         "Lógica, algoritmo e programa: a “receita” que o computador segue, passo a passo",
-        "Formas de expressar um algoritmo: descrição narrativa e fluxograma",
-        "Nosso ambiente: JDK (compila e executa) e VS Code (editor)",
-        "Estrutura de um programa Java: <code>class</code>, método <code>main</code>, ponto e vírgula e chaves",
-        "Tipos primitivos (<code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>) e a classe <code>String</code>",
-        "Variáveis: declaração, regras de nome, camelCase e constantes com <code>final</code>",
-        "Conversão de tipos: implícita (cabe) e explícita com <em>casting</em>",
-        "Operadores aritméticos, precedência e a divisão inteira (<code>7 / 2</code> é <code>3</code>)",
+        "Formas de expressar um algoritmo: descrição narrativa e fluxograma (e seus símbolos)",
+        "Linguagens de programação, IDEs e o nosso ambiente: JDK (javac, JRE e JVM) e VS Code",
+        "Estrutura de um programa Java: <code>class</code>, método <code>main</code>, ponto e vírgula, chaves e comentários",
+        "Os 8 tipos primitivos (com destaque para <code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>) e a classe <code>String</code>",
+        "Variáveis: declaração, atribuição, regras de nome, palavras reservadas, camelCase e constantes com <code>final</code>",
+        "Conversão de tipos: implícita (cabe) e explícita com <em>casting</em>, e o que o casting pode cortar",
+        "Operadores aritméticos, atalhos (<code>+=</code>, <code>++</code>), concatenação com <code>+</code> e a divisão inteira (<code>7 / 2</code> é <code>3</code>)",
         "Entrada com <code>Scanner</code>, saída com <code>println</code> e <code>printf</code>"
       ],
       "codigos": [

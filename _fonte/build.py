@@ -215,7 +215,7 @@ def icone(m):
 
 PASSO_RE = re.compile(r'(<div class="passo(?: [^"]*)?"[^>]*>)(.*?)(</div>)', re.S)
 INICIO_RE = re.compile(r'^\s*(<span class="(?:bola[^"]*|num)"[^>]*>.*?</span>)', re.S)
-FIM_RE = re.compile(r'(<span class="num"[^>]*>[^<]*</span>)\s*$', re.S)
+FIM_RE = re.compile(r'(<span class="num(?: fragmento)?"[^>]*>[^<]*</span>)\s*$', re.S)
 
 def embrulhar_passo(m):
     abre, miolo, fecha = m.group(1), m.group(2), m.group(3)
