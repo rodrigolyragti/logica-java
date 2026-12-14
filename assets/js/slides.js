@@ -23,12 +23,30 @@
   window.addEventListener("resize", escalar);
   escalar();
 
+  // Código longo: diminui a letra só daquele bloco até a linha mais comprida caber (mínimo 15 px)
+  function ajustarCodigo() {
+    slides.forEach(function (s) {
+      var blocos = s.querySelectorAll("pre");
+      if (!blocos.length) return;
+      var antes = s.getAttribute("style") || "";
+      s.style.display = "flex"; s.style.visibility = "hidden";
+      blocos.forEach(function (pre) {
+        pre.style.fontSize = "";
+        var t = parseFloat(getComputedStyle(pre).fontSize);
+        while (pre.scrollWidth > pre.clientWidth + 1 && t > 15) { t -= 1; pre.style.fontSize = t + "px"; }
+      });
+      if (antes) s.setAttribute("style", antes); else s.removeAttribute("style");
+    });
+  }
+  ajustarCodigo();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarCodigo);
+
   // Segurança: se o conteúdo de um slide passar da área útil, reduz só o corpo daquele slide
   function caber(s) {
     var corpo = s.querySelector(".corpo");
     if (!corpo) return;
     corpo.style.transform = ""; corpo.style.transformOrigin = "top center";
-    var limite = s.clientHeight - 74; // acima do rodapé
+    var limite = s.clientHeight - 56; // acima do rodapé
     var r = corpo.getBoundingClientRect(), rs = s.getBoundingClientRect();
     var escala = rs.height / 720 || 1;
     var fundo = (r.bottom - rs.top) / escala;

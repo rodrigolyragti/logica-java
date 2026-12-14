@@ -10,7 +10,7 @@ O script lê:
   - _fonte/paginas/*.html    -> conteúdo das páginas Início, Instalação e Recursos
 e grava os arquivos .html na pasta do site.
 """
-import json, os, html, re
+import hashlib, json, os, html, re
 
 TEMA_HTML = """<div class="tema" role="group" aria-label="Tema de cores">
       <button type="button" data-tema="claro" aria-pressed="false" title="Tema claro" aria-label="Tema claro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
@@ -31,7 +31,20 @@ def ler_icones():
     svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
     return svg.replace(' xmlns:c2pa="http://c2pa.org/manifest"', "")
 
+def versao(m):
+    """Acrescenta ?v=<hash> aos CSS e JS para o navegador não usar uma cópia antiga depois de uma mudança."""
+    arq = os.path.join(SITE, "assets", m.group(2), m.group(3))
+    if not os.path.exists(arq):
+        return m.group(0)
+    with open(arq, "rb") as f:
+        h = hashlib.md5(f.read()).hexdigest()[:8]
+    return '%sassets/%s/%s?v=%s"' % (m.group(1), m.group(2), m.group(3), h)
+
+VERSAO_RE = re.compile(r'((?:href|src)="[./]*)assets/(css|js)/([\w.-]+\.(?:css|js))"')
+
 def gravar(rel, texto):
+    if rel.endswith(".html"):
+        texto = VERSAO_RE.sub(versao, texto)
     destino = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     with open(destino, "w", encoding="utf-8", newline="\n") as f:
